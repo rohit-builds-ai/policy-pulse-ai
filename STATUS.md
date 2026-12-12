@@ -23,7 +23,7 @@ Run on Windows 11 with Python 3.11, Node 24 and Docker Desktop.
 - **No AI model was tested live.** Groq, OpenAI-compatible models, Neon and Qdrant Cloud are covered by mocks or local equivalents only.
 - **Google sign-in was tried once with Google itself, on 2026-12-11:** creating a workspace on this computer. Signing in again, joining through an invitation and access by domain were tested only against a stand-in that signs real tokens.
 - **Not hosted.** HTTPS, a domain and backups have not been set up or tried.
-- **CI on GitHub:** the first run, on 2026-12-12, failed one security test on Linux. An uploaded name such as `..\..\win.ini.txt` kept its backslashes, because Linux does not treat them as folders. Files were never written outside the data folder; only the shown name was affected. Fixed, with tests. See the latest run on the [Actions page](https://github.com/rohit-builds-ai/policy-pulse-ai/actions).
+- **CI on GitHub:** the first run, on 2026-12-12, failed one security test on Linux. An uploaded name such as `..\..\win.ini.txt` kept its backslashes, because Linux does not treat them as folders. Files were never written outside the data folder; only the shown name was affected. Fixed, with tests. The second run passed every job: backend, web, security and Docker build. See the [Actions page](https://github.com/rohit-builds-ai/policy-pulse-ai/actions).
 - **No screen reader testing.** Accessibility was checked with axe and keyboard tests.
 - **No load testing** with many people at once, and no outside security review.
 - **`make` targets were not run.** The commands they call were run directly.

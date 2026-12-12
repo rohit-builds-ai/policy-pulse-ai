@@ -1,5 +1,7 @@
 # Policy Pulse
 
+[![CI](https://github.com/rohit-builds-ai/policy-pulse-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/rohit-builds-ai/policy-pulse-ai/actions/workflows/ci.yml)
+
 **Cited answers to HR policy questions, or an honest "that isn't covered".**
 
 Employees ask about HR policy in their own words and get an answer with the exact passage it came from. When the policies don't cover something, Policy Pulse says so and passes the question to HR. HR's reply can be published, so the next person gets an answer straight away.
