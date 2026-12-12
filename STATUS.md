@@ -8,7 +8,7 @@ Run on Windows 11 with Python 3.11, Node 24 and Docker Desktop.
 
 | Check | Result |
 |---|---|
-| `python -m pytest tests` | 296 passed, 2 skipped without PostgreSQL. Those two passed against PostgreSQL 16 before suggested questions began following the policies |
+| `python -m pytest tests` | 301 passed, 2 skipped without PostgreSQL. Those two passed against PostgreSQL 16 before suggested questions began following the policies |
 | `python -m ruff check app tests scripts`, `python -m mypy app` | Clean |
 | `npm ci`, `npm run lint`, `npm run typecheck` (in `web`) | Clean |
 | `npx playwright test` with installed Chrome | 21 passed, including axe WCAG A/AA in both themes. Screenshots are captured in a separate run |
@@ -23,7 +23,7 @@ Run on Windows 11 with Python 3.11, Node 24 and Docker Desktop.
 - **No AI model was tested live.** Groq, OpenAI-compatible models, Neon and Qdrant Cloud are covered by mocks or local equivalents only.
 - **Google sign-in was tried once with Google itself, on 2026-12-11:** creating a workspace on this computer. Signing in again, joining through an invitation and access by domain were tested only against a stand-in that signs real tokens.
 - **Not hosted.** HTTPS, a domain and backups have not been set up or tried.
-- **CI has never run.** The folder isn't a Git repository yet.
+- **CI on GitHub:** the first run, on 2026-12-12, failed one security test on Linux. An uploaded name such as `..\..\win.ini.txt` kept its backslashes, because Linux does not treat them as folders. Files were never written outside the data folder; only the shown name was affected. Fixed, with tests. See the latest run on the [Actions page](https://github.com/rohit-builds-ai/policy-pulse-ai/actions).
 - **No screen reader testing.** Accessibility was checked with axe and keyboard tests.
 - **No load testing** with many people at once, and no outside security review.
 - **`make` targets were not run.** The commands they call were run directly.

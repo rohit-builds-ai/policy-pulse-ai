@@ -217,3 +217,14 @@ def test_env_example_uses_offline_defaults():
     assert active.get("EMBEDDING_PROVIDER", "offline") == "offline"
     assert "DATABASE_URL" not in active
     assert not any(k.endswith("API_KEY") and v for k, v in active.items())
+
+
+@pytest.mark.parametrize(
+    ("given", "shown"),
+    [("..\\..\\win.ini.txt", "win.ini.txt"), ("../../etc/passwd.txt", "passwd.txt"), ("C:\\x\\Leave.pdf", "Leave.pdf"), ("..", "upload"), (".txt", ".txt")],
+)
+def test_uploaded_names_lose_folders_written_either_way(given, shown):
+    # Linux treats a backslash as a normal character, so this must not rely on the system's path rules.
+    from policy_ai.ingest.validation import display_name
+
+    assert display_name(given) == shown

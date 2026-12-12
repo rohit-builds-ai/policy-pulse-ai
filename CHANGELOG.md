@@ -8,6 +8,7 @@ From a demo to something a company can set up and use.
 - A setup assistant that reads your policies, fills in the workspace, tests itself and asks only for what is missing.
 - Sign-up and sign-in with Google, off until configured.
 - Suggested questions on the Ask page are picked from the current policies, and change when they do. Questions HR writes stay.
+- Uploaded file names lose folder parts written with either slash, on every system.
 - Invitations, sign-in, and employee and HR admin roles.
 - Private question history for each person.
 - Questions can be sent to HR. Replies reach the employee and can be published as answers.

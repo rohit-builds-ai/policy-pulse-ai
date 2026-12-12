@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass
-from pathlib import Path
 
 from policy_ai.core.config import Settings
 from policy_ai.ingest.extractors import EXTENSION_MAP, ExtractionError, detect_extension, sniff_mime
@@ -70,4 +70,14 @@ def validate_upload(filename: str, data: bytes, settings: Settings) -> Upload:
     except ExtractionError as exc:
         raise ValidationError(exc.code, exc.message, 422) from exc
 
-    return Upload(filename=Path(filename).name, content_type=sniffed, data=data)
+    return Upload(filename=display_name(filename), content_type=sniffed, data=data)
+
+
+def display_name(filename: str) -> str:
+    """The last part of an uploaded name, with folders written either way removed.
+
+    The file is stored under its document id; this name is only shown. Splitting on both
+    separators gives the same result on Linux, where a backslash is not one.
+    """
+    name = re.split(r"[\\/]", filename)[-1].strip()
+    return "upload" if name in {"", ".", ".."} else name[:255]

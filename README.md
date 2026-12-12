@@ -98,7 +98,7 @@ Every result below comes from a run on Windows 11. [STATUS.md](STATUS.md) has th
 
 | Check | Result |
 |---|---|
-| Python tests (API, security, ingestion, search, Google sign-in) | 296 passed. 2 PostgreSQL tests are skipped without a database |
+| Python tests (API, security, ingestion, search, Google sign-in) | 301 passed. 2 PostgreSQL tests are skipped without a database |
 | Browser tests with Playwright, including axe accessibility checks in light and dark themes | 21 passed |
 | Ruff, mypy, ESLint, TypeScript | Clean |
 | `pip-audit`, `npm audit`, Gitleaks | Nothing found |
