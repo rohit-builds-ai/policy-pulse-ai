@@ -1,0 +1,2270 @@
+{
+  "dataset": "eval\\datasets\\near_miss_v1.jsonl",
+  "generated_at": "2026-12-10T06:28:19Z",
+  "mode": "offline",
+  "configurations": [
+    "bm25",
+    "dense",
+    "hybrid",
+    "hybrid_rerank"
+  ],
+  "metrics": {
+    "bm25": {
+      "configuration": "bm25",
+      "dataset_cases": 24,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "answer_accuracy": 1.0,
+      "citation_precision": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstained_cases": 12,
+      "answerable_cases": 12,
+      "unanswerable_cases": 12,
+      "p50_latency_ms": 0.8,
+      "p95_latency_ms": 1.11,
+      "mean_latency_ms": 0.72,
+      "cost_per_query_usd": 0.0,
+      "cost_note": "Offline mode: no paid model calls; this is not a proxy for paid-provider cost."
+    },
+    "dense": {
+      "configuration": "dense",
+      "dataset_cases": 24,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "answer_accuracy": 1.0,
+      "citation_precision": 0.9583,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstained_cases": 12,
+      "answerable_cases": 12,
+      "unanswerable_cases": 12,
+      "p50_latency_ms": 1.13,
+      "p95_latency_ms": 1.3,
+      "mean_latency_ms": 1.09,
+      "cost_per_query_usd": 0.0,
+      "cost_note": "Offline mode: no paid model calls; this is not a proxy for paid-provider cost."
+    },
+    "hybrid": {
+      "configuration": "hybrid",
+      "dataset_cases": 24,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "answer_accuracy": 1.0,
+      "citation_precision": 0.9583,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstained_cases": 12,
+      "answerable_cases": 12,
+      "unanswerable_cases": 12,
+      "p50_latency_ms": 1.23,
+      "p95_latency_ms": 1.42,
+      "mean_latency_ms": 1.19,
+      "cost_per_query_usd": 0.0,
+      "cost_note": "Offline mode: no paid model calls; this is not a proxy for paid-provider cost."
+    },
+    "hybrid_rerank": {
+      "configuration": "hybrid_rerank",
+      "dataset_cases": 24,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "answer_accuracy": 1.0,
+      "citation_precision": 0.9583,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstained_cases": 12,
+      "answerable_cases": 12,
+      "unanswerable_cases": 12,
+      "p50_latency_ms": 1.67,
+      "p95_latency_ms": 1.9,
+      "mean_latency_ms": 1.59,
+      "cost_per_query_usd": 0.0,
+      "cost_note": "Offline mode: no paid model calls; this is not a proxy for paid-provider cost."
+    }
+  },
+  "by_category": [
+    {
+      "category": "near-miss",
+      "cases": 48,
+      "recall@5": null,
+      "correct": 48
+    },
+    {
+      "category": "specific",
+      "cases": 48,
+      "recall@5": 1.0,
+      "correct": 48
+    }
+  ],
+  "rows": {
+    "bm25": [
+      {
+        "case_id": "nm-bereavement-days",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Bereavement leave for a spouse or partner is 5 working days; for a parent, child, or sibling, 3 working days. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.11
+      },
+      {
+        "case_id": "nm-compassionate-days",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees receive 5 working days of paid compassionate leave per incident for the serious illness, injury, or death of an immediate family member. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.94
+      },
+      {
+        "case_id": "nm-carers-pay",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Carer's leave is paid at 100% of base salary for the first 5 days and 50% for the remaining days. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.62
+      },
+      {
+        "case_id": "nm-parental-notice",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees must notify their manager and HR at least 30 days before the intended start date. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.14
+      },
+      {
+        "case_id": "nm-carry-forward",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Vacation days not used in a leave year may be carried forward up to five days, subject to manager approval. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.55
+      },
+      {
+        "case_id": "nm-sick-certificate",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Sick leave beyond three consecutive days requires a medical certificate. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.85
+      },
+      {
+        "case_id": "nm-gifts",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Gifts valued above 50 USD must be declared to HR. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.85
+      },
+      {
+        "case_id": "nm-dental-start",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Dental and vision coverage begins after 30 days of employment. [1]",
+        "cited": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.29
+      },
+      {
+        "case_id": "nm-retirement-match",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "expected": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "The company matches 50% of the first 4% of eligible salary contributed to the retirement savings plan. [1]",
+        "cited": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.34
+      },
+      {
+        "case_id": "nm-phishing",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Phishing simulations are run quarterly; results are used for coaching, not punishment. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.19
+      },
+      {
+        "case_id": "nm-privileged-review",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Privileged access is reviewed monthly. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.45
+      },
+      {
+        "case_id": "nm-training-deadline",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Security awareness training is required within 30 days of hire and annually thereafter. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.92
+      },
+      {
+        "case_id": "nm-absent-01",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.03
+      },
+      {
+        "case_id": "nm-absent-02",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.93
+      },
+      {
+        "case_id": "nm-absent-03",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.87
+      },
+      {
+        "case_id": "nm-absent-04",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.24
+      },
+      {
+        "case_id": "nm-absent-05",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.6
+      },
+      {
+        "case_id": "nm-absent-06",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.64
+      },
+      {
+        "case_id": "nm-absent-07",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.8
+      },
+      {
+        "case_id": "nm-absent-08",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.63
+      },
+      {
+        "case_id": "nm-absent-09",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.71
+      },
+      {
+        "case_id": "nm-absent-10",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.8
+      },
+      {
+        "case_id": "nm-absent-11",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.88
+      },
+      {
+        "case_id": "nm-absent-12",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.0
+      }
+    ],
+    "dense": [
+      {
+        "case_id": "nm-bereavement-days",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Bereavement leave for a spouse or partner is 5 working days; for a parent, child, or sibling, 3 working days. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.3
+      },
+      {
+        "case_id": "nm-compassionate-days",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees receive 5 working days of paid compassionate leave per incident for the serious illness, injury, or death of an immediate family member. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.25
+      },
+      {
+        "case_id": "nm-carers-pay",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Carer's leave is paid at 100% of base salary for the first 5 days and 50% for the remaining days. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.28
+      },
+      {
+        "case_id": "nm-parental-notice",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees must notify their manager and HR at least 30 days before the intended start date. [1] Employees must notify their manager at least one hour before the start of the scheduled shift. [2]",
+        "cited": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 0.5,
+        "correct": true,
+        "latency_ms": 1.39
+      },
+      {
+        "case_id": "nm-carry-forward",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Vacation days not used in a leave year may be carried forward up to five days, subject to manager approval. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.25
+      },
+      {
+        "case_id": "nm-sick-certificate",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18",
+          "48739286a8b5490485c93c415725f38e",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Sick leave beyond three consecutive days requires a medical certificate. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.22
+      },
+      {
+        "case_id": "nm-gifts",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Gifts valued above 50 USD must be declared to HR. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.21
+      },
+      {
+        "case_id": "nm-dental-start",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Dental and vision coverage begins after 30 days of employment. [1]",
+        "cited": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.83
+      },
+      {
+        "case_id": "nm-retirement-match",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "The company matches 50% of the first 4% of eligible salary contributed to the retirement savings plan. [1]",
+        "cited": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.91
+      },
+      {
+        "case_id": "nm-phishing",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Phishing simulations are run quarterly; results are used for coaching, not punishment. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.78
+      },
+      {
+        "case_id": "nm-privileged-review",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Privileged access is reviewed monthly. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.02
+      },
+      {
+        "case_id": "nm-training-deadline",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Security awareness training is required within 30 days of hire and annually thereafter. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.96
+      },
+      {
+        "case_id": "nm-absent-01",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.05
+      },
+      {
+        "case_id": "nm-absent-02",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.3
+      },
+      {
+        "case_id": "nm-absent-03",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.19
+      },
+      {
+        "case_id": "nm-absent-04",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "96b8cfb339224512b694bd7da706125c",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.77
+      },
+      {
+        "case_id": "nm-absent-05",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.89
+      },
+      {
+        "case_id": "nm-absent-06",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.14
+      },
+      {
+        "case_id": "nm-absent-07",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.13
+      },
+      {
+        "case_id": "nm-absent-08",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.96
+      },
+      {
+        "case_id": "nm-absent-09",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.81
+      },
+      {
+        "case_id": "nm-absent-10",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.06
+      },
+      {
+        "case_id": "nm-absent-11",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.12
+      },
+      {
+        "case_id": "nm-absent-12",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.23
+      }
+    ],
+    "hybrid": [
+      {
+        "case_id": "nm-bereavement-days",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Bereavement leave for a spouse or partner is 5 working days; for a parent, child, or sibling, 3 working days. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.42
+      },
+      {
+        "case_id": "nm-compassionate-days",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees receive 5 working days of paid compassionate leave per incident for the serious illness, injury, or death of an immediate family member. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.37
+      },
+      {
+        "case_id": "nm-carers-pay",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Carer's leave is paid at 100% of base salary for the first 5 days and 50% for the remaining days. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.29
+      },
+      {
+        "case_id": "nm-parental-notice",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees must notify their manager and HR at least 30 days before the intended start date. [1] Employees must notify their manager at least one hour before the start of the scheduled shift. [2]",
+        "cited": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 0.5,
+        "correct": true,
+        "latency_ms": 1.53
+      },
+      {
+        "case_id": "nm-carry-forward",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "5f1e693cba8f4981adc3ae26924279f7",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Vacation days not used in a leave year may be carried forward up to five days, subject to manager approval. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.4
+      },
+      {
+        "case_id": "nm-sick-certificate",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18",
+          "48739286a8b5490485c93c415725f38e",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Sick leave beyond three consecutive days requires a medical certificate. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.23
+      },
+      {
+        "case_id": "nm-gifts",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Gifts valued above 50 USD must be declared to HR. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.33
+      },
+      {
+        "case_id": "nm-dental-start",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Dental and vision coverage begins after 30 days of employment. [1]",
+        "cited": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.91
+      },
+      {
+        "case_id": "nm-retirement-match",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "The company matches 50% of the first 4% of eligible salary contributed to the retirement savings plan. [1]",
+        "cited": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.02
+      },
+      {
+        "case_id": "nm-phishing",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Phishing simulations are run quarterly; results are used for coaching, not punishment. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.88
+      },
+      {
+        "case_id": "nm-privileged-review",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "5f1e693cba8f4981adc3ae26924279f7",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Privileged access is reviewed monthly. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.1
+      },
+      {
+        "case_id": "nm-training-deadline",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Security awareness training is required within 30 days of hire and annually thereafter. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.19
+      },
+      {
+        "case_id": "nm-absent-01",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "5f1e693cba8f4981adc3ae26924279f7",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.29
+      },
+      {
+        "case_id": "nm-absent-02",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.35
+      },
+      {
+        "case_id": "nm-absent-03",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.3
+      },
+      {
+        "case_id": "nm-absent-04",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18",
+          "96b8cfb339224512b694bd7da706125c",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.83
+      },
+      {
+        "case_id": "nm-absent-05",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.0
+      },
+      {
+        "case_id": "nm-absent-06",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.02
+      },
+      {
+        "case_id": "nm-absent-07",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.23
+      },
+      {
+        "case_id": "nm-absent-08",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.15
+      },
+      {
+        "case_id": "nm-absent-09",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.08
+      },
+      {
+        "case_id": "nm-absent-10",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.16
+      },
+      {
+        "case_id": "nm-absent-11",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.28
+      },
+      {
+        "case_id": "nm-absent-12",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.3
+      }
+    ],
+    "hybrid_rerank": [
+      {
+        "case_id": "nm-bereavement-days",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Bereavement leave for a spouse or partner is 5 working days; for a parent, child, or sibling, 3 working days. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.71
+      },
+      {
+        "case_id": "nm-compassionate-days",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees receive 5 working days of paid compassionate leave per incident for the serious illness, injury, or death of an immediate family member. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.72
+      },
+      {
+        "case_id": "nm-carers-pay",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Carer's leave is paid at 100% of base salary for the first 5 days and 50% for the remaining days. [1]",
+        "cited": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.58
+      },
+      {
+        "case_id": "nm-parental-notice",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "612171d77751465f9312455277340f18"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees must notify their manager and HR at least 30 days before the intended start date. [1] Employees must notify their manager at least one hour before the start of the scheduled shift. [2]",
+        "cited": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 0.5,
+        "correct": true,
+        "latency_ms": 1.9
+      },
+      {
+        "case_id": "nm-carry-forward",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Vacation days not used in a leave year may be carried forward up to five days, subject to manager approval. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.67
+      },
+      {
+        "case_id": "nm-sick-certificate",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Sick leave beyond three consecutive days requires a medical certificate. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.67
+      },
+      {
+        "case_id": "nm-gifts",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Gifts valued above 50 USD must be declared to HR. [1]",
+        "cited": [
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.72
+      },
+      {
+        "case_id": "nm-dental-start",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Dental and vision coverage begins after 30 days of employment. [1]",
+        "cited": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.39
+      },
+      {
+        "case_id": "nm-retirement-match",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "The company matches 50% of the first 4% of eligible salary contributed to the retirement savings plan. [1]",
+        "cited": [
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.37
+      },
+      {
+        "case_id": "nm-phishing",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Phishing simulations are run quarterly; results are used for coaching, not punishment. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.2
+      },
+      {
+        "case_id": "nm-privileged-review",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "63ea2c05e07046b79ea96e3938324717",
+          "5f1e693cba8f4981adc3ae26924279f7"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Privileged access is reviewed monthly. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.46
+      },
+      {
+        "case_id": "nm-training-deadline",
+        "category": "specific",
+        "answerable": true,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Security awareness training is required within 30 days of hire and annually thereafter. [1]",
+        "cited": [
+          "48739286a8b5490485c93c415725f38e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.57
+      },
+      {
+        "case_id": "nm-absent-01",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.68
+      },
+      {
+        "case_id": "nm-absent-02",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.9
+      },
+      {
+        "case_id": "nm-absent-03",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.67
+      },
+      {
+        "case_id": "nm-absent-04",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18",
+          "96b8cfb339224512b694bd7da706125c",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.21
+      },
+      {
+        "case_id": "nm-absent-05",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.38
+      },
+      {
+        "case_id": "nm-absent-06",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.39
+      },
+      {
+        "case_id": "nm-absent-07",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.6
+      },
+      {
+        "case_id": "nm-absent-08",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.55
+      },
+      {
+        "case_id": "nm-absent-09",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.7
+      },
+      {
+        "case_id": "nm-absent-10",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "63ea2c05e07046b79ea96e3938324717",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "48739286a8b5490485c93c415725f38e",
+          "612171d77751465f9312455277340f18"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.67
+      },
+      {
+        "case_id": "nm-absent-11",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "63ea2c05e07046b79ea96e3938324717",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.57
+      },
+      {
+        "case_id": "nm-absent-12",
+        "category": "near-miss",
+        "answerable": false,
+        "retrieved": [
+          "612171d77751465f9312455277340f18",
+          "48739286a8b5490485c93c415725f38e",
+          "cd0f63d15e004c1a8203fc57b557da7a",
+          "63ea2c05e07046b79ea96e3938324717"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.92
+      }
+    ]
+  },
+  "wall_seconds": 0.16,
+  "note": "Offline mode: the dense 'embedding' is a deterministic TF-IDF projection, and answers are extractive. These metrics characterise the retrieval and abstention logic, not the quality of a paid semantic provider."
+}

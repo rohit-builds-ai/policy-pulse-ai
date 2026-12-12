@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Local state: databases and uploaded documents
+/data/
+/app/data/
+
+# Editor settings
+.vscode/

@@ -1,0 +1,57 @@
+# Changelog
+
+## 0.2.0 (2026-12-10)
+
+From a demo to something a company can set up and use.
+
+### Added
+- A setup assistant that reads your policies, fills in the workspace, tests itself and asks only for what is missing.
+- Sign-up and sign-in with Google, off until configured.
+- Suggested questions on the Ask page are picked from the current policies, and change when they do. Questions HR writes stay.
+- Invitations, sign-in, and employee and HR admin roles.
+- Private question history for each person.
+- Questions can be sent to HR. Replies reach the employee and can be published as answers.
+- An overview for HR: totals, unanswered questions, poor ratings and policies due for review.
+- A policy library that employees can read, with titles, replacement and review dates.
+- A pointer to a person when a question sounds sensitive.
+
+### Changed
+- New design throughout.
+- The browser no longer holds an API token. The web server passes requests to the API, whose port Docker no longer publishes.
+- Documents are split by section, so answers and sources are more precise.
+- Common everyday words, such as "PTO", now match policy wording.
+- Superseded documents are no longer searched.
+- The quality test uses its own copy of the sample documents.
+- Sample policies are optional.
+
+### Fixed
+- The passage splitter joined separate lines together.
+- A policy that mentioned an older one could be marked as superseded itself.
+- Question history is now also cleared on servers that never restart.
+
+### Upgrading from 0.1
+Your documents are kept. See [Upgrade and roll back](RUNBOOK.md#upgrade-and-roll-back). `NEXT_PUBLIC_API_BASE` and `NEXT_PUBLIC_API_TOKEN` are no longer used, and `ACCESS_TOKEN` is now only for scripts.
+
+## 0.1.0 (2026-12-10)
+
+First complete version. It runs locally; nothing is hosted.
+
+### What it does
+- Answers HR policy questions with the source passage highlighted, or says the documents don't cover them.
+- Adds PDF, DOCX and TXT documents, which are usable at once and gone from search when deleted.
+- Compares four search methods on a fixed question set, with every answer open to inspection.
+- Works offline by default, with optional Groq or OpenAI-compatible models, PostgreSQL and Qdrant.
+
+### Fixed since the first working build
+- `docker compose up` never became healthy, because the Qdrant check used a tool missing from its image.
+- Searches and deletes against a real Qdrant server failed.
+- The most recent upload could not be searched until the next change.
+- Citations could point to the wrong passage.
+- Planted instructions in a document could be quoted as an answer.
+- Evaluation always reported 100% accuracy.
+- API keys and bearer tokens could appear in logs despite redaction.
+- Near-miss questions were answered with the wrong rule half of the time on the test set.
+
+### Changed
+- The web app was rebuilt, with light and dark themes, a source drawer, a settings page and phone layouts.
+- Containers no longer run as root. If you have an older data volume, see "Permission denied" in the [runbook](RUNBOOK.md#problems).

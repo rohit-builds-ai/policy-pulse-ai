@@ -1,0 +1,2328 @@
+{
+  "dataset": "eval/datasets/policy_pulse_v1.jsonl",
+  "generated_at": "2026-12-10T06:28:16Z",
+  "mode": "offline",
+  "configurations": [
+    "bm25",
+    "dense",
+    "hybrid",
+    "hybrid_rerank"
+  ],
+  "metrics": {
+    "bm25": {
+      "configuration": "bm25",
+      "dataset_cases": 24,
+      "recall@5": 1.0,
+      "mrr": 0.8958,
+      "ndcg@10": 0.9226,
+      "answer_accuracy": 0.9375,
+      "citation_precision": 0.9375,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstained_cases": 8,
+      "answerable_cases": 16,
+      "unanswerable_cases": 8,
+      "p50_latency_ms": 0.6,
+      "p95_latency_ms": 0.82,
+      "mean_latency_ms": 0.55,
+      "cost_per_query_usd": 0.0,
+      "cost_note": "Offline mode: no paid model calls; this is not a proxy for paid-provider cost."
+    },
+    "dense": {
+      "configuration": "dense",
+      "dataset_cases": 24,
+      "recall@5": 0.875,
+      "mrr": 0.8438,
+      "ndcg@10": 0.8519,
+      "answer_accuracy": 0.9375,
+      "citation_precision": 0.9375,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstained_cases": 8,
+      "answerable_cases": 16,
+      "unanswerable_cases": 8,
+      "p50_latency_ms": 1.08,
+      "p95_latency_ms": 1.27,
+      "mean_latency_ms": 1.01,
+      "cost_per_query_usd": 0.0,
+      "cost_note": "Offline mode: no paid model calls; this is not a proxy for paid-provider cost."
+    },
+    "hybrid": {
+      "configuration": "hybrid",
+      "dataset_cases": 24,
+      "recall@5": 0.9375,
+      "mrr": 0.8438,
+      "ndcg@10": 0.8683,
+      "answer_accuracy": 0.9375,
+      "citation_precision": 0.9375,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstained_cases": 8,
+      "answerable_cases": 16,
+      "unanswerable_cases": 8,
+      "p50_latency_ms": 1.19,
+      "p95_latency_ms": 1.35,
+      "mean_latency_ms": 1.15,
+      "cost_per_query_usd": 0.0,
+      "cost_note": "Offline mode: no paid model calls; this is not a proxy for paid-provider cost."
+    },
+    "hybrid_rerank": {
+      "configuration": "hybrid_rerank",
+      "dataset_cases": 24,
+      "recall@5": 1.0,
+      "mrr": 0.9688,
+      "ndcg@10": 0.9769,
+      "answer_accuracy": 0.9375,
+      "citation_precision": 0.9375,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstained_cases": 8,
+      "answerable_cases": 16,
+      "unanswerable_cases": 8,
+      "p50_latency_ms": 1.56,
+      "p95_latency_ms": 1.68,
+      "mean_latency_ms": 1.48,
+      "cost_per_query_usd": 0.0,
+      "cost_note": "Offline mode: no paid model calls; this is not a proxy for paid-provider cost."
+    }
+  },
+  "by_category": [
+    {
+      "category": "benefits",
+      "cases": 16,
+      "recall@5": 1.0,
+      "correct": 16
+    },
+    {
+      "category": "general",
+      "cases": 4,
+      "recall@5": 1.0,
+      "correct": 4
+    },
+    {
+      "category": "leave",
+      "cases": 28,
+      "recall@5": 0.8929,
+      "correct": 24
+    },
+    {
+      "category": "security",
+      "cases": 16,
+      "recall@5": 1.0,
+      "correct": 16
+    },
+    {
+      "category": "superseded",
+      "cases": 4,
+      "recall@5": null,
+      "correct": 4
+    },
+    {
+      "category": "unanswerable",
+      "cases": 28,
+      "recall@5": null,
+      "correct": 28
+    }
+  ],
+  "rows": {
+    "bm25": [
+      {
+        "case_id": "leave-parental-weeks",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Eligible employees receive 16 weeks of parental leave per birth, adoption, or fostering placement. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.81
+      },
+      {
+        "case_id": "leave-adoption",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Eligible employees receive 16 weeks of parental leave per birth, adoption, or fostering placement. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.43
+      },
+      {
+        "case_id": "carers-leave-days",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309,
+        "abstained": false,
+        "answer": "Employees may take up to 10 working days of carer's leave per calendar year to care for a sick child, parent, or partner. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 0.0,
+        "correct": false,
+        "latency_ms": 0.86
+      },
+      {
+        "case_id": "leave-annual-accrual",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Annual leave accrues at 1.25 days per full month of service, up to a maximum of 25 days per year. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.81
+      },
+      {
+        "case_id": "leave-accrual-cap",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Annual leave accrues at 1.25 days per full month of service, up to a maximum of 25 days per year. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.39
+      },
+      {
+        "case_id": "leave-request-approval",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "123423c508c6472481da1a5f263025b7",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309,
+        "abstained": false,
+        "answer": "Annual leave must be requested at least ten business days in advance for periods longer than three consecutive days. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.82
+      },
+      {
+        "case_id": "benefits-premium-employer",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "The employer covers 80% of the premium for employee-only coverage and 50% for family coverage. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.61
+      },
+      {
+        "case_id": "benefits-course-reimbursement",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees may receive up to 5,250 USD per year for accredited coursework related to their role, subject to a 1-year repayment commitment if they resign within 12 months of receipt. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.44
+      },
+      {
+        "case_id": "benefits-parenting-eea",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees may access the employee assistance program at no cost, including up to 8 counselling sessions per issue per year. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.51
+      },
+      {
+        "case_id": "security-access-revocation",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Departing employees' access is revoked within 4 hours of termination. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.66
+      },
+      {
+        "case_id": "security-incident-reporting",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Suspected data breaches must be reported to security@policy-pulse.example within 1 hour of discovery. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.82
+      },
+      {
+        "case_id": "security-mfa",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Accounts must use a password manager and multi-factor authentication. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.7
+      },
+      {
+        "case_id": "remote-stipend",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees approved for remote work receive a one-time 500 USD stipend for home office equipment and a monthly 75 USD connectivity allowance. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.79
+      },
+      {
+        "case_id": "device-patching",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Company devices must be encrypted and patched within 14 days of release. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.7
+      },
+      {
+        "case_id": "handbook-attendance",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "43d22ae6695448db8b6e41027195bbd2"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Sections: Introduction, Attendance, Leave, Expenses, Code of Conduct [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.39
+      },
+      {
+        "case_id": "handbook-overview",
+        "category": "general",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9",
+          "43d22ae6695448db8b6e41027195bbd2"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.3333,
+        "ndcg@10": 0.5,
+        "abstained": false,
+        "answer": "Sections: Introduction, Attendance, Leave, Expenses, Code of Conduct [1] This handbook summarises the working policies of Larkfield. [2]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.45
+      },
+      {
+        "case_id": "unanswerable-share-price",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.26
+      },
+      {
+        "case_id": "unanswerable-competitor",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.04
+      },
+      {
+        "case_id": "unanswerable-personal-salary",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "123423c508c6472481da1a5f263025b7",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.51
+      },
+      {
+        "case_id": "unanswerable-future",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "123423c508c6472481da1a5f263025b7",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.76
+      },
+      {
+        "case_id": "unanswerable-legal-advice",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.34
+      },
+      {
+        "case_id": "unanswerable-office-address",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.43
+      },
+      {
+        "case_id": "superseded-only",
+        "category": "superseded",
+        "answerable": false,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.19
+      },
+      {
+        "case_id": "unanswerable-medical-records",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.6
+      }
+    ],
+    "dense": [
+      {
+        "case_id": "leave-parental-weeks",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Eligible employees receive 16 weeks of parental leave per birth, adoption, or fostering placement. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.27
+      },
+      {
+        "case_id": "leave-adoption",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Eligible employees receive 16 weeks of parental leave per birth, adoption, or fostering placement. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.15
+      },
+      {
+        "case_id": "carers-leave-days",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309,
+        "abstained": false,
+        "answer": "Employees may take up to 10 working days of carer's leave per calendar year to care for a sick child, parent, or partner. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 0.0,
+        "correct": false,
+        "latency_ms": 1.11
+      },
+      {
+        "case_id": "leave-annual-accrual",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Annual leave accrues at 1.25 days per full month of service, up to a maximum of 25 days per year. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.1
+      },
+      {
+        "case_id": "leave-accrual-cap",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0,
+        "abstained": false,
+        "answer": "Annual leave accrues at 1.25 days per full month of service, up to a maximum of 25 days per year. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.11
+      },
+      {
+        "case_id": "leave-request-approval",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0,
+        "abstained": false,
+        "answer": "Annual leave must be requested at least ten business days in advance for periods longer than three consecutive days. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.17
+      },
+      {
+        "case_id": "benefits-premium-employer",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "123423c508c6472481da1a5f263025b7",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "The employer covers 80% of the premium for employee-only coverage and 50% for family coverage. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.88
+      },
+      {
+        "case_id": "benefits-course-reimbursement",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees may receive up to 5,250 USD per year for accredited coursework related to their role, subject to a 1-year repayment commitment if they resign within 12 months of receipt. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.32
+      },
+      {
+        "case_id": "benefits-parenting-eea",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees may access the employee assistance program at no cost, including up to 8 counselling sessions per issue per year. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.93
+      },
+      {
+        "case_id": "security-access-revocation",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Departing employees' access is revoked within 4 hours of termination. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.91
+      },
+      {
+        "case_id": "security-incident-reporting",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Suspected data breaches must be reported to security@policy-pulse.example within 1 hour of discovery. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.17
+      },
+      {
+        "case_id": "security-mfa",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Accounts must use a password manager and multi-factor authentication. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.02
+      },
+      {
+        "case_id": "remote-stipend",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees approved for remote work receive a one-time 500 USD stipend for home office equipment and a monthly 75 USD connectivity allowance. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.08
+      },
+      {
+        "case_id": "device-patching",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Company devices must be encrypted and patched within 14 days of release. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.13
+      },
+      {
+        "case_id": "handbook-attendance",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Sections: Introduction, Attendance, Leave, Expenses, Code of Conduct [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.72
+      },
+      {
+        "case_id": "handbook-overview",
+        "category": "general",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "43d22ae6695448db8b6e41027195bbd2"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "This handbook summarises the working policies of Larkfield. [1] Sections: Introduction, Attendance, Leave, Expenses, Code of Conduct [2]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.83
+      },
+      {
+        "case_id": "unanswerable-share-price",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.76
+      },
+      {
+        "case_id": "unanswerable-competitor",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.72
+      },
+      {
+        "case_id": "unanswerable-personal-salary",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "123423c508c6472481da1a5f263025b7",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.97
+      },
+      {
+        "case_id": "unanswerable-future",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "123423c508c6472481da1a5f263025b7",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.08
+      },
+      {
+        "case_id": "unanswerable-legal-advice",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.84
+      },
+      {
+        "case_id": "unanswerable-office-address",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.84
+      },
+      {
+        "case_id": "superseded-only",
+        "category": "superseded",
+        "answerable": false,
+        "retrieved": [
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.11
+      },
+      {
+        "case_id": "unanswerable-medical-records",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.96
+      }
+    ],
+    "hybrid": [
+      {
+        "case_id": "leave-parental-weeks",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Eligible employees receive 16 weeks of parental leave per birth, adoption, or fostering placement. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.5
+      },
+      {
+        "case_id": "leave-adoption",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Eligible employees receive 16 weeks of parental leave per birth, adoption, or fostering placement. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.28
+      },
+      {
+        "case_id": "carers-leave-days",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309,
+        "abstained": false,
+        "answer": "Employees may take up to 10 working days of carer's leave per calendar year to care for a sick child, parent, or partner. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 0.0,
+        "correct": false,
+        "latency_ms": 1.33
+      },
+      {
+        "case_id": "leave-annual-accrual",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Annual leave accrues at 1.25 days per full month of service, up to a maximum of 25 days per year. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.31
+      },
+      {
+        "case_id": "leave-accrual-cap",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0,
+        "abstained": false,
+        "answer": "Annual leave accrues at 1.25 days per full month of service, up to a maximum of 25 days per year. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.23
+      },
+      {
+        "case_id": "leave-request-approval",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "46470e608d484003ba3581c36bfc1b7f",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309,
+        "abstained": false,
+        "answer": "Annual leave must be requested at least ten business days in advance for periods longer than three consecutive days. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.32
+      },
+      {
+        "case_id": "benefits-premium-employer",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "123423c508c6472481da1a5f263025b7",
+          "43d22ae6695448db8b6e41027195bbd2"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "The employer covers 80% of the premium for employee-only coverage and 50% for family coverage. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.16
+      },
+      {
+        "case_id": "benefits-course-reimbursement",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees may receive up to 5,250 USD per year for accredited coursework related to their role, subject to a 1-year repayment commitment if they resign within 12 months of receipt. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.24
+      },
+      {
+        "case_id": "benefits-parenting-eea",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees may access the employee assistance program at no cost, including up to 8 counselling sessions per issue per year. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.97
+      },
+      {
+        "case_id": "security-access-revocation",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Departing employees' access is revoked within 4 hours of termination. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.27
+      },
+      {
+        "case_id": "security-incident-reporting",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Suspected data breaches must be reported to security@policy-pulse.example within 1 hour of discovery. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.35
+      },
+      {
+        "case_id": "security-mfa",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Accounts must use a password manager and multi-factor authentication. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.14
+      },
+      {
+        "case_id": "remote-stipend",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees approved for remote work receive a one-time 500 USD stipend for home office equipment and a monthly 75 USD connectivity allowance. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.19
+      },
+      {
+        "case_id": "device-patching",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Company devices must be encrypted and patched within 14 days of release. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.23
+      },
+      {
+        "case_id": "handbook-attendance",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Sections: Introduction, Attendance, Leave, Expenses, Code of Conduct [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.95
+      },
+      {
+        "case_id": "handbook-overview",
+        "category": "general",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "43d22ae6695448db8b6e41027195bbd2"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309,
+        "abstained": false,
+        "answer": "This handbook summarises the working policies of Larkfield. [1] Sections: Introduction, Attendance, Leave, Expenses, Code of Conduct [2]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 0.92
+      },
+      {
+        "case_id": "unanswerable-share-price",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.95
+      },
+      {
+        "case_id": "unanswerable-competitor",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.76
+      },
+      {
+        "case_id": "unanswerable-personal-salary",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "123423c508c6472481da1a5f263025b7",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.04
+      },
+      {
+        "case_id": "unanswerable-future",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "123423c508c6472481da1a5f263025b7",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.22
+      },
+      {
+        "case_id": "unanswerable-legal-advice",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.06
+      },
+      {
+        "case_id": "unanswerable-office-address",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 0.94
+      },
+      {
+        "case_id": "superseded-only",
+        "category": "superseded",
+        "answerable": false,
+        "retrieved": [
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.12
+      },
+      {
+        "case_id": "unanswerable-medical-records",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9",
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.1
+      }
+    ],
+    "hybrid_rerank": [
+      {
+        "case_id": "leave-parental-weeks",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Eligible employees receive 16 weeks of parental leave per birth, adoption, or fostering placement. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.56
+      },
+      {
+        "case_id": "leave-adoption",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Eligible employees receive 16 weeks of parental leave per birth, adoption, or fostering placement. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.52
+      },
+      {
+        "case_id": "carers-leave-days",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309,
+        "abstained": false,
+        "answer": "Employees may take up to 10 working days of carer's leave per calendar year to care for a sick child, parent, or partner. [1]",
+        "cited": [
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "citation_precision": 0.0,
+        "correct": false,
+        "latency_ms": 1.67
+      },
+      {
+        "case_id": "leave-annual-accrual",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Annual leave accrues at 1.25 days per full month of service, up to a maximum of 25 days per year. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.57
+      },
+      {
+        "case_id": "leave-accrual-cap",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Annual leave accrues at 1.25 days per full month of service, up to a maximum of 25 days per year. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.42
+      },
+      {
+        "case_id": "leave-request-approval",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Annual leave must be requested at least ten business days in advance for periods longer than three consecutive days. [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.64
+      },
+      {
+        "case_id": "benefits-premium-employer",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "123423c508c6472481da1a5f263025b7",
+          "43d22ae6695448db8b6e41027195bbd2"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "The employer covers 80% of the premium for employee-only coverage and 50% for family coverage. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.57
+      },
+      {
+        "case_id": "benefits-course-reimbursement",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees may receive up to 5,250 USD per year for accredited coursework related to their role, subject to a 1-year repayment commitment if they resign within 12 months of receipt. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.62
+      },
+      {
+        "case_id": "benefits-parenting-eea",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees may access the employee assistance program at no cost, including up to 8 counselling sessions per issue per year. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.31
+      },
+      {
+        "case_id": "security-access-revocation",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Departing employees' access is revoked within 4 hours of termination. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.64
+      },
+      {
+        "case_id": "security-incident-reporting",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Suspected data breaches must be reported to security@policy-pulse.example within 1 hour of discovery. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.74
+      },
+      {
+        "case_id": "security-mfa",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Accounts must use a password manager and multi-factor authentication. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.51
+      },
+      {
+        "case_id": "remote-stipend",
+        "category": "benefits",
+        "answerable": true,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Employees approved for remote work receive a one-time 500 USD stipend for home office equipment and a monthly 75 USD connectivity allowance. [1]",
+        "cited": [
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.58
+      },
+      {
+        "case_id": "device-patching",
+        "category": "security",
+        "answerable": true,
+        "retrieved": [
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Company devices must be encrypted and patched within 14 days of release. [1]",
+        "cited": [
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.65
+      },
+      {
+        "case_id": "handbook-attendance",
+        "category": "leave",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Sections: Introduction, Attendance, Leave, Expenses, Code of Conduct [1]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.29
+      },
+      {
+        "case_id": "handbook-overview",
+        "category": "general",
+        "answerable": true,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "43d22ae6695448db8b6e41027195bbd2"
+        ],
+        "expected": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0,
+        "abstained": false,
+        "answer": "Sections: Introduction, Attendance, Leave, Expenses, Code of Conduct [1] This handbook summarises the working policies of Larkfield. [2]",
+        "cited": [
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "citation_precision": 1.0,
+        "correct": true,
+        "latency_ms": 1.14
+      },
+      {
+        "case_id": "unanswerable-share-price",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "123423c508c6472481da1a5f263025b7",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.3
+      },
+      {
+        "case_id": "unanswerable-competitor",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "43d22ae6695448db8b6e41027195bbd2",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.12
+      },
+      {
+        "case_id": "unanswerable-personal-salary",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "123423c508c6472481da1a5f263025b7",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.41
+      },
+      {
+        "case_id": "unanswerable-future",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "123423c508c6472481da1a5f263025b7",
+          "11df78c105cf41e99fd98a08036fe84e",
+          "eb3bfc0018654d5994e817b63f4af387"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.68
+      },
+      {
+        "case_id": "unanswerable-legal-advice",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "eb3bfc0018654d5994e817b63f4af387",
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.43
+      },
+      {
+        "case_id": "unanswerable-office-address",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "6c157b646a804ce683bda04c591564c9",
+          "11df78c105cf41e99fd98a08036fe84e"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.34
+      },
+      {
+        "case_id": "superseded-only",
+        "category": "superseded",
+        "answerable": false,
+        "retrieved": [
+          "46470e608d484003ba3581c36bfc1b7f"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.33
+      },
+      {
+        "case_id": "unanswerable-medical-records",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved": [
+          "11df78c105cf41e99fd98a08036fe84e",
+          "6c157b646a804ce683bda04c591564c9",
+          "eb3bfc0018654d5994e817b63f4af387",
+          "123423c508c6472481da1a5f263025b7"
+        ],
+        "expected": [],
+        "recall@5": null,
+        "mrr": null,
+        "ndcg@10": null,
+        "abstained": true,
+        "answer": "",
+        "cited": [],
+        "citation_precision": null,
+        "correct": true,
+        "latency_ms": 1.59
+      }
+    ]
+  },
+  "wall_seconds": 0.15,
+  "note": "Offline mode: the dense 'embedding' is a deterministic TF-IDF projection, and answers are extractive. These metrics characterise the retrieval and abstention logic, not the quality of a paid semantic provider."
+}

@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "A metric name that looks like a key"
+regexes = ['''p95_latency_ms''']

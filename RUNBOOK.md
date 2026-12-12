@@ -1,0 +1,95 @@
+# Runbook
+
+## Start and stop
+
+```bash
+docker compose up --build --wait    # web on :3000, with the API, PostgreSQL and Qdrant behind it
+docker compose down                 # keeps data
+docker compose down -v              # deletes everything, including accounts
+```
+
+Only the web port is published, and only to this machine. The web server passes `/api` to the API. To run without Docker, see the [README](README.md#try-it).
+
+## Put it on a network
+
+1. Set `SETUP_CODE` and `POSTGRES_PASSWORD` in `.env` before the first start. PostgreSQL keeps the password it was created with, so changing the setting later isn't enough.
+2. Put an HTTPS reverse proxy in front of port 3000. Make sure it sends `X-Forwarded-Proto` and allows uploads of `MAX_UPLOAD_MB`.
+3. Open the site, create the workspace with the setup code, and invite people.
+
+These steps have not been tried on a real host yet. See also [Before real use](SECURITY.md#before-real-use).
+
+## Turn on Google sign-in
+
+You need a Google account that can create a project in the [Google Cloud console](https://console.cloud.google.com/). The menu names there may change.
+
+1. Create a project and set up its OAuth consent screen. Choose **Internal** if everyone is in your Google Workspace, otherwise **External**. The app asks only for `openid`, `email` and `profile`.
+2. Create an OAuth client of type **Web application**.
+3. Under **Authorized redirect URIs**, add your address followed by `/api/google/callback`. It must match exactly:
+   - on this computer: `http://localhost:3000/api/google/callback`
+   - on a server: `https://policies.example.com/api/google/callback`
+4. Put the client ID and secret in `.env` as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, and set `PUBLIC_URL` to the address people open.
+5. Restart the API. With Docker, run `docker compose up -d`. **Continue with Google** appears on the sign-in, setup and invitation pages.
+
+While an External app is in testing, only the test users you list at Google can sign in. Publish it before inviting others.
+
+Only invited people can join. To let everyone in your Google Workspace join as an employee, set `GOOGLE_SIGNUP_DOMAIN`. Someone who leaves can't sign in with Google once their Google account is suspended, but a session already open lasts up to 14 days, so remove their access here too.
+
+If the secret leaks, create a new one at Google, update `.env`, restart, and delete the old one.
+
+## People
+
+- **Invite:** People, then Invite. Copy each link and send it. Links work once, for 7 days.
+- **Forgotten password:** an admin makes a new link for that person on the People page.
+- **Someone leaves:** remove their access on the People page. Their sessions end at once.
+- **The only admin is locked out:** there is no recovery command yet. Keep two admins.
+
+## Check health
+
+```bash
+docker compose exec api python -c "import urllib.request as u; print(u.urlopen('http://127.0.0.1:8011/health').read().decode())"
+```
+
+Without Docker: `curl http://127.0.0.1:8011/health`.
+
+| Field | Good | Otherwise |
+|---|---|---|
+| `status` | `ok` | `degraded`: the database is not reachable |
+| `checks.vector_store` | `qdrant` | `local-fallback`: Qdrant was not reachable at start, so vectors are in memory |
+| `checks.llm` | `mock`, or your provider | Shows configuration only; the provider isn't called |
+
+`/health` returns 200 even when degraded, so alert on `status`. Logs are JSON lines on standard output.
+
+## Problems
+
+| Symptom | Cause and fix |
+|---|---|
+| The web app can't reach the server | The API is down, or the web app was built with the wrong `API_URL`. That setting is read at build time. |
+| Large uploads fail | `MAX_UPLOAD_MB` was raised for the API only. Rebuild the web app with the same value, and check the proxy's limit. |
+| "Searched by keyword only" | Qdrant stopped. Start it again; the API reconnects by itself. |
+| `local-fallback` when Qdrant is running | It was down when the API started. Restart the API. |
+| Google shows `redirect_uri_mismatch` | The address registered at Google differs from `PUBLIC_URL` plus `/api/google/callback`. Check http or https, the port, and the final slash. |
+| "Open … to continue with Google" | The site was opened at another address, such as `127.0.0.1` instead of `localhost`. Use `PUBLIC_URL`. |
+| "Something went wrong with Google" | See `google_sign_in_refused` in the API log. Often a wrong client secret, or a server clock that is off by more than a minute. |
+| Sign-in is paused | Ten failed attempts for that email address. Wait 15 minutes, or restart the API. |
+| People are signed out at once | `COOKIE_SECURE=true` without HTTPS. |
+| "The answer service is unavailable" | The model provider failed, or `LLM_API_KEY` is missing. `LLM_PROVIDER=mock` goes back to quoted answers. |
+| A PDF is rejected for too little text | It is probably a scan. Run OCR on it first. |
+| Permission denied under `/data` | The volume was created by an older image that ran as root. Run `docker compose run --rm --no-deps --user root --entrypoint chown api -R policy /data`, then start again. |
+
+## Data
+
+- **Rebuild the search index:** restart the API. Both indexes are rebuilt from the database.
+- **Back up:** PostgreSQL and the uploads folder. Qdrant can be rebuilt from PostgreSQL.
+
+```bash
+docker compose exec -T db pg_dump -U policy policy_pulse > backup.sql
+docker compose cp api:/data/uploads ./uploads-backup
+```
+
+Restoring a backup has not been rehearsed yet.
+
+## Upgrade and roll back
+
+Back up first. On start, the API creates missing tables and adds missing columns, and never removes any. A 0.1 database keeps its documents, including sample ones, and asks you to create the workspace. Questions from 0.1 belong to nobody, so they appear in no one's history. Replace documents added in 0.1 so that they are split into sections.
+
+Images aren't published or versioned yet. To roll back, restore the earlier code and its backup.

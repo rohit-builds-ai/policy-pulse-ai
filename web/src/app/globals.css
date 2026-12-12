@@ -1,0 +1,207 @@
+/* Policy Pulse: design tokens.
+ *
+ * Two voices: the app speaks in a sans serif, the company's documents in a serif.
+ * Yellow is the highlighter pen. It marks quoted words, the current place and the
+ * logo, and nothing else. Radius 6/10/14, motion 120–220 ms, 2 px focus ring, AA text.
+ */
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f3f5f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f8f9fc;
+  --color-surface-muted: #e8ecf3;
+  --color-ink: #101828;
+  --color-ink-2: #364152;
+  --color-muted: #566074;
+  --color-faint: #626c80;
+  --color-line: #dde2eb;
+  --color-line-strong: #bcc5d3;
+
+  --color-accent: #2353b5;
+  --color-accent-strong: #193f90;
+  --color-accent-soft: #e7edfb;
+  --color-on-accent: #ffffff;
+
+  --color-nav: #13223d;
+  --color-nav-hover: #1f3154;
+  --color-nav-ink: #f1f5fc;
+  --color-nav-muted: #b4c1d8;
+  --color-pen: #ffd74a;
+
+  --color-ok: #1c6840;
+  --color-ok-soft: #e3f1e9;
+  --color-warn: #7d5000;
+  --color-warn-soft: #fbf0dc;
+  --color-danger: #992828;
+  --color-danger-soft: #f9e7e7;
+  --color-mark: #ffe894;
+
+  /* Checked for colour-blind separation and 3:1 contrast on the card surface. */
+  --color-chart-1: #2353b5;
+  --color-chart-2: #c77700;
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+
+  /* controls / cards / panels */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --default-transition-duration: 120ms;
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #0e121a;
+  --color-surface: #161b24;
+  --color-surface-2: #1b212c;
+  --color-surface-muted: #262e3b;
+  --color-ink: #edf1f7;
+  --color-ink-2: #c6cedb;
+  --color-muted: #a1acbd;
+  --color-faint: #949fb1;
+  --color-line: #2a3240;
+  --color-line-strong: #475266;
+
+  --color-accent: #9bbcf7;
+  --color-accent-strong: #bcd3fb;
+  --color-accent-soft: #1e2d4a;
+  --color-on-accent: #0d1a33;
+
+  --color-nav: #0a0e16;
+  --color-nav-hover: #1a2231;
+
+  --color-ok: #7fcfa2;
+  --color-ok-soft: #173026;
+  --color-warn: #e5b965;
+  --color-warn-soft: #33290f;
+  --color-danger: #f0a0a0;
+  --color-danger-soft: #3a1d1f;
+  --color-mark: #5c4a0d;
+
+  --color-chart-1: #5b8def;
+  --color-chart-2: #c98a1b;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---- Motion. Each animation marks a state change; none of them loop except
+ * the loading skeleton. All are disabled under prefers-reduced-motion. ---- */
+
+/* New answer: the text arrives first, then its sources, so the eye follows
+ * claim -> evidence. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.animate-rise {
+  animation: rise 220ms var(--ease-out-soft) backwards;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.45;
+  }
+}
+.animate-pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+/* Native <dialog>: the browser supplies the focus trap, Escape and inert page.
+ * allow-discrete lets it animate on close as well as on open. */
+dialog.sheet,
+dialog.modal {
+  opacity: 0;
+  transition:
+    opacity 180ms ease-out,
+    transform 220ms var(--ease-out-soft),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+dialog.sheet {
+  transform: translateX(32px);
+}
+dialog.sheet.from-left {
+  transform: translateX(-32px);
+}
+dialog.modal {
+  transform: translateY(8px) scale(0.985);
+}
+dialog.sheet[open],
+dialog.modal[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  dialog.sheet[open],
+  dialog.modal[open] {
+    opacity: 0;
+  }
+  dialog.sheet[open] {
+    transform: translateX(32px);
+  }
+  dialog.sheet.from-left[open] {
+    transform: translateX(-32px);
+  }
+  dialog.modal[open] {
+    transform: translateY(8px) scale(0.985);
+  }
+}
+dialog::backdrop {
+  background: rgb(10 14 20 / 0);
+  transition:
+    background 180ms ease-out,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+dialog[open]::backdrop {
+  background: rgb(10 14 20 / 0.45);
+}
+@starting-style {
+  dialog[open]::backdrop {
+    background: rgb(10 14 20 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}

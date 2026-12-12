@@ -1,0 +1,14 @@
+{
+  "documents": 10,
+  "chunks": 2000,
+  "queries": 100,
+  "ingest_ms": {
+    "first": 237,
+    "last": 2170
+  },
+  "query_ms": {
+    "p50": 13.0,
+    "p95": 15.6
+  },
+  "environment": "Windows AMD64, Python 3.11.15"
+}

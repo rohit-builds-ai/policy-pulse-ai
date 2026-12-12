@@ -1,0 +1,147 @@
+# Architecture Decision Records
+
+## ADR-001 — Separate relational metadata and vector search
+**Decision:** Use Neon PostgreSQL for relational application data and Qdrant for vector embeddings/search.
+**Reason:** They solve different data access problems and are complementary.
+**Trade-off:** Two services add operational complexity; keep local Docker/dev setup and health checks simple.
+**Status:** Accepted. Local default is SQLite (same SQL surface, documented); Docker Compose provides PostgreSQL 16 so the production-shaped path is one environment variable away.
+
+## ADR-002 — Hybrid retrieval
+**Decision:** Evaluate BM25 and dense retrieval separately before combining them.
+**Reason:** Exact terms, identifiers, and policy names can benefit from lexical search; semantic queries benefit from dense retrieval.
+**Status:** Accepted; must be validated with the fixed evaluation set before being claimed better than either baseline.
+
+## ADR-003 — Deterministic demo mode
+**Decision:** Provide a no-paid-key demo path.
+**Reason:** Recruiters should be able to try the workflow without provisioning a model account.
+**Details:** Offline mode uses deterministic hashed TF-IDF embeddings and a clearly labelled extractive answer generator. It is not claimed to match LLM quality; it proves the pipeline, citations, abstention, and evaluation harness. A real provider can be enabled by configuration.
+
+## ADR-004 — Evaluation before the answer model
+**Decision:** Build the retrieval and evaluation harness before investing in answer-generation quality.
+**Reason:** If retrieval misses the passage, a better generator cannot fix it. A fixed, versioned dataset with baselines makes later improvements measurable.
+**Trade-off:** Upfront measurement work; payoff is that no feature ships without a comparison.
+
+## ADR-005 — Storage portability for the offline demo
+**Decision:** Use SQLAlchemy with a portable subset of SQL so the same code runs on SQLite locally and PostgreSQL in Docker.
+**Reason:** Neon/Postgres is the target, but the demo must run without a hosted account. JSON is used for retrieval diagnostics; no Postgres-specific syntax in domain logic; JSONB only where the driver supports it, with a JSON fallback.
+**Trade-off:** Some operational features (e.g. advanced indexing, JSONB operators) are deferred; acceptable for this scale.
+
+## ADR-006 — Evidence-first extractive answers in demo mode
+**Decision:** In demo/offline mode, answers are composed from the highest-ranked evidence sentences, with every sentence tied to a citation, rather than free-form generation.
+**Reason:** Guarantees that every claim in the demo is traceable to a passage and keeps abstention honest. It also makes the demo deterministic and cheap.
+**Trade-off:** Answers are less fluent and cannot synthesise across passages as flexibly as an LLM. Clearly labelled; the provider interface supports real generation later.
+
+## ADR-007 — Reciprocal Rank Fusion for hybrid retrieval
+**Decision:** Fuse BM25 and dense rankings with RRF (k=60, weights configurable) rather than score normalisation across two different scales.
+**Reason:** RRF is robust to incompatible score ranges, deterministic, and easy to explain; it avoids arbitrary normalisation choices that can mask retrieval problems.
+**Trade-off:** It discards calibrated scores; mitigated by returning raw scores in diagnostics and evaluating fusion variants.
+
+## ADR-008 — Explicit abstention thresholds, not model guesswork
+**Decision:** Decline when search finds no passage above a score floor, or when the answerer finds no sentence that meets configured thresholds.
+**Reason:** Declining must be testable behaviour, not something hoped for from a prompt.
+**Trade-off:** A badly set threshold declines questions it could answer. Both kinds of error are measured.
+**Status:** Accepted, refined by ADR-012. The original plan was to decide from search scores alone. Those scores did not separate answerable from unanswerable questions, so the decisive check is in the answerer.
+
+## ADR-009 — Bearer tokens, always required
+**Decision:** Every data route needs a bearer token, in demo mode too. Use one shared `ACCESS_TOKEN`, or `API_KEYS` to give callers names.
+**Reason:** The first version left demo mode open, so one wrong setting could have exposed every document. Single sign-on is out of scope.
+**Trade-off:** The web app ships its token to the browser, so this is not user authentication.
+**Status:** Superseded by ADR-018. Tokens remain for scripts.
+
+## ADR-010 — Qdrant as the vector store with a local fallback
+**Decision:** Qdrant is the default vector store (Docker, or a URL); a deterministic local index fallback exists for runs without Docker, clearly reported in health/stats.
+**Reason:** The PRD requires Qdrant; the demo must run anywhere. The fallback must never silently pretend to be semantic retrieval — it is labelled in every response and in the UI.
+**Trade-off:** Two code paths to maintain; mitigated by one retrieval interface and tests that assert which backend served a query.
+
+The fallback searches with NumPy. A plain Python loop took 1.6 s (p95) at 2,000 passages; NumPy took 28 ms with identical evaluation scores.
+
+## ADR-011 — Never answer from passages that contain instructions
+**Decision:** Drop passages that match prompt-injection patterns before answering, for every provider. Keep the document and flag it.
+**Reason:** Telling a model to ignore instructions is not enough, and the quoting answerer could repeat planted text word for word.
+**Trade-off:** A real policy that discusses such text can't be quoted from that passage. New wording can avoid the patterns.
+
+## ADR-012 — Require every key word of the question in the evidence
+**Decision:** The quoting answerer declines if any key word, after stemming, is missing from all retrieved passages. It then ranks sentences by shared key words, with rare words counting more.
+**Reason:** Counting shared words answered a question about one kind of leave with the rule for another. On the near-miss set it wrongly answered 6 of 12.
+**Trade-off:** Synonyms cause declines: correct answers on that set went from 12 to 11 of 12, while correct declines went from 6 to 12 of 12. A language model provider does not use this rule.
+**Status:** Accepted, refined by ADR-021.
+
+## ADR-013 — Rerank by default
+**Decision:** `RERANK_ENABLED=true`, using word overlap.
+**Reason:** It has the best ranking scores on the main set (MRR 0.969 against 0.781 without) for about 3 ms more.
+**Trade-off:** The set is small, and correct answers are the same with or without it. Compare again with a semantic embedding model.
+
+## ADR-014 — Evaluate the answer the user would see
+**Decision:** Score evaluation through the real search and answer path, checking facts, cited documents and declines.
+**Reason:** The earlier harness reported accuracy of 1.00 whatever the system answered.
+**Trade-off:** One wrong label or missing key fact moves the score. Known cases are listed in `EVALUATION.md` and the set stays frozen.
+
+## ADR-015 — Reject unreadable files without keeping them
+**Decision:** Files that fail validation return an error and leave no record. Only failures after validation leave a "failed" document, and uploading the file again replaces it.
+**Reason:** The person uploading sees the reason at once, and the library isn't filled with files that were never accepted.
+**Trade-off:** There is no history of rejected uploads.
+
+## ADR-016 — Native dialogs, hash navigation, no UI library
+**Decision:** Build drawers and dialogs on `<dialog>`, keep each view in the URL hash, and animate with CSS only.
+**Reason:** The browser supplies the focus trap, Escape and inert background. Links to views and the Back button work without a router.
+**Trade-off:** Browsers without `@starting-style` show dialogs without the opening animation.
+
+## ADR-017 — Keep questions for 30 days
+**Decision:** Delete questions, answers and feedback older than `RETENTION_DAYS` when the server starts, then on the first question of each day.
+**Reason:** HR questions can be sensitive, and no scheduler is needed.
+**Trade-off:** If nobody asks anything, nothing is deleted until someone does. Questions sent to HR are kept, because they are a conversation with a person.
+
+## ADR-018 — Accounts with two roles, built in
+**Decision:** People have accounts with a password and are employees or HR admins. Sessions are random tokens in an HttpOnly cookie, stored as hashes. People join through one-time links.
+**Reason:** Private history, replies from HR and admin-only documents all need to know who is asking. Built-in accounts work offline and need no outside service.
+**Alternatives:** A hosted login service adds a cost and a dependency. Google sign-in was added later (ADR-025).
+**Trade-off:** We own password security, and there is no second factor. HR must send links by hand until email is added.
+
+## ADR-019 — One origin, through the web server
+**Decision:** The browser calls `/api` on the web server, which passes it to the API. Docker publishes only the web port.
+**Reason:** Cookies work without cross-site exceptions, no token reaches the browser, and there is one address to protect.
+**Trade-off:** The API address and upload limit are fixed when the web app is built. Every upload passes through two servers.
+
+## ADR-020 — One passage per section
+**Decision:** Split documents at headings, and split long sections further.
+**Reason:** Fixed-size windows mixed several rules in one passage, which blurred both search and the source shown to the reader.
+**Trade-off:** Documents without recognisable headings still fall back to size. Ranking scores now count documents instead of passages, so they can't be compared with earlier ones.
+
+## ADR-021 — A short, one-way list of everyday words
+**Decision:** Accept a policy's word as evidence for an employee's word, such as "annual" for "PTO", but not the reverse.
+**Reason:** ADR-012 declined ordinary questions because people don't talk like policies.
+**Trade-off:** The list is hand-written, English only, and was developed with the evaluation questions in view. Plenty of casual wording is still declined.
+
+## ADR-022 — HR sees gaps, not people
+**Decision:** The overview shows unanswered and poorly rated questions without names, and leaves out sensitive ones. HR sees a name only when an employee sends a question to them.
+**Reason:** People won't ask honest questions if HR is watching, but HR needs to know what is missing.
+**Trade-off:** Wording can still identify someone in a small company. Sensitive topics are found by matching words, so some will be missed.
+
+## ADR-023 — Evaluate on an isolated copy
+**Decision:** The quality test in the app builds a temporary index of the fictional documents.
+**Reason:** It used to run against live documents, so results changed with every upload and said little.
+**Trade-off:** It measures the software, not a company's own policies.
+
+## ADR-024 — An assistant sets up the workspace
+**Decision:** After email and password, an assistant replaces the setup form. It picks its next step from the state of the workspace: read, test itself, or ask for the one thing it needs.
+**Reason:** The policies already hold most of what a form would ask for, and testing shows HR the gaps before employees find them.
+**Safety:** Reading and testing run alone. Names, published answers and invitations need the admin. The password never goes through the conversation. Text aimed at an AI is ignored when looking for facts, and each fact shows the line it came from.
+**Model:** Rules choose the steps. A connected model only sorts typed messages. It can't approve, skip or finish, and any value it returns must appear in the message.
+**Alternative:** A model that plans every step. It would need a key, behave differently each time, and be harder to test.
+**Trade-off:** Without a model, only common phrasings are understood. Names are found by English patterns, so some will be missed or wrong, which is why the admin confirms them.
+
+## ADR-025 — Google sign-in, by invitation
+**Decision:** Run OpenID Connect on the server: authorization code flow with PKCE, state and nonce, and full ID token checks with PyJWT. Invited people can use Google without their link. Passwords stay.
+**Identity:** The key is Google's `sub`, as Google advises, because addresses change hands. An address connects an existing person only for Gmail or Google Workspace mailboxes, where Google is authoritative, or together with the person's link.
+**Joining:** Google proves who someone is, not that they work here, so strangers are refused. `GOOGLE_SIGNUP_DOMAIN` opens it to one Workspace domain, checked by the `hd` claim.
+**Attempt state:** Kept in an HttpOnly cookie for ten minutes, so there is no table to fill or clean. The visitor could edit it, so the setup code and link are checked again on return.
+**Alternatives:** Google's browser button loads third-party code on the sign-in page. A hosted login service adds a cost and a dependency.
+**Trade-off:** Two new dependencies (PyJWT and cryptography). Microsoft and SAML would need their own work.
+
+## ADR-026 — Suggested questions follow the policies
+**Problem:** The Ask page's questions were chosen once, at setup. After a policy was replaced, they asked about things it no longer covered.
+**Decision:** After any change to the documents, the app picks again in the background. It takes the topics the policies mention most, from a fixed list of everyday questions, and keeps up to four that get a quoted answer.
+**Cost:** The check uses the quoting answerer, so it makes no AI model calls and gives the same result every time. At most 12 questions are checked per change.
+**HR's own:** Questions HR writes in Settings are kept until HR clears the box.
+**Alternative:** Ask a model to write questions from the policies. It would find more topics, but needs a key, costs money on every upload, and its questions would still need checking.
+**Trade-off:** Topics outside the list are never suggested, and a question is dropped if its wording doesn't match how the policy puts it.
