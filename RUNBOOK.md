@@ -18,6 +18,28 @@ Only the web port is published, and only to this machine. The web server passes 
 
 These steps have not been tried on a real host yet. See also [Before real use](SECURITY.md#before-real-use).
 
+## Host it for free
+
+The web app and the API run on [Render](https://render.com)'s free plan, and the database on [Neon](https://neon.tech)'s free plan. [render.yaml](render.yaml) describes both services. This has not been tried on Render yet.
+
+Free plan limits:
+- Each service sleeps after about 15 minutes without visits. The first visit after that takes about a minute.
+- There is no disk. The database keeps documents, answers and accounts, but the original uploaded files are lost when the API restarts. Downloading the original then fails, and the setup assistant can't reread it.
+- Neon's free plan has a storage and compute allowance. See their pricing page for the current numbers.
+
+Steps:
+
+1. Create a Neon project and copy its connection string (Neon console, **Connect**).
+2. In Render, choose **New**, then **Blueprint**, and connect `https://github.com/rohit-builds-ai/policy-pulse-ai`.
+3. When asked, fill in:
+   - `DATABASE_URL`: the Neon connection string.
+   - `PUBLIC_URL`: `https://policy-pulse-web.onrender.com`.
+   - `API_URL`: `https://policy-pulse-api.onrender.com`.
+   - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: from Google, or leave empty.
+   Render adds a suffix to a name that is taken. If either address differs once created, correct `PUBLIC_URL` on the API or `API_URL` on the web app, and deploy the web app again, since `API_URL` is read when it is built.
+4. At Google, add `https://policy-pulse-web.onrender.com/api/google/callback` to the client's redirect addresses.
+5. Find `SETUP_CODE` under the API's **Environment** in Render. Open the web app and create the workspace with it.
+
 ## Turn on Google sign-in
 
 You need a Google account that can create a project in the [Google Cloud console](https://console.cloud.google.com/). The menu names there may change.

@@ -145,3 +145,9 @@ The fallback searches with NumPy. A plain Python loop took 1.6 s (p95) at 2,000 
 **HR's own:** Questions HR writes in Settings are kept until HR clears the box.
 **Alternative:** Ask a model to write questions from the policies. It would find more topics, but needs a key, costs money on every upload, and its questions would still need checking.
 **Trade-off:** Topics outside the list are never suggested, and a question is dropped if its wording doesn't match how the policy puts it.
+
+## ADR-027 — Free hosting on Render and Neon
+**Decision:** Both services on Render's free plan, from the repository, with the database on Neon's free plan.
+**Reason:** No cost, deploys from GitHub, and one host for web and API, so uploads and slow answers aren't cut off between them.
+**Alternative:** The web app on Vercel. Its free plan is fast, but it limits request bodies to about 4.5 MB, below the 20 MB upload limit.
+**Trade-off:** Free services sleep when idle and have no disk, so original files are lost on restart. A paid plan with a disk, or object storage for originals, removes that.

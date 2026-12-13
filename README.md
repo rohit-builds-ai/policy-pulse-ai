@@ -22,6 +22,8 @@ cd policy-pulse-ai
 docker compose up --build
 ```
 
+**Hosted for free:** [render.yaml](render.yaml) deploys the web app and the API to Render, with the database on Neon. Steps and limits are in the [runbook](RUNBOOK.md#host-it-for-free).
+
 **Without Docker** (Python 3.11+, Node 20+), from the cloned folder:
 
 ```bash
