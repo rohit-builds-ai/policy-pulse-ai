@@ -54,6 +54,19 @@ def test_get_embedder_openai_with_key():
     assert e.dim == 1536  # known width for text-embedding-3-small
 
 
+def test_router_model_names_keep_their_known_width():
+    e = get_embedder(
+        Settings(
+            embedding_provider="openai",
+            embedding_api_key="sk-test",
+            embedding_model="openai/text-embedding-3-small",
+            embedding_base_url="https://openrouter.ai/api/v1",
+        )
+    )
+    assert e.dim == 1536
+    assert e.base_url == "https://openrouter.ai/api/v1"
+
+
 def test_get_embedder_openai_without_key_raises():
     with pytest.raises(ValueError):
         get_embedder(Settings(embedding_provider="openai", embedding_api_key=""))

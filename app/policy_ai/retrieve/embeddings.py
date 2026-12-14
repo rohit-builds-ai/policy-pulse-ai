@@ -99,7 +99,8 @@ class OpenAIEmbedder:
         self.base_url = base_url.rstrip("/") or "https://api.openai.com/v1"
         self.timeout_s = timeout_s
         self.max_retries = max_retries
-        self.dim = self.KNOWN_DIMS.get(model, default_dim)
+        # Routers such as OpenRouter name models "openai/text-embedding-3-small".
+        self.dim = self.KNOWN_DIMS.get(model.rsplit("/", 1)[-1], default_dim)
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
         if not texts:
