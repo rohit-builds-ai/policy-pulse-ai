@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s · Policy Pulse",
   },
   description:
-    "Policy Pulse answers HR policy questions in plain words and quotes the exact lines from your own policies, or says it doesn’t know. Self-hosted for free with Docker or on Render.",
+    "Policy Pulse answers HR policy questions in plain words and quotes the exact lines from your own policies — or says it doesn’t know. Free to self-host.",
   applicationName: "Policy Pulse",
   keywords: [
     "HR policy questions",

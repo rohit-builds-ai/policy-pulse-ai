@@ -4,7 +4,7 @@ import { Landing } from "@/components/Landing";
 export const metadata: Metadata = {
   title: "Policy Pulse — Cited HR policy answers, free to self-host",
   description:
-    "Employees ask HR policy questions in plain words. Policy Pulse answers only from your own policies, quotes the exact lines, and says so when the answer isn’t there. Free to self-host.",
+    "Employees ask HR policy questions in plain words. Policy Pulse answers only from your policies, quotes the exact lines, or says it doesn’t know.",
   alternates: { canonical: "/" },
 };
 
@@ -35,31 +35,33 @@ const faq = [
   },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      name: "Policy Pulse",
-      description:
-        "Cited answers to HR policy questions, quoted from a company’s own documents, with explicit abstention when nothing supports an answer.",
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: faq.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    },
-    {
-      "@type": "Organization",
-      name: "Policy Pulse",
-      url: "https://policy-pulse-ai-theta.vercel.app/",
-      description: "An open, self-hostable HR policy question answering tool that cites its sources.",
-    },
-  ],
-};
+// One script per type. Schema.org accepts @graph, but crawlers and validators
+// differ in how deeply they traverse it; separate blocks are read uniformly.
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Policy Pulse",
+    description:
+      "Cited answers to HR policy questions, quoted from a company’s own documents, with explicit abstention when nothing supports an answer.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Policy Pulse",
+    url: "https://policy-pulse-ai-theta.vercel.app/",
+    description: "An open, self-hostable HR policy question answering tool that cites its sources.",
+  },
+];
 
 /**
  * Server component. Everything below is rendered on the server, so the HTML a
@@ -70,7 +72,14 @@ export default function Page() {
   return (
     <>
       <Landing />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {jsonLd.map((schema, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          // JSON.stringify of a plain object here; no user input, no script tag risk.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
     </>
   );
 }
