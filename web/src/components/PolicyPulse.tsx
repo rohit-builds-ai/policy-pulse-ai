@@ -7,6 +7,7 @@ import { CommandPalette, type Command } from "@/components/CommandPalette";
 import { DocumentsView } from "@/components/DocumentsView";
 import { BrandMark, JoinScreen, SetupScreen, SignInScreen } from "@/components/Entry";
 import { HomeView } from "@/components/HomeView";
+import { Landing } from "@/components/Landing";
 import { InboxView } from "@/components/InboxView";
 import { OverviewView } from "@/components/OverviewView";
 import { PeopleView } from "@/components/PeopleView";
@@ -58,20 +59,15 @@ export type Area = "public" | "admin";
 const GUEST_DOMAIN = "@guest.invalid";
 export const isGuest = (me: Me) => me.user.email.endsWith(GUEST_DOMAIN);
 
-async function loadSession(area: Area) {
+async function loadSession() {
   const status = await api.workspace();
   if (!status.set_up) return { status, me: null };
   try {
     return { status, me: await api.me() };
   } catch (err) {
-    if (!(err instanceof ApiError && err.status === 401)) throw err;
+    if (err instanceof ApiError && err.status === 401) return { status, me: null };
+    throw err;
   }
-  // A public demo lets visitors in as a guest employee, without an account.
-  if (area === "public" && status.guest_access) {
-    await api.guest();
-    return { status, me: await api.me() };
-  }
-  return { status, me: null };
 }
 
 export function PolicyPulse({ area }: { area: Area }) {
@@ -85,8 +81,7 @@ export function PolicyPulse({ area }: { area: Area }) {
 /** Decides between setup, an invitation, sign-in and the app. */
 function Gate({ area }: { area: Area }) {
   const hash = useHash();
-  const load = useCallback(() => loadSession(area), [area]);
-  const session = useAsync(load, `session-${area}`);
+  const session = useAsync(loadSession, "session");
   const { data, reload } = session;
   const signedIn = Boolean(data?.me);
 
@@ -119,6 +114,8 @@ function Gate({ area }: { area: Area }) {
       </main>
     );
   }
+  // A public demo opens on its landing page; "Ask a question now" makes a guest account.
+  if (area === "public" && data.status.public_demo && !data.me) return <Landing status={data.status} onEnter={enter} />;
   if (!data.status.set_up && area === "public") return <NotReady />;
   if (!data.status.set_up) return <SetupScreen codeRequired={data.status.setup_code_required} google={data.status.google} onDone={enter} />;
   // HR signs in at /admin; a guest session from the public page does not count there.

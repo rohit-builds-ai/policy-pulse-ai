@@ -15,6 +15,8 @@ export interface WorkspaceStatus {
   google: boolean;
   /** A public demo: visitors ask as a guest employee without signing in. */
   guest_access: boolean;
+  /** The site is a public demo: "/" shows the landing page. */
+  public_demo: boolean;
 }
 
 export interface GoogleStart {

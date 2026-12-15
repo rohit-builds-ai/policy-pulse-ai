@@ -49,7 +49,7 @@ def ask(client, question):
 # -------------------------------------------------------------------- setup
 def test_setup_happens_once(api):
     client = TestClient(api)
-    assert client.get("/api/workspace").json() == {"set_up": False, "name": None, "setup_code_required": False, "google": False, "guest_access": False}
+    assert client.get("/api/workspace").json() == {"set_up": False, "name": None, "setup_code_required": False, "google": False, "guest_access": False, "public_demo": False}
     assert client.post("/api/setup", json={**OWNER, "password": "short"}).status_code == 422
     assert client.post("/api/setup", json=OWNER).status_code == 201
     me = client.get("/api/me").json()

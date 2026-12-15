@@ -114,6 +114,8 @@ def workspace_status(app: Service):
         "setup_code_required": workspace is None and bool(app.settings.setup_code),
         "google": app.settings.google_enabled,
         "guest_access": app.settings.guest_access and workspace is not None,
+        # The site is a public demo, so "/" shows the landing page, even before setup.
+        "public_demo": app.settings.guest_access,
     }
 
 

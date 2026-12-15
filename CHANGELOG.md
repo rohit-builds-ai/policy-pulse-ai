@@ -9,7 +9,7 @@ From a demo to something a company can set up and use.
 - Sign-up and sign-in with Google, off until configured.
 - Suggested questions on the Ask page are picked from the current policies, and change when they do. Questions HR writes stay.
 - Uploaded file names lose folder parts written with either slash, on every system.
-- Public demo mode (`GUEST_ACCESS`): visitors ask as a guest employee without signing in; HR uses `/admin`.
+- Public demo mode (`GUEST_ACCESS`): a landing page at `/`, where visitors start asking as a guest employee without signing in; HR uses `/admin`.
 - Remote embeddings (such as Gemini's free `gemini-embedding-2`) are stored in the database, so a restart sends nothing again; if the model fails, search uses keywords. `EMBEDDING_DIMENSIONS` asks for shorter vectors.
 - Groq answers use `openai/gpt-oss-120b` (Groq retired Llama 3.3 70B), with `LLM_REASONING_EFFORT` to keep its thinking short.
 - When the answer model fails or its free limit runs out, the app quotes the policy instead of giving no answer.
