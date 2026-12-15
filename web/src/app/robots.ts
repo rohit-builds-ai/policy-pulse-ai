@@ -8,15 +8,15 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // The employee/HR work areas are authenticated behind a session cookie;
-        // they carry their own noindex. Keep them out of index discovery without
-        // blocking the public landing page or the AI crawlers that read the docs.
-        disallow: ["/admin", "/api/", "/login", "/signup"],
+        // Sign-in pages stay crawlable so crawlers can read their noindex tag;
+        // a robots.txt block would hide that tag and leave bare URLs indexed.
+        disallow: ["/api/"],
       },
       {
         // Machine-friendly crawling for AI answer engines and search bots.
         userAgent: ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "PerplexityBot", "Google-Extended", "Googlebot", "bingbot"],
         allow: "/",
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${BASE}/sitemap.xml`,

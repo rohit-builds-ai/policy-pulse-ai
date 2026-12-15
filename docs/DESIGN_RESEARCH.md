@@ -90,3 +90,5 @@ This file records what was actually seen. No proprietary assets were copied.
 **What is deliberately not borrowed:** BoardUI's commercial component code and Figma assets, MotionSites' promotional layout, and TOOOLS.design's catalogue content. All interface chrome is original implementation.
 
 **Research gap (documented, not hidden):** no motion-specific reference could be inspected beyond MotionSites' marketing page; motion remains governed by the written design system. This should be revisited if a richer motion library becomes available.
+## React Bits (2026-12-16)
+Studied through its registry (`reactbits.dev/r/*.json`); the shadcn MCP was not connected. Adopted: Aurora, ShinyText, Magnet, SpotlightCard on the landing page only, recoloured with the navy, highlighter-yellow and accent tokens. Adapted: SpotlightCard's surface and border read the theme tokens; refs are written in a layout effect. Rejected: text-reveal and fade components that need `motion` or `gsap`, and anything that hides the headline on load. The app screens keep the design system's own components. Details in DECISIONS.md ADR-036.

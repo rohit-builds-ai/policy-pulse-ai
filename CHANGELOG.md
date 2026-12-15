@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Rewrote the landing page copy: one claim per section, every number sourced, no setup-time claims that were never measured. New sections on the risk of wrong answers, the four checks behind an answer, the HR follow-up loop and a comparison table.
+- Landing page uses four React Bits components (Aurora, ShinyText, Magnet, SpotlightCard); see ADR-036.
+- Search and AI metadata from one content module: new title and description, WebSite, SoftwareApplication, SoftwareSourceCode and FAQPage structured data, and `/llms.txt`. Sign-in pages are `noindex, follow` with single titles; robots.txt blocks only `/api/`. See ADR-037.
+- New link-preview image, rendered by `web/scripts/make-og.mjs`; `scripts/make_og.py` removed.
+
 ## 0.2.0 (2026-12-10)
 
 From a demo to something a company can set up and use.

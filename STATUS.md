@@ -12,6 +12,7 @@ Run on Windows 11 with Python 3.11, Node 24 and Docker Desktop.
 | `python -m ruff check app tests scripts`, `python -m mypy app` | Clean |
 | `npm ci`, `npm run lint`, `npm run typecheck` (in `web`) | Clean |
 | `npx playwright test` with installed Chrome | 21 passed, including axe WCAG A/AA in both themes. Screenshots are captured in a separate run |
+| Landing page (2026-12-16) | `next build` keeps `/` partly prerendered; server HTML has one H1 and four JSON-LD blocks; axe finds no WCAG A/AA violations in either theme; no sideways scroll at 390 and 1440 px |
 | `docker compose up --build --wait`, in a separate project | All services started. Checked: setup code, cited answer, published answer, 15 MB upload, API restart, answering with Qdrant stopped, and starting a Google sign-in |
 | `pip-audit`, `npm audit` | No known vulnerabilities |
 | Gitleaks on the files | No leaks, with the allowlist in `.gitleaks.toml` |
