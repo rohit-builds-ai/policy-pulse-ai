@@ -18,6 +18,9 @@ from sqlalchemy.exc import IntegrityError
 from policy_ai.db.models import User, UserSession, Workspace
 from policy_ai.workspace.google import GoogleIdentity
 
+# Guests of a public demo get addresses here; .invalid can never receive mail.
+GUEST_DOMAIN = "@guest.invalid"
+
 ROLES = ("admin", "employee")
 SESSION_DAYS = 14
 LINK_DAYS = 7
@@ -187,6 +190,15 @@ class AccountService:
             raise AccountError("no_account", "That account can’t be used here.", 403)
         return User(email=identity.email, name=identity.name or name_from_email(identity.email), role="employee", active=True)
 
+    def start_guest(self) -> str:
+        """A throwaway employee account for one visitor of a public demo."""
+        with self.session_factory() as db:
+            user = User(email=f"guest-{secrets.token_hex(8)}{GUEST_DOMAIN}", name="Guest", role="employee", active=True)
+            db.add(user)
+            db.commit()
+            user_id = user.id
+        return self.start_session(user_id)
+
     def start_session(self, user_id: str) -> str:
         token = secrets.token_urlsafe(32)
         now = datetime.now(UTC)
@@ -214,7 +226,7 @@ class AccountService:
     # ---------------------------------------------------------------- people
     def people(self) -> list[User]:
         with self.session_factory() as db:
-            return list(db.scalars(select(User).order_by(User.name)))
+            return list(db.scalars(select(User).where(User.email.not_like(f"%{GUEST_DOMAIN}")).order_by(User.name)))
 
     def invite(self, emails: list[str], role: str) -> list[tuple[User, str]]:
         """Create accounts and their one-time links. Nothing is saved if any address is bad."""

@@ -22,6 +22,9 @@ services:
       # A real installation: questions are recorded as "live", and the test-only reset is off.
       - key: DEMO_MODE
         value: "false"
+      # A public portfolio demo: visitors ask as a guest employee; HR signs in at /admin.
+      - key: GUEST_ACCESS
+        value: "true"
       - key: COOKIE_SECURE
         value: "true"
       # Answers written by Groq's free plan. Without a key the app quotes the policy.

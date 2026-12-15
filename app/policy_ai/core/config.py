@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     # The address people open, used for Google's return address. Must be exact.
     public_url: str = "http://localhost:3000"
+    # A public demo: visitors to the site ask as a guest employee without signing in.
+    # HR still signs in at /admin. Off by default: a company keeps its policies private.
+    guest_access: bool = False
     # Sign in with Google: on when both are set. See RUNBOOK.md.
     google_client_id: str = ""
     google_client_secret: str = ""

@@ -168,3 +168,9 @@ The fallback searches with NumPy. A plain Python loop took 1.6 s (p95) at 2,000 
 **Reason:** The search index is rebuilt in memory on every start, and a free host restarts whenever it wakes. Without storage, each wake-up would re-send every policy and use up a free quota.
 **Alternative:** Qdrant Cloud as a persistent vector store. It adds a third hosted service for the same gain.
 **Trade-off:** Gemini's free tier may use inputs to improve Google's products. Acceptable for this portfolio deployment with public documents; a company deployment should use a paid tier or the offline embedder. Unused cache rows are not cleaned up.
+
+## ADR-031 — A public demo: guests ask at /, HR works at /admin
+**Decision:** With `GUEST_ACCESS=true`, a visitor to `/` gets a throwaway guest employee account and can ask at once. HR sets up and signs in at `/admin`. Off by default.
+**Reason:** The hosted site is a portfolio demo. A visitor should see the product working, not a setup or sign-in form.
+**Alternative:** One shared demo login published in the README. Visitors would then see each other's questions.
+**Trade-off:** Guest accounts accumulate in the database (hidden from HR's People list), limited to 20 new guests per address per hour. A company deployment keeps it off.

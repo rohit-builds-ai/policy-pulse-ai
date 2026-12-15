@@ -49,7 +49,7 @@ def ask(client, question):
 # -------------------------------------------------------------------- setup
 def test_setup_happens_once(api):
     client = TestClient(api)
-    assert client.get("/api/workspace").json() == {"set_up": False, "name": None, "setup_code_required": False, "google": False}
+    assert client.get("/api/workspace").json() == {"set_up": False, "name": None, "setup_code_required": False, "google": False, "guest_access": False}
     assert client.post("/api/setup", json={**OWNER, "password": "short"}).status_code == 422
     assert client.post("/api/setup", json=OWNER).status_code == 201
     me = client.get("/api/me").json()
@@ -204,7 +204,7 @@ EMPLOYEE_ROUTES = {
 PUBLIC_ROUTES = {
     ("GET", "/api/workspace"), ("POST", "/api/setup"), ("POST", "/api/sign-in"),
     ("POST", "/api/links/check"), ("POST", "/api/links/accept"),
-    ("POST", "/api/google/start"),
+    ("POST", "/api/google/start"), ("POST", "/api/guest"),
 }
 
 
@@ -378,3 +378,32 @@ def test_quality_test_does_not_touch_or_use_customer_documents(admin):
 
 def test_reset_is_not_available_to_signed_in_admins(admin):
     assert admin.post("/api/admin/reset-demo", json={"confirm": "reset-demo"}).status_code == 403
+
+
+# -------------------------------------------------------------- public demo
+def test_guests_are_off_unless_turned_on(api, admin):
+    assert TestClient(api).post("/api/guest").status_code == 404
+    assert admin.get("/api/workspace").json()["guest_access"] is False
+
+
+def test_a_guest_asks_as_an_employee_and_stays_out_of_hr_lists(tmp_path):
+    api = create_app(Settings(data_dir=tmp_path / "data", qdrant_url="http://127.0.0.1:1", guest_access=True))
+    visitor = TestClient(api)
+    assert visitor.get("/api/workspace").json()["guest_access"] is False  # nothing to try before setup
+    assert visitor.post("/api/guest").status_code == 409
+
+    admin = TestClient(api)
+    assert admin.post("/api/setup", json={**OWNER, "samples": True}).status_code == 201
+    assert visitor.get("/api/workspace").json()["guest_access"] is True
+    assert visitor.post("/api/guest").status_code == 200
+    me = visitor.get("/api/me").json()["user"]
+    assert me["role"] == "employee" and me["email"].endswith("@guest.invalid")
+    ask(visitor, "How much notice do I give for annual leave?")
+    assert visitor.post("/api/people", json={"emails": ["x@example.com"], "role": "admin"}).status_code == 403
+
+    other = TestClient(api)
+    other.post("/api/guest")
+    assert other.get("/api/queries").json()["items"] == []  # each visitor has their own history
+    assert len(visitor.get("/api/queries").json()["items"]) == 1
+    emails = [person["email"] for person in admin.get("/api/people").json()["items"]]
+    assert emails == ["ada@example.com"]

@@ -13,6 +13,8 @@ export interface WorkspaceStatus {
   setup_code_required: boolean;
   /** Google sign-in is configured on the server. */
   google: boolean;
+  /** A public demo: visitors ask as a guest employee without signing in. */
+  guest_access: boolean;
 }
 
 export interface GoogleStart {
@@ -288,6 +290,7 @@ export const api = {
   signIn: (email: string, password: string) => post("/sign-in", { email, password }),
   startGoogle: (body: GoogleStart) => post<{ url: string }>("/google/start", body),
   signOut: () => post("/sign-out"),
+  guest: () => post("/guest"),
   checkLink: (token: string) => post<{ name: string; email: string; joined: boolean }>("/links/check", { token }),
   acceptLink: (token: string, name: string, password: string) => post("/links/accept", { token, name, password }),
   me: () => get<Me>("/me"),

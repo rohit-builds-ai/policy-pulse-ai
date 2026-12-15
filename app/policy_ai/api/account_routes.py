@@ -22,6 +22,7 @@ admin = APIRouter(prefix="/api", dependencies=[Depends(require_admin)])
 # Wrong passwords per email address, so one account cannot be guessed quickly.
 failed_sign_ins = RateLimiter(limit=10, window_seconds=900)
 failed_setup_codes = RateLimiter(limit=10, window_seconds=900)
+guest_starts = RateLimiter(limit=20, window_seconds=3600)
 
 Name = Field(min_length=1, max_length=120, pattern=r"\S")
 Password = Field(min_length=1, max_length=200)
@@ -112,7 +113,23 @@ def workspace_status(app: Service):
         "name": workspace.name if workspace else None,
         "setup_code_required": workspace is None and bool(app.settings.setup_code),
         "google": app.settings.google_enabled,
+        "guest_access": app.settings.guest_access and workspace is not None,
     }
+
+
+@public.post("/guest")
+def start_guest(request: Request, response: Response, app: Service):
+    """Let a visitor of a public demo in as a guest employee."""
+    if not app.settings.guest_access:
+        raise fail(404, "not_found", "Not found.")
+    if app.accounts.workspace() is None:
+        raise fail(409, "not_set_up", "HR has not set up this workspace yet.")
+    address = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
+    allowed, _ = guest_starts.hit(address or "unknown")
+    if not allowed:
+        raise fail(429, "too_many_attempts", "Too many new guests from here. Try again later.")
+    set_session(request, response, app.accounts.start_guest())
+    return {"ok": True}
 
 
 @public.post("/setup", status_code=201)

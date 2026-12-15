@@ -40,6 +40,7 @@ PUBLIC_PATHS = {
     "/docs/oauth2-redirect",
     "/api/setup",
     "/api/sign-in",
+    "/api/guest",
     "/api/links/check",
     "/api/links/accept",
     "/api/google/start",
