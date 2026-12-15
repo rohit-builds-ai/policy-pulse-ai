@@ -104,9 +104,13 @@ class QueryService:
             return self._view(session, record)
 
     def preview(self, question: str, settings: Settings | None = None) -> dict[str, Any]:
-        """The answer an employee would get, without adding to anyone's history or HR's overview."""
+        """The answer an employee would get, without adding to anyone's history or HR's overview.
+
+        A model failure is reported rather than covered by quoting, so setup can tell
+        the admin the model is not responding.
+        """
         passages = self._to_passages(self.retrieval.search(question))
-        outcome = compose_answer(question, passages, settings or self.settings)
+        outcome = compose_answer(question, passages, settings or self.settings, fallback=False)
         cited = outcome.citations[0]["document_id"] if outcome.citations else None
         document = self.retrieval.documents.get(cited)
         return {

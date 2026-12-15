@@ -186,7 +186,8 @@ def run_configuration(
         evidence = retrieval.search(
             case.question, use_bm25=config.use_bm25, use_dense=config.use_dense, rerank=config.rerank
         )
-        outcome = compose_answer(case.question, evidence.passages, settings, provider)
+        # No fallback: a score must describe the configured model, not the quoting one.
+        outcome = compose_answer(case.question, evidence.passages, settings, provider, fallback=False)
         latencies.append((time.perf_counter() - started) * 1000)
 
         expected = documents(case.expected_evidence)

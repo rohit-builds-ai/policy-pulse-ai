@@ -286,11 +286,17 @@ def build_answer_provider(settings: Settings) -> AnswerProvider:
 
 
 # ---------------------------------------------------------------- orchestrator
+# The model could not be reached or gave nothing usable. A model that read the
+# passages and found no answer ("insufficient_evidence") is not on this list.
+_MODEL_FAILURES = {"llm_not_configured", "llm_request_failed", "llm_bad_response", "llm_empty_response"}
+
+
 def compose_answer(
     question: str,
     passages: Sequence[Passage],
     settings: Settings,
     provider: AnswerProvider | None = None,
+    fallback: bool = True,
 ) -> AnswerOutcome:
     if not passages:
         return AnswerOutcome(
@@ -310,7 +316,15 @@ def compose_answer(
 
     provider = provider or build_answer_provider(settings)
     try:
-        draft = provider.generate(question, list(passages))
+        try:
+            draft = provider.generate(question, list(passages))
+        except AnswerAbstained as exc:
+            # A free model's daily limit or an outage should not leave people
+            # without an answer: quote the policy instead (ADR-028).
+            if not fallback or exc.reason not in _MODEL_FAILURES or isinstance(provider, DemoAnswerProvider):
+                raise
+            logger.warning("llm_fallback_to_quoting", extra={"reason": exc.reason})
+            draft = DemoAnswerProvider(settings).generate(question, list(passages))
     except AnswerAbstained as exc:
         return AnswerOutcome("", True, exc.reason, [])
     except ValidationError:

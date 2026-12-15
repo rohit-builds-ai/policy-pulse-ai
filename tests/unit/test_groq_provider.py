@@ -182,12 +182,30 @@ def test_missing_api_key_fails_closed(tmp_path, passages):
     assert exc.value.reason == "llm_not_configured"
 
 
-def test_http_error_abstains(settings, passages):
+def test_http_error_abstains_without_fallback(settings, passages):
     with _MockGroq("boom", status=500) as mock:
         provider = _provider_with(settings, mock.base_url)
-        outcome = compose_answer("q?", passages, settings, provider)
+        outcome = compose_answer("q?", passages, settings, provider, fallback=False)
     assert outcome.abstained
     assert outcome.reason == "llm_request_failed"
+
+
+def test_model_out_of_free_requests_falls_back_to_quoting(settings, passages):
+    settings.llm_max_retries = 0
+    with _MockGroq("rate limited", status=429) as mock:
+        provider = _provider_with(settings, mock.base_url)
+        outcome = compose_answer("How many weeks of parental leave?", passages, settings, provider)
+    assert not outcome.abstained
+    assert outcome.answer.startswith("Eligible employees receive 16 weeks of parental leave")
+    assert outcome.citations[0]["chunk_id"] == "c1"
+
+
+def test_model_that_finds_no_answer_is_not_overruled(settings, passages):
+    with _MockGroq("I don't have enough information in the approved documents to answer that.") as mock:
+        provider = _provider_with(settings, mock.base_url)
+        outcome = compose_answer("How many weeks of parental leave?", passages, settings, provider)
+    assert outcome.abstained
+    assert outcome.reason == "insufficient_evidence"
 
 
 def test_build_answer_provider_wiring(settings):

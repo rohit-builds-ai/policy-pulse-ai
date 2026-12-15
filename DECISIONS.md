@@ -151,3 +151,9 @@ The fallback searches with NumPy. A plain Python loop took 1.6 s (p95) at 2,000 
 **Reason:** No cost, deploys from GitHub, and one host for web and API, so uploads and slow answers aren't cut off between them.
 **Alternative:** The web app on Vercel. Its free plan is fast, but it limits request bodies to about 4.5 MB, below the 20 MB upload limit.
 **Trade-off:** Free services sleep when idle and have no disk, so original files are lost on restart. A paid plan with a disk, or object storage for originals, removes that.
+
+## ADR-028 — Quote the policy when the model fails
+**Decision:** If the answer model cannot be reached, has no key, or returns nothing usable, the app answers with its quoting answerer instead. A model that reads the passages and finds no answer is not overruled. Evaluation runs never fall back.
+**Reason:** The project runs on free plans (Groq's free API, OpenRouter free models). Their daily limits run out and they are sometimes rate-limited; an employee should still get a cited answer.
+**Alternative:** Abstain with "couldn't answer", as before. Honest, but it turns a quota into an outage.
+**Trade-off:** Some answers are quotes rather than written prose, without a visible label. Each fallback is logged as `llm_fallback_to_quoting`.
