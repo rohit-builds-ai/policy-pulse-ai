@@ -13,6 +13,9 @@ export function Landing({ status }: { status?: WorkspaceStatus | null }) {
   const company = status?.name ?? "the demo company";
 
   const primary = ready ? (
+    // A plain link on purpose: it works before scripts load, and the hash change
+    // is what starts the guest session (next/link would not fire hashchange).
+    // eslint-disable-next-line @next/next/no-html-link-for-pages
     <a
       href="/#ask"
       className="inline-flex min-h-12 items-center gap-2 rounded-md bg-pen px-6 text-base font-semibold text-nav transition hover:brightness-95 focus-visible:outline-pen"

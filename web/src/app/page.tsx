@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Landing } from "@/components/Landing";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
+import { PolicyPulse } from "@/components/PolicyPulse";
 
 export const metadata: Metadata = {
   title: "Policy Pulse — Cited HR policy answers, free to self-host",
@@ -64,14 +66,24 @@ const jsonLd = [
 ];
 
 /**
- * Server component. Everything below is rendered on the server, so the HTML a
- * crawler receives contains the headline, every section, the worked example and
- * the FAQ. The page is not blocked on a network call.
+ * The employees' app lives here too: signed-in people, guests starting the demo
+ * at /#ask and invitation links all need it. It renders the landing page before
+ * any data arrives, on the server as well, so the HTML a crawler receives still
+ * contains the headline, every section, the worked example and the FAQ.
  */
+async function App() {
+  // Someone with a session is shown a loading state, not a flash of the landing page.
+  const signedIn = (await cookies()).has("pp_session");
+  return <PolicyPulse area="public" signedIn={signedIn} />;
+}
+
 export default function Page() {
   return (
     <>
-      <Landing />
+      {/* The prerendered shell is the landing page; the cookie check streams in after. */}
+      <Suspense fallback={<PolicyPulse area="public" />}>
+        <App />
+      </Suspense>
       {jsonLd.map((schema, i) => (
         <script
           key={i}

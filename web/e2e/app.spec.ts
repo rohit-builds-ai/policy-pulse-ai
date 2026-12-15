@@ -188,7 +188,7 @@ test.describe("admin", () => {
     await page.goto("/admin#documents");
     await upload(page, "notes.txt", "too short");
     await expect(page.getByText("1 file not added")).toBeVisible();
-    await expect(page.getByText(/extractable text/)).toBeVisible();
+    await expect(page.getByText(/characters of text were found/)).toBeVisible();
   });
 
   test("an unanswered question shows up without a name and can be answered", async ({ page, browser }) => {

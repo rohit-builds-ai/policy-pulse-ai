@@ -71,16 +71,25 @@ async function loadSession() {
   }
 }
 
-export function PolicyPulse({ area, screen = "home" }: { area: Area; screen?: Screen }) {
+export function PolicyPulse({
+  area,
+  screen = "home",
+  signedIn = false,
+}: {
+  area: Area;
+  screen?: Screen;
+  /** The request carried a session cookie: show loading, not the landing page. */
+  signedIn?: boolean;
+}) {
   return (
     <ToastProvider>
-      <Gate area={area} screen={screen} />
+      <Gate area={area} screen={screen} hasSession={signedIn} />
     </ToastProvider>
   );
 }
 
 /** Decides between setup, an invitation, sign-in and the app. */
-function Gate({ area, screen }: { area: Area; screen: Screen }) {
+function Gate({ area, screen, hasSession }: { area: Area; screen: Screen; hasSession: boolean }) {
   const hash = useHash();
   const session = useAsync(loadSession, "session");
   const { data, reload } = session;
@@ -119,7 +128,7 @@ function Gate({ area, screen }: { area: Area; screen: Screen }) {
   if (!data) {
     // A public landing page must still render when the demo API is unreachable:
     // blocking on a network fetch is what made the page a blank shell for crawlers.
-    if (area === "public" && screen === "home") return <Landing />;
+    if (area === "public" && screen === "home" && !hasSession) return <Landing />;
     return (
       <main className="mx-auto max-w-lg px-5 py-24">
         {session.error ? (
@@ -159,10 +168,51 @@ function Gate({ area, screen }: { area: Area; screen: Screen }) {
     return <JoinScreen token={hash.slice(5)} company={s.name} google={google} onDone={enter} />;
   }
   if (data.me) return <Workspace key={data.me.user.id} area="public" me={data.me} refresh={reload} offline={session.error} />;
+  // The landing page's "Ask a question now" is a plain link to /#ask, so it works
+  // before any script runs. Arriving there without a session starts a guest one.
+  if (screen === "home" && s.guest_access && (hash === "ask" || hash.startsWith("ask/")))
+    return <GuestStart onReady={reload} />;
   if (screen === "home" && s.public_demo) return <Landing />;
   if (!s.set_up) return <NotReady />;
   if (screen === "signup") return <SignUpScreen company={s.name} google={google} open={s.guest_access} onDone={enter} />;
   return <SignInScreen company={s.name} google={google} onDone={enter} openSignup={s.guest_access} />;
+}
+
+/** Starts a throwaway guest session, then opens the Ask page. */
+function GuestStart({ onReady }: { onReady: () => void }) {
+  const [error, setError] = useState<string | null>(null);
+  const started = useRef(false);
+
+  const start = useCallback(() => {
+    setError(null);
+    api.guest().then(onReady, (err: unknown) =>
+      setError(err instanceof ApiError ? err.message : "The demo could not start. Check your connection and try again."),
+    );
+  }, [onReady]);
+
+  useEffect(() => {
+    // Once per visit, even when React runs effects twice in development.
+    if (started.current) return;
+    started.current = true;
+    start();
+  }, [start]);
+
+  return (
+    <main className="mx-auto max-w-lg px-5 py-24">
+      {error ? (
+        <div className="grid gap-4">
+          <ErrorNotice title="The demo did not start" message={error} onRetry={start} />
+          <p className="text-sm text-muted">
+            <a className="underline underline-offset-4" href="/login">
+              Sign in instead
+            </a>
+          </p>
+        </div>
+      ) : (
+        <Skeleton label="Opening the demo" />
+      )}
+    </main>
+  );
 }
 
 function NotReady() {

@@ -2,7 +2,6 @@
 
 Pure Pillow, no network. Run: python scripts/make_og.py
 """
-import glob
 import os
 
 from PIL import Image, ImageDraw, ImageFont

@@ -35,6 +35,7 @@ From a demo to something a company can set up and use.
 - Sample policies are optional.
 
 ### Fixed
+- The home page showed only the landing page after it became server-rendered: "Ask a question now" did not start the demo and signed-in employees could not reach the app. The app is mounted again and renders the landing page first, so the HTML for search engines is unchanged; `/#ask` starts a guest session, and people with a session see a loading state instead of the landing page.
 - Answers from gpt-oss were refused as uncited when the model wrote its source markers as 【1】 instead of [1]. Every marker style is now read the same way.
 - With one policy document uploaded, the model saw only 2 passages. Free places now go to the same document when no other document competes.
 - An answer lost the rest of its last cited sentence. Only sentences after it are dropped now.
