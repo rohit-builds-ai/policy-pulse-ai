@@ -1,7 +1,7 @@
-# Render Blueprint: the web app and the API on Render's free plan.
-# The database is PostgreSQL on Neon. Steps are in RUNBOOK.md, "Host it for free".
+# Render Blueprint: the API on Render's free plan. The web app runs on Vercel and the
+# database is PostgreSQL on Neon. Steps are in RUNBOOK.md, "Host it for free".
 #
-# Free services sleep after about 15 minutes without visits, and the first visit after that
+# A free service sleeps after about 15 minutes without visits, and the first visit after that
 # takes about a minute. They have no disk: the database keeps everything except the original
 # files of uploaded policies, which are lost when the API restarts.
 
@@ -36,7 +36,7 @@ services:
       # Asked for when the Blueprint is created:
       - key: DATABASE_URL # the Neon connection string
         sync: false
-      - key: PUBLIC_URL # the web app's address, e.g. https://policy-pulse-web.onrender.com
+      - key: PUBLIC_URL # the web app's address on Vercel, e.g. https://policy-pulse-ai.vercel.app
         sync: false
       - key: GOOGLE_CLIENT_ID # optional: leave empty to hide Google sign-in
         sync: false
@@ -45,19 +45,3 @@ services:
       - key: LLM_API_KEY # the Groq key, from console.groq.com/keys
         sync: false
 
-  - type: web
-    name: policy-pulse-web
-    runtime: node
-    plan: free
-    region: singapore
-    rootDir: web
-    buildCommand: npm ci && npm run build && mkdir -p public && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/
-    startCommand: HOSTNAME=0.0.0.0 node .next/standalone/server.js
-    envVars:
-      - key: NODE_VERSION
-        value: "20"
-      - key: MAX_UPLOAD_MB
-        value: "20"
-      # Read when the app is built. Asked for when the Blueprint is created:
-      - key: API_URL # the API's address, e.g. https://policy-pulse-api.onrender.com
-        sync: false

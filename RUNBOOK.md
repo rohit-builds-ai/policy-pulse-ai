@@ -20,26 +20,27 @@ These steps have not been tried on a real host yet. See also [Before real use](S
 
 ## Host it for free
 
-The web app and the API run on [Render](https://render.com)'s free plan, and the database on [Neon](https://neon.tech)'s free plan. [render.yaml](render.yaml) describes both services. This has not been tried on Render yet.
+The API runs on [Render](https://render.com)'s free plan, the web app on [Vercel](https://vercel.com)'s Hobby plan, and the database on [Neon](https://neon.tech)'s free plan. [render.yaml](render.yaml) describes the API. The browser only talks to Vercel, which forwards `/api` to Render, so sign-in cookies stay first-party.
 
 Free plan limits:
-- Each service sleeps after about 15 minutes without visits. The first visit after that takes about a minute.
-- There is no disk. The database keeps documents, answers and accounts, but the original uploaded files are lost when the API restarts. Downloading the original then fails, and the setup assistant can't reread it.
+- The API sleeps after about 15 minutes without visits. The first visit after that takes about a minute. Vercel waits up to 120 seconds for it.
+- There is no disk on Render. The database keeps documents, answers and accounts, but the original uploaded files are lost when the API restarts. Downloading the original then fails, and the setup assistant can't reread it.
+- Vercel does not document a size limit for forwarded uploads. Large uploads have not been tried there yet.
 - Neon's free plan has a storage and compute allowance. See their pricing page for the current numbers.
 
 Steps:
 
 1. Create a Neon project and copy its connection string (Neon console, **Connect**).
-2. In Render, choose **New**, then **Blueprint**, and connect `https://github.com/rohit-builds-ai/policy-pulse-ai`.
-3. When asked, fill in:
+2. **API on Render:** choose **New**, then **Blueprint**, and connect `https://github.com/rohit-builds-ai/policy-pulse-ai`. When asked, fill in:
    - `DATABASE_URL`: the Neon connection string.
-   - `PUBLIC_URL`: `https://policy-pulse-web.onrender.com`.
-   - `API_URL`: `https://policy-pulse-api.onrender.com`.
+   - `PUBLIC_URL`: the Vercel address from step 3. If you don't know it yet, put `https://policy-pulse-ai.vercel.app` and correct it later.
    - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: from Google, or leave empty.
    - `LLM_API_KEY`: a free Groq key from https://console.groq.com/keys, or leave empty. Without it, answers quote the policy.
-   Render adds a suffix to a name that is taken. If either address differs once created, correct `PUBLIC_URL` on the API or `API_URL` on the web app, and deploy the web app again, since `API_URL` is read when it is built.
-4. At Google, add `https://policy-pulse-web.onrender.com/api/google/callback` to the client's redirect addresses.
-5. Find `SETUP_CODE` under the API's **Environment** in Render. Open the web app and create the workspace with it.
+   Note the API's address, such as `https://policy-pulse-api.onrender.com`. `/health` there should answer `"status":"ok"`.
+3. **Web app on Vercel:** **Add New**, **Project**, import the same repository. Set **Root Directory** to `web` (Vercel detects Next.js), and add the environment variables `API_URL` (the Render address from step 2) and `MAX_UPLOAD_MB` = `20`. Deploy. `API_URL` is read when the app is built: after changing it, redeploy.
+4. If the Vercel address differs from `PUBLIC_URL` on Render, correct it there.
+5. At Google, add `<Vercel address>/api/google/callback` to the client's redirect addresses.
+6. Find `SETUP_CODE` under the API's **Environment** in Render. Open the Vercel address and create the workspace with it.
 
 ## Turn on Google sign-in
 

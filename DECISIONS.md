@@ -157,3 +157,8 @@ The fallback searches with NumPy. A plain Python loop took 1.6 s (p95) at 2,000 
 **Reason:** The project runs on free plans (Groq's free API, OpenRouter free models). Their daily limits run out and they are sometimes rate-limited; an employee should still get a cited answer.
 **Alternative:** Abstain with "couldn't answer", as before. Honest, but it turns a quota into an outage.
 **Trade-off:** Some answers are quotes rather than written prose, without a visible label. Each fallback is logged as `llm_fallback_to_quoting`.
+
+## ADR-029 — The web app moves to Vercel
+**Decision:** The web app runs on Vercel's Hobby plan; Render keeps only the API (amends ADR-027).
+**Reason:** Vercel serves the web app fast and never sleeps, and Render's free hours go to the API alone. `/api` reaches Render through a Next.js rewrite, which Vercel proxies at its edge rather than in a function, so the 4.5 MB function body limit that ADR-027 avoided should not apply.
+**Trade-off:** Vercel does not document the body limit for proxied requests, and waits at most 120 seconds for the API, so a sleeping API must wake within that. Large uploads have not been tried there yet.
