@@ -33,6 +33,7 @@ export function Landing({ status }: { status?: WorkspaceStatus | null }) {
   return (
     <div className="min-h-dvh bg-canvas text-ink">
       {/* ------------------------------------------------------------------ hero */}
+      <main>
       <header className="relative overflow-hidden bg-nav text-nav-ink">
         <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-pen/10 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-48 -left-32 size-[28rem] rounded-full bg-accent/20 blur-3xl" />
@@ -97,7 +98,6 @@ export function Landing({ status }: { status?: WorkspaceStatus | null }) {
         </div>
       </header>
 
-      <main>
         {/* --------------------------------------------------------- how it works */}
         <section id="how" aria-labelledby="how-title" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-20 sm:px-8">
           <SectionTitle id="how-title" kicker="How it works" title="From a folder of PDFs to answers in minutes" />
