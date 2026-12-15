@@ -249,9 +249,10 @@ function Workspace({ area, me, refresh, offline }: { area: Area; me: Me; refresh
   const remember = useCallback((a: QueryResult) => setAnswers((all) => ({ ...all, [a.query_id]: a })), []);
   const signOut = useCallback(async () => {
     await api.signOut().catch(() => {});
-    window.location.hash = "";
-    refresh();
-  }, [refresh]);
+    // A fresh load of the landing page: a clean address, nothing of the session
+    // left in memory, and Back does not return to the signed-in page.
+    window.location.replace("/");
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
