@@ -1,41 +1,25 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
-import { api, type WorkspaceStatus } from "@/lib/api";
+import type { ReactNode } from "react";
 import { BrandMark } from "./Entry";
-import { ErrorNotice, Icon, errorMessage, type IconName } from "./ui";
+import { Icon, type IconName } from "./ui";
+import type { WorkspaceStatus } from "@/lib/api";
 
 const REPO = "https://github.com/rohit-builds-ai/policy-pulse-ai";
 
 /** The public face of the demo: what it does, then straight into trying it. */
-export function Landing({ status, onEnter }: { status: WorkspaceStatus; onEnter: () => void }) {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const ready = status.guest_access;
-
-  const tryIt = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      await api.guest();
-      onEnter();
-    } catch (err) {
-      setError(errorMessage(err));
-      setBusy(false);
-    }
-  };
+export function Landing({ status }: { status?: WorkspaceStatus | null }) {
+  // The marketing copy is static and server-rendered. Whether the demo is live
+  // only changes which CTA is offered; the default assumes a live public demo.
+  const ready = status ? status.guest_access : true;
+  const company = status?.name ?? "the demo company";
 
   const primary = ready ? (
-    <button
-      type="button"
-      onClick={tryIt}
-      disabled={busy}
-      aria-busy={busy || undefined}
-      className="inline-flex min-h-12 items-center gap-2 rounded-md bg-pen px-6 text-base font-semibold text-nav transition hover:brightness-95 focus-visible:outline-pen disabled:opacity-70"
+    <a
+      href="/#ask"
+      className="inline-flex min-h-12 items-center gap-2 rounded-md bg-pen px-6 text-base font-semibold text-nav transition hover:brightness-95 focus-visible:outline-pen"
     >
-      {busy ? "Opening…" : "Ask a question now"}
+      Ask a question now
       <Icon name="arrow" />
-    </button>
+    </a>
   ) : (
     <a
       href="/admin/signup"
@@ -95,7 +79,7 @@ export function Landing({ status, onEnter }: { status: WorkspaceStatus; onEnter:
             </div>
             {ready ? (
               <p className="mt-4 text-sm text-nav-muted">
-                No sign-up needed: you try it as a guest employee of {status.name ?? "the demo company"}. Or{" "}
+                No sign-up needed: you try it as a guest employee of {company}. Or{" "}
                 <a href="/signup" className="font-medium text-nav-ink underline underline-offset-4">
                   create an account
                 </a>{" "}
@@ -104,11 +88,8 @@ export function Landing({ status, onEnter }: { status: WorkspaceStatus; onEnter:
             ) : (
               <p className="mt-4 text-sm text-nav-muted">HR adds the policies first. Then anyone can try it here, without signing up.</p>
             )}
-            {error ? (
-              <div className="mt-4 max-w-md">
-                <ErrorNotice title="Couldn’t open the demo" message={error} />
-              </div>
-            ) : null}
+            {/* No client error state: the page is server-rendered and the CTA
+                navigates to the interactive app, where connection errors are handled. */}
           </div>
 
           <ExampleAnswer />
@@ -219,6 +200,62 @@ export function Landing({ status, onEnter }: { status: WorkspaceStatus; onEnter:
             <Stack term="Delivery" detail="Docker images, API on Render, web app on Vercel" />
             <Stack term="Safety" detail="Prompt-injection screening, rate limits, size limits, no secrets in the browser" />
           </dl>
+        </section>
+
+        {/* ------------------------------------------------------------- FAQ */}
+        <section aria-labelledby="faq-title" className="border-y border-line bg-surface mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold tracking-wide text-accent uppercase">Questions</p>
+            <h2 id="faq-title" className="mt-3 font-serif text-4xl leading-tight font-medium text-balance">
+              Questions HR teams ask about Policy Pulse
+            </h2>
+          </div>
+          <div className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+            <div>
+              <h3 className="text-lg font-semibold">Does it make up answers?</h3>
+              <p className="mt-2 text-ink-2">
+                No. Every sentence must point to a real passage in your policies. If the citations don’t check out, the
+                answer is discarded rather than shown. When nothing supports an answer, Policy Pulse says it doesn’t know
+                and offers to send the question to HR instead of guessing.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold">What files can I upload?</h3>
+              <p className="mt-2 text-ink-2">
+                PDFs, Word documents and plain text. A setup assistant reads them, finds your company name and HR contact,
+                and tests itself on common questions before anyone else sees the result.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold">How much does it cost to run?</h3>
+              <p className="mt-2 text-ink-2">
+                You host it yourself. It runs with Docker on your own machine, and the free tiers of Render for the API,
+                Vercel for the web app and Neon for the database are enough for a demo. No AI key is required to use it.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold">Can employees use it without an account?</h3>
+              <p className="mt-2 text-ink-2">
+                On a public demo, yes: a visitor can ask a question as a guest employee without signing up. Their
+                questions are theirs alone, and anything they ask that the policies don’t cover can be answered by HR and
+                published for everyone.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold">What does it do with a question the policies don’t cover?</h3>
+              <p className="mt-2 text-ink-2">
+                It says so plainly and sends the question to HR’s inbox. HR’s reply reaches the employee, and when HR
+                publishes it, the next person gets a real answer instead of starting over.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold">Where is the source of an answer?</h3>
+              <p className="mt-2 text-ink-2">
+                The answer links to the exact page and section it came from, with the quoted passage highlighted, so a
+                person can check the claim in the original document rather than take the summary on trust.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* ------------------------------------------------------------ last call */}

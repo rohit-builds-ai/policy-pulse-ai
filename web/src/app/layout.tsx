@@ -18,9 +18,56 @@ const serif = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Policy Pulse",
-  description: "Answers to HR policy questions, quoted from your company’s own documents.",
-  robots: { index: false, follow: false }, // an internal tool
+  metadataBase: new URL("https://policy-pulse-ai-theta.vercel.app"),
+  title: {
+    default: "Policy Pulse — Cited HR policy answers, free to self-host",
+    template: "%s · Policy Pulse",
+  },
+  description:
+    "Policy Pulse answers HR policy questions in plain words and quotes the exact lines from your own policies, or says it doesn’t know. Self-hosted for free with Docker or on Render.",
+  applicationName: "Policy Pulse",
+  keywords: [
+    "HR policy questions",
+    "HR policy chatbot",
+    "employee handbook search",
+    "policy QA with citations",
+    "RAG for HR",
+    "HR document search",
+    "AI assistant that abstains",
+  ],
+  authors: [{ name: "Policy Pulse" }],
+  openGraph: {
+    type: "website",
+    siteName: "Policy Pulse",
+    title: "Policy Pulse — Cited HR policy answers, free to self-host",
+    description:
+      "Employees ask in plain words. Policy Pulse answers only from your company’s own policies, quotes the exact lines, and says so when the answer isn’t there.",
+    url: "https://policy-pulse-ai-theta.vercel.app/",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Policy Pulse: an HR policy question answered with a quoted citation from the Leave Policy",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Policy Pulse — Cited HR policy answers, free to self-host",
+    description:
+      "HR policy answers with exact quotes from your own policies — and a clear “we don’t know” when there isn’t one.",
+    images: ["/og.png"],
+  },
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+  },
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export const viewport: Viewport = {

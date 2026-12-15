@@ -117,6 +117,9 @@ function Gate({ area, screen }: { area: Area; screen: Screen }) {
   }, [me, screen, area]);
 
   if (!data) {
+    // A public landing page must still render when the demo API is unreachable:
+    // blocking on a network fetch is what made the page a blank shell for crawlers.
+    if (area === "public" && screen === "home") return <Landing />;
     return (
       <main className="mx-auto max-w-lg px-5 py-24">
         {session.error ? (
@@ -156,7 +159,7 @@ function Gate({ area, screen }: { area: Area; screen: Screen }) {
     return <JoinScreen token={hash.slice(5)} company={s.name} google={google} onDone={enter} />;
   }
   if (data.me) return <Workspace key={data.me.user.id} area="public" me={data.me} refresh={reload} offline={session.error} />;
-  if (screen === "home" && s.public_demo) return <Landing status={s} onEnter={enter} />;
+  if (screen === "home" && s.public_demo) return <Landing />;
   if (!s.set_up) return <NotReady />;
   if (screen === "signup") return <SignUpScreen company={s.name} google={google} open={s.guest_access} onDone={enter} />;
   return <SignInScreen company={s.name} google={google} onDone={enter} openSignup={s.guest_access} />;
