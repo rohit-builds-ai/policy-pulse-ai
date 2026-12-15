@@ -19,6 +19,9 @@ services:
         value: 3.11.11
       - key: APP_ENV
         value: production
+      # A real installation: questions are recorded as "live", and the test-only reset is off.
+      - key: DEMO_MODE
+        value: "false"
       - key: COOKIE_SECURE
         value: "true"
       # Answers written by Groq's free plan. Without a key the app quotes the policy.
