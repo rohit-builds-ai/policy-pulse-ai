@@ -37,6 +37,7 @@ Steps:
    - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: from Google, or leave empty.
    - `LLM_API_KEY`: a free Groq key from https://console.groq.com/keys, or leave empty. Without it, answers quote the policy.
    Note the API's address, such as `https://policy-pulse-api.onrender.com`. `/health` there should answer `"status":"ok"`.
+   Optional, for semantic search with Gemini's free embeddings: add these under the API's **Environment**, all at once, since the API will not start with the provider set and no key: `EMBEDDING_PROVIDER=openai`, `EMBEDDING_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`, `EMBEDDING_MODEL=gemini-embedding-2`, `EMBEDDING_DIMENSIONS=768` and `EMBEDDING_API_KEY` (from https://aistudio.google.com/apikey). `/health` then shows `"embedding":"gemini-embedding-2"`.
 3. **Web app on Vercel:** **Add New**, **Project**, import the same repository. Set **Root Directory** to `web` (Vercel detects Next.js), and add the environment variables `API_URL` (the Render address from step 2) and `MAX_UPLOAD_MB` = `20`. Deploy. `API_URL` is read when the app is built: after changing it, redeploy.
 4. If the Vercel address differs from `PUBLIC_URL` on Render, correct it there.
 5. At Google, add `<Vercel address>/api/google/callback` to the client's redirect addresses.

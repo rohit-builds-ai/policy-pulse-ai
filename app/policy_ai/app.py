@@ -14,6 +14,7 @@ from policy_ai.retrieve.bm25 import BM25Retriever
 from policy_ai.retrieve.embeddings import get_embedder
 from policy_ai.retrieve.qdrant_store import create_store
 from policy_ai.retrieve.service import RetrievalService
+from policy_ai.retrieve.vector_cache import VectorCache
 from policy_ai.retrieve.vector_store import VectorStore
 from policy_ai.workspace.accounts import AccountService
 from policy_ai.workspace.assistant import SetupAssistant
@@ -68,7 +69,10 @@ def build_app(settings: Settings | None = None) -> App:
     embedder = get_embedder(settings)
     vector_store = create_store(settings, embedder.dim)
     bm25 = BM25Retriever()
-    retrieval = RetrievalService(settings=settings, bm25=bm25, vector_store=vector_store)
+    cache = None
+    if embedder.name != "offline-tfidf-v1":
+        cache = VectorCache(session_factory, f"{settings.embedding_model}:{embedder.dim}")
+    retrieval = RetrievalService(settings=settings, bm25=bm25, vector_store=vector_store, cache=cache)
     ingestion = IngestionService(
         settings=settings,
         session_factory=session_factory,

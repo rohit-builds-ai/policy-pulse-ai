@@ -94,6 +94,13 @@ class Settings(BaseSettings):
     # Base URL for OpenAI-compatible embedding endpoints (blank = api.openai.com).
     embedding_base_url: str = ""
     embedding_dim: int = 2048
+    # Ask the model for vectors this wide (Gemini and text-embedding-3 can shorten theirs).
+    # 0 = the model's own width. Smaller vectors take less database space.
+    embedding_dimensions: int = 0
+    # When the model refuses some passages (a per-minute limit), try again after this
+    # many seconds, up to this many times. Keyword search covers them meanwhile.
+    embedding_retry_s: float = 65.0
+    embedding_retry_limit: int = 30
 
     # Limits
     max_upload_mb: int = 20

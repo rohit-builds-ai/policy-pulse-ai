@@ -162,3 +162,9 @@ The fallback searches with NumPy. A plain Python loop took 1.6 s (p95) at 2,000 
 **Decision:** The web app runs on Vercel's Hobby plan; Render keeps only the API (amends ADR-027).
 **Reason:** Vercel serves the web app fast and never sleeps, and Render's free hours go to the API alone. `/api` reaches Render through a Next.js rewrite, which Vercel proxies at its edge rather than in a function, so the 4.5 MB function body limit that ADR-027 avoided should not apply.
 **Trade-off:** Vercel does not document the body limit for proxied requests, and waits at most 120 seconds for the API, so a sleeping API must wake within that. Large uploads have not been tried there yet.
+
+## ADR-030 — Store remote embeddings in the database
+**Decision:** Vectors from a remote embedding model are kept in an `embedding_cache` table, keyed by a hash of model, width and exact text. Passages and questions are embedded once. If the model refuses some passages (Gemini's free plan limits texts per minute), search uses keywords for them and a background top-up retries every 65 seconds until all are embedded. The hosted site uses Gemini's free `gemini-embedding-2` at 768 dimensions.
+**Reason:** The search index is rebuilt in memory on every start, and a free host restarts whenever it wakes. Without storage, each wake-up would re-send every policy and use up a free quota.
+**Alternative:** Qdrant Cloud as a persistent vector store. It adds a third hosted service for the same gain.
+**Trade-off:** Gemini's free tier may use inputs to improve Google's products. Acceptable for this portfolio deployment with public documents; a company deployment should use a paid tier or the offline embedder. Unused cache rows are not cleaned up.

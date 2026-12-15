@@ -91,7 +91,7 @@ class OpenAIEmbedder:
     }
 
     def __init__(self, api_key: str, model: str, base_url: str = "", timeout_s: float = 30.0,
-                 max_retries: int = 2, default_dim: int = 0) -> None:
+                 max_retries: int = 2, default_dim: int = 0, dimensions: int = 0) -> None:
         if not api_key:
             raise ValueError("EMBEDDING_API_KEY is required for EMBEDDING_PROVIDER=openai")
         self.api_key = api_key
@@ -101,13 +101,17 @@ class OpenAIEmbedder:
         self.max_retries = max_retries
         # Routers such as OpenRouter name models "openai/text-embedding-3-small".
         self.dim = self.KNOWN_DIMS.get(model.rsplit("/", 1)[-1], default_dim)
+        self.dimensions = dimensions
+        if dimensions:
+            self.dim = dimensions
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
         if not texts:
             return []
         data = post_json(
             f"{self.base_url}/embeddings",
-            {"model": self.model, "input": list(texts)},
+            {"model": self.model, "input": list(texts)}
+            | ({"dimensions": self.dimensions} if self.dimensions else {}),
             api_key=self.api_key,
             timeout_s=self.timeout_s,
             max_retries=self.max_retries,
@@ -131,6 +135,7 @@ def get_embedder(settings) -> OfflineEmbedder | OpenAIEmbedder:
             timeout_s=float(getattr(settings, "llm_timeout_s", 30.0) or 30.0),
             max_retries=int(getattr(settings, "llm_max_retries", 2)),
             default_dim=int(getattr(settings, "embedding_dim", 0) or 0),
+            dimensions=int(getattr(settings, "embedding_dimensions", 0) or 0),
         )
     from policy_ai.retrieve.embeddings import OfflineEmbedder
 

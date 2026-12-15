@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import threading
 from dataclasses import dataclass, field
 
 from policy_ai.core.config import Settings
@@ -9,6 +10,7 @@ from policy_ai.core.logging import get_logger
 from policy_ai.core.text import everyday_synonyms
 from policy_ai.db.models import Chunk, Document
 from policy_ai.retrieve.bm25 import BM25Retriever
+from policy_ai.retrieve.vector_cache import VectorCache
 from policy_ai.retrieve.vector_store import (
     Passage,
     RetrievalResult,
@@ -33,11 +35,20 @@ class RetrievalService:
     vector_store: VectorStore
     chunks: list[Chunk] = field(default_factory=list)
     documents: dict[str, Document] = field(default_factory=dict)
-    _vector_cache: dict[str, list[float]] = field(default_factory=dict, repr=False)
+    # Remote embeddings kept in the database; None for the offline embedder.
+    cache: VectorCache | None = None
+    _lock: threading.RLock = field(default_factory=threading.RLock, repr=False)
+    _top_up: threading.Timer | None = field(default=None, repr=False)
+    _top_up_attempts: int = field(default=0, repr=False)
 
     def rebuild(self, chunks: list[Chunk], documents: dict[str, Document]) -> None:
+        with self._lock:
+            self._rebuild(chunks, documents)
+
+    def _rebuild(self, chunks: list[Chunk], documents: dict[str, Document]) -> None:
         self.chunks = list(chunks)
         self.documents = documents
+        self._top_up_attempts = 0
         self.bm25.rebuild(
             [
                 {
@@ -52,8 +63,12 @@ class RetrievalService:
 
     def _sync_vectors(self) -> None:
         vectors = self._embed_chunks()
+        if any(vector is None for vector in vectors):
+            self._schedule_top_up()
         points = []
-        for chunk, vector in zip(self.chunks, vectors, strict=False):
+        for chunk, vector in zip(self.chunks, vectors, strict=True):
+            if vector is None:  # the model could not embed it yet; keyword search still finds it
+                continue
             document = self.documents.get(chunk.document_id)
             points.append(
                 {
@@ -75,24 +90,57 @@ class RetrievalService:
             )
         self.vector_store.upsert(points)
 
-    def _embed_chunks(self) -> list[list[float]]:
-        """Embed all chunks, reusing vectors for unchanged text.
+    def _schedule_top_up(self) -> None:
+        """Embed what the model refused later: free plans limit texts per minute,
+        so a large upload is embedded over several minutes, not all at once."""
+        delay = self.settings.embedding_retry_s
+        if delay <= 0 or self._top_up_attempts >= self.settings.embedding_retry_limit:
+            return
+        if self._top_up is not None and self._top_up.is_alive():
+            return
+        self._top_up_attempts += 1
+        self._top_up = threading.Timer(delay, self._run_top_up)
+        self._top_up.daemon = True
+        self._top_up.start()
+
+    def _run_top_up(self) -> None:
+        try:
+            with self._lock:
+                self._top_up = None  # this run is ending: let it schedule the next one
+                self._sync_vectors()
+        except Exception as exc:  # noqa: BLE001 - background work must not crash the API
+            logger.warning("embedding_top_up_failed", extra={"error": type(exc).__name__})
+
+    def _embed_chunks(self) -> list[list[float] | None]:
+        """Embed all chunks, reusing vectors for text seen before.
 
         The offline embedder fits document frequencies over the whole batch, so
         it must always see every chunk. Remote models embed each text
-        independently; caching by content avoids paying for the corpus again on
-        every upload or delete.
+        independently, so their vectors are kept in the database and only new
+        text is sent. If the model fails part-way (a free quota ran out), the
+        rest stay unembedded until the next rebuild: keyword search still covers
+        them.
         """
         embedder = self._embedder()
         contents = [chunk.content for chunk in self.chunks]
         if embedder.name == "offline-tfidf-v1":
             return embedder.embed(contents)
-        missing = [text for text in dict.fromkeys(contents) if text not in self._vector_cache]
+        unique = list(dict.fromkeys(contents))
+        known = self.cache.get_many(unique) if self.cache else {}
+        missing = [text for text in unique if text not in known]
         for start in range(0, len(missing), 64):
             batch = missing[start : start + 64]
-            self._vector_cache.update(zip(batch, embedder.embed(batch), strict=True))
-        self._vector_cache = {text: self._vector_cache[text] for text in dict.fromkeys(contents)}
-        return [self._vector_cache[text] for text in contents]
+            try:
+                fresh = dict(zip(batch, embedder.embed(batch), strict=True))
+            except Exception as exc:  # noqa: BLE001 - search degrades to keywords for these
+                logger.warning(
+                    "embedding_failed", extra={"error": type(exc).__name__, "unembedded": len(missing) - start}
+                )
+                break
+            known.update(fresh)
+            if self.cache:
+                self.cache.put_many(fresh)
+        return [known.get(text) for text in contents]
 
     def search(
         self,
@@ -196,7 +244,10 @@ class RetrievalService:
         self, question: str, limit: int, active_document_ids: set[str]
     ) -> list[tuple[str, float]]:
         embedder = self._embedder()
-        vector = embedder.embed([question])[0]
+        cached = self.cache.get_many([question]).get(question) if self.cache else None
+        vector = cached or embedder.embed([question])[0]
+        if self.cache and not cached:
+            self.cache.put_many({question: vector})
         results = self.vector_store.search(vector, limit, active_document_ids)
         return results
 

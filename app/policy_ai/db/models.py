@@ -261,3 +261,18 @@ class EvalCaseResult(Base):
     run: Mapped[EvalRun] = relationship(back_populates="results")
 
     __table_args__ = (Index("ix_eval_case_run", "run_id", "case_id"),)
+
+
+class EmbeddingCache(Base):
+    """Vectors from a remote embedding model, so restarts never pay for the same text twice.
+
+    Keyed by a hash of the model, its width and the exact text: a new model or
+    width simply misses, and unused rows cost only space.
+    """
+
+    __tablename__ = "embedding_cache"
+
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    model: Mapped[str] = mapped_column(String(200), nullable=False)
+    vector: Mapped[list] = mapped_column(Jsonb, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
