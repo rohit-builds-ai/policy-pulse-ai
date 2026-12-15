@@ -65,8 +65,9 @@ export function Landing({ status }: { status?: WorkspaceStatus | null }) {
               Answers your people can <mark className="bg-pen box-decoration-clone px-1.5 text-nav">check</mark>.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-nav-muted">
-              Employees ask about leave, benefits or conduct in their own words. Policy Pulse answers only from your company’s
-              policies, quotes the exact lines, and says so when the answer isn’t there.
+              <strong className="font-semibold text-nav-ink">Policy Pulse answers an HR policy question in plain words and quotes the exact lines from your own policies.</strong>{" "}
+              When nothing supports an answer, it says so and offers to send the question to HR. It is a self-hostable
+              full-stack app: PDFs, Word files or text in, cited answers out, no AI key needed to run.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               {primary}
