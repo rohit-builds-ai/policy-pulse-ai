@@ -9,6 +9,7 @@ From a demo to something a company can set up and use.
 - Sign-up and sign-in with Google, off until configured.
 - Suggested questions on the Ask page are picked from the current policies, and change when they do. Questions HR writes stay.
 - Uploaded file names lose folder parts written with either slash, on every system.
+- Simpler HR onboarding: a three-step sign-up page, no setup code on the public demo, and HR sign-in on the landing page.
 - Separate areas: employees sign in at `/login` (or sign up at `/signup` on a public demo) and use `/`; HR signs in at `/admin` and creates a workspace at `/admin/signup`. Each has its own dashboard.
 - Public demo mode (`GUEST_ACCESS`): a landing page at `/`, where visitors start asking as a guest employee without signing in; HR uses `/admin`.
 - Remote embeddings (such as Gemini's free `gemini-embedding-2`) are stored in the database, so a restart sends nothing again; if the model fails, search uses keywords. `EMBEDDING_DIMENSIONS` asks for shorter vectors.

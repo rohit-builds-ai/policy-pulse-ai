@@ -128,13 +128,26 @@ export function SetupScreen({ codeRequired, google, onDone }: { codeRequired: bo
   return (
     <Entry
       audience="hr"
-      title="Create your HR workspace"
-      intro="Choose how you’ll sign in. Then hand over your HR policies, and the assistant does the rest."
-      footer={<Switch href="/login" lead="Not HR?" label="Employee sign in" />}
+      title="Set up Policy Pulse for your team"
+      intro="About five minutes, no IT help needed."
+      footer={
+        <>
+          <Switch href="/admin" lead="Already set up?" label="HR sign in" />
+          <Switch href="/login" lead="Not HR?" label="Employee sign in" />
+        </>
+      }
     >
+      <ol className="mb-8 grid grid-cols-3 gap-2 text-sm">
+        {["Sign in", "Drop in your policies", "Share the link"].map((step, i) => (
+          <li key={step} className="rounded-md border border-line bg-surface p-3">
+            <span className="mb-1.5 inline-flex size-6 items-center justify-center rounded-full bg-nav text-xs font-semibold text-pen">{i + 1}</span>
+            <span className="block font-medium text-ink-2">{step}</span>
+          </li>
+        ))}
+      </ol>
       <form onSubmit={submit} className="space-y-5">
         {codeRequired ? (
-          <Field label="Setup code" hint="A one-time code from whoever installed Policy Pulse, so only they can claim this workspace.">
+          <Field label="Setup code" hint="Ask whoever installed Policy Pulse for this code. It keeps strangers from claiming your workspace.">
             {(id, hint) => (
               <input id={id} aria-describedby={hint} required autoComplete="off" value={form.setup_code} onChange={set("setup_code")} className={input} />
             )}

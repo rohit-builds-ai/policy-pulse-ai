@@ -41,7 +41,7 @@ Steps:
 3. **Web app on Vercel:** **Add New**, **Project**, import the same repository. Set **Root Directory** to `web` (Vercel detects Next.js), and add the environment variables `API_URL` (the Render address from step 2) and `MAX_UPLOAD_MB` = `20`. Deploy. `API_URL` is read when the app is built: after changing it, redeploy.
 4. If the Vercel address differs from `PUBLIC_URL` on Render, correct it there.
 5. At Google, add `<Vercel address>/api/google/callback` to the client's redirect addresses.
-6. Find `SETUP_CODE` under the API's **Environment** in Render. Open `<Vercel address>/admin/signup` and create the workspace with it. HR signs in at `/admin`; employees at `/login`. With `GUEST_ACCESS=true` (set in render.yaml), visitors to the main address ask as a guest employee without signing in.
+6. Open `<Vercel address>/admin/signup` straight away and create the workspace: with no `SETUP_CODE`, the first person to do so owns it. To require a code, add `SETUP_CODE` under the API's **Environment** in Render. HR signs in at `/admin`; employees at `/login`. With `GUEST_ACCESS=true` (set in render.yaml), visitors to the main address ask as a guest employee without signing in.
 
 ## Turn on Google sign-in
 

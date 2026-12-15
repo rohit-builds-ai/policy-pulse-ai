@@ -62,13 +62,11 @@ export function Landing({ status, onEnter }: { status: WorkspaceStatus; onEnter:
             <a href={REPO} className="hidden rounded-sm px-3 py-2 text-nav-muted transition hover:text-nav-ink focus-visible:outline-pen sm:block">
               GitHub
             </a>
-            {ready ? (
-              <a href="/login" className="rounded-sm px-3 py-2 text-nav-muted transition hover:text-nav-ink focus-visible:outline-pen">
-                Employee sign in
-              </a>
-            ) : null}
+            <a href="/login" className="rounded-sm px-3 py-2 text-nav-muted transition hover:text-nav-ink focus-visible:outline-pen">
+              Employee sign in
+            </a>
             <a href="/admin" className="rounded-sm border border-nav-hover px-3 py-2 transition hover:bg-nav-hover focus-visible:outline-pen">
-              For HR
+              HR sign in
             </a>
           </div>
         </nav>
@@ -160,6 +158,51 @@ export function Landing({ status, onEnter }: { status: WorkspaceStatus; onEnter:
                 Keyword search and Gemini embeddings combined, so it finds the right policy for everyday wording.
               </Feature>
             </ul>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------- for HR */}
+        <section aria-labelledby="hr-title" className="mx-auto max-w-6xl px-5 pt-20 sm:px-8">
+          <div className="grid gap-10 overflow-hidden rounded-lg border border-line bg-surface p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
+            <div>
+              <p className="text-sm font-semibold tracking-wide text-accent uppercase">For HR teams</p>
+              <h2 id="hr-title" className="mt-3 font-serif text-4xl leading-tight font-medium text-balance">
+                Set up in five minutes. No IT ticket.
+              </h2>
+              <p className="mt-4 text-ink-2">
+                Sign in with your work Google account and drop in the policy PDFs you already have. An assistant reads them, fills in
+                your company details, tests itself and shows you what it found. Then share one link with your people.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {ready ? (
+                  <a href="/admin" className="inline-flex min-h-12 items-center gap-2 rounded-md bg-nav px-6 text-base font-semibold text-nav-ink transition hover:bg-nav-hover focus-visible:outline-pen">
+                    HR sign in
+                    <Icon name="arrow" />
+                  </a>
+                ) : (
+                  <a href="/admin/signup" className="inline-flex min-h-12 items-center gap-2 rounded-md bg-nav px-6 text-base font-semibold text-nav-ink transition hover:bg-nav-hover focus-visible:outline-pen">
+                    Create your HR workspace
+                    <Icon name="arrow" />
+                  </a>
+                )}
+              </div>
+            </div>
+            <ol className="space-y-3">
+              {[
+                ["Sign in with Google", "Or with your work email and a password."],
+                ["Drop in your policies", "PDF, Word or text. Leave, benefits, conduct, anything."],
+                ["Check what it found", "Company name, HR contact and answers to common questions, each with its source."],
+                ["Share the link", "Employees ask in their own words. You see what they need."],
+              ].map(([title, detail], i) => (
+                <li key={title} className="flex gap-4 rounded-md bg-surface-2 p-4">
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-pen text-sm font-bold text-nav">{i + 1}</span>
+                  <div>
+                    <p className="font-semibold">{title}</p>
+                    <p className="text-sm text-ink-2">{detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

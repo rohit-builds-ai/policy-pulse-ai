@@ -179,3 +179,8 @@ The fallback searches with NumPy. A plain Python loop took 1.6 s (p95) at 2,000 
 **Decision:** Employees use `/` (`/login`, `/signup`) and HR uses `/admin` (`/admin/signup` creates the workspace). Each area has its own sign-in page, its own Google flow that returns there, and its own dashboard: employees see Ask, My questions and Policies; HR sees Overview, Inbox, Documents, People and Settings. An HR admin can open the employee view from the HR dashboard. Employee self sign-up exists only on a public demo (`GUEST_ACCESS`); a company invites people.
 **Reason:** One mixed navigation made HR tools and employee questions compete for the same screen, and a visitor could not tell which door was theirs.
 **Trade-off:** Two places to keep consistent. They share one component and one API, so the split is routing and copy, not duplicated logic.
+
+## ADR-033 — No setup code on the public demo
+**Decision:** The Render deployment no longer generates `SETUP_CODE`. The first HR person to sign up at `/admin/signup` owns the workspace. The HR sign-up page shows the three steps (sign in, drop in policies, share the link).
+**Reason:** HR users are not technical. Copying a value out of a hosting dashboard was the one step that needed IT.
+**Trade-off:** Between deploying and setting up, anyone who finds the address could claim the workspace. The owner sets it up immediately after deploying; a company install should keep a setup code (still supported, and recommended in `.env.example`).

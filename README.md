@@ -116,7 +116,7 @@ Set these in `.env`. [.env.example](.env.example) explains the rest.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `SETUP_CODE` | none | Asked for when creating the workspace. Set it before putting the app on a network. |
+| `SETUP_CODE` | none | Asked for when creating the workspace. Set it on a company install; the public demo leaves it off (ADR-033). |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | none | Turns on **Continue with Google**. Steps are in the [runbook](RUNBOOK.md#turn-on-google-sign-in). |
 | `PUBLIC_URL` | `http://localhost:3000` | The address people open. Needed for Google sign-in. |
 | `GOOGLE_SIGNUP_DOMAIN` | none | Lets everyone in that Google Workspace join without an invitation. |

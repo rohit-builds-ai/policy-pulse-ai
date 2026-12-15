@@ -36,9 +36,8 @@ services:
         value: low
       - key: MAX_UPLOAD_MB
         value: "20"
-      # Asked for when the workspace is created. Render makes one; find it under Environment.
-      - key: SETUP_CODE
-        generateValue: true
+      # No SETUP_CODE: on this demo the first HR person to sign up at /admin/signup owns the
+      # workspace, so set it up straight after deploying. A company install should set one.
       # Asked for when the Blueprint is created:
       - key: DATABASE_URL # the Neon connection string
         sync: false
