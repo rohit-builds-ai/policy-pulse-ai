@@ -204,7 +204,7 @@ EMPLOYEE_ROUTES = {
 PUBLIC_ROUTES = {
     ("GET", "/api/workspace"), ("POST", "/api/setup"), ("POST", "/api/sign-in"),
     ("POST", "/api/links/check"), ("POST", "/api/links/accept"),
-    ("POST", "/api/google/start"), ("POST", "/api/guest"),
+    ("POST", "/api/google/start"), ("POST", "/api/guest"), ("POST", "/api/signup"),
 }
 
 
@@ -407,3 +407,18 @@ def test_a_guest_asks_as_an_employee_and_stays_out_of_hr_lists(tmp_path):
     assert len(visitor.get("/api/queries").json()["items"]) == 1
     emails = [person["email"] for person in admin.get("/api/people").json()["items"]]
     assert emails == ["ada@example.com"]
+
+
+def test_employees_sign_up_only_on_a_public_demo(api, admin, tmp_path):
+    body = {"name": "Eve", "email": "eve@example.com", "password": PASSWORD}
+    assert TestClient(api).post("/api/signup", json=body).status_code == 403
+
+    demo = create_app(Settings(data_dir=tmp_path / "demo", qdrant_url="http://127.0.0.1:1", guest_access=True))
+    owner = TestClient(demo)
+    assert owner.post("/api/setup", json={**OWNER, "samples": True}).status_code == 201
+    newcomer = TestClient(demo)
+    assert newcomer.post("/api/signup", json={**body, "password": "short"}).status_code == 422
+    assert newcomer.post("/api/signup", json=body).status_code == 201
+    assert newcomer.get("/api/me").json()["user"] == {**newcomer.get("/api/me").json()["user"], "role": "employee", "name": "Eve"}
+    assert TestClient(demo).post("/api/signup", json=body).status_code == 409
+    assert TestClient(demo).post("/api/sign-in", json={"email": "eve@example.com", "password": PASSWORD}).status_code == 200

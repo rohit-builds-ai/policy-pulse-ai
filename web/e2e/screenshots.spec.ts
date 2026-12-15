@@ -48,12 +48,12 @@ test("capture", async ({ browser }) => {
     ["documents", "09-documents.png"],
     ["people", "10-people.png"],
   ]) {
-    await ada.goto(`/#${view}`);
+    await ada.goto(`/admin#${view}`);
     await shot(ada, name);
   }
 
   const dark = await open(ADMIN, "dark");
-  await dark.goto("/#settings");
+  await dark.goto("/admin#settings");
   await shot(dark, "11-settings-dark.png");
   const phone = await open(EMPLOYEE, "dark", { width: 390, height: 844 });
   await phone.goto("/");

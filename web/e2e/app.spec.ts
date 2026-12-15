@@ -58,8 +58,9 @@ test.describe("employee", () => {
     for (const label of Object.values(ADMIN_VIEWS)) {
       await expect(page.getByRole("complementary").getByRole("button", { name: label })).toHaveCount(0);
     }
-    await page.goto("/#people");
-    await expect(page.getByRole("heading", { level: 1, name: "Ask" })).toBeVisible();
+    await page.goto("/admin#people");
+    await expect(page.getByRole("heading", { level: 1, name: "HR sign in" })).toBeVisible();
+    await expect(page.getByText("You’re signed in as an employee")).toBeVisible();
   });
 
   test("is pointed to a person for a sensitive question", async ({ page }) => {
@@ -121,7 +122,7 @@ test("a missing answer travels to HR, back, and then helps everyone", async ({ b
   await expect(sam.getByText(/^Sent\./)).toBeVisible();
 
   const ada = await pageFor(browser, ADMIN);
-  await ada.goto("/#inbox");
+  await ada.goto("/admin#inbox");
   await expect(ada.getByText("I start at the gym on Monday.")).toBeVisible();
   await ada.getByLabel("Reply to Sam Reyes").fill("Yes. We pay up to $40 a month. Enjoy Monday!");
   await ada.getByLabel(/Also publish an answer/).check();
@@ -144,34 +145,34 @@ test.describe("admin", () => {
 
   test("an uploaded document answers at once, can be replaced, and stops when deleted", async ({ page }) => {
     const question = "How many weeks of sabbatical may employees request?";
-    await page.goto("/#documents");
+    await page.goto("/admin#documents");
     await upload(page, "sabbatical_policy.txt", POLICY);
     await expect(page.getByText("1 document added and ready")).toBeVisible();
-    await nav(page, "Ask");
+    await page.goto("/#ask");
     await ask(page, question);
     await expect(page.getByText("up to eleven weeks").first()).toBeVisible();
 
-    await nav(page, "Documents");
+    await page.goto("/admin#documents");
     await page.getByRole("button", { name: /^Sabbatical policy/ }).click();
     await page
       .getByLabel("Choose the new version")
       .setInputFiles({ name: "v2.txt", mimeType: "text/plain", buffer: Buffer.from(POLICY.replace("eleven", "thirteen")) });
     await expect(page.getByText("Sabbatical policy replaced")).toBeVisible();
-    await nav(page, "Ask");
+    await page.goto("/#ask");
     await ask(page, question);
     await expect(page.getByText("up to thirteen weeks").first()).toBeVisible();
 
-    await nav(page, "Documents");
+    await page.goto("/admin#documents");
     await page.getByRole("button", { name: "Delete Sabbatical policy" }).click();
     await page.getByRole("button", { name: "Delete document" }).click();
     await expect(page.getByRole("button", { name: "Delete Sabbatical policy" })).toHaveCount(0);
-    await nav(page, "Ask");
+    await page.goto("/#ask");
     await ask(page, question);
     await expect(page.getByText("The policies don’t cover this.")).toBeVisible();
   });
 
   test("a large file passes through the web server whole", async ({ page }) => {
-    await page.goto("/#documents");
+    await page.goto("/admin#documents");
     // Padding the reader skips keeps this quick: the point is the transfer, not the text.
     await upload(page, "large_policy.txt", Buffer.concat([Buffer.from(POLICY), Buffer.alloc(15 * 1024 * 1024, "\n"), Buffer.from("The last line survives the trip.")]));
     await expect(page.getByText("1 document added and ready")).toBeVisible({ timeout: 60_000 });
@@ -184,7 +185,7 @@ test.describe("admin", () => {
   });
 
   test("rejected files explain why", async ({ page }) => {
-    await page.goto("/#documents");
+    await page.goto("/admin#documents");
     await upload(page, "notes.txt", "too short");
     await expect(page.getByText("1 file not added")).toBeVisible();
     await expect(page.getByText(/extractable text/)).toBeVisible();
@@ -194,7 +195,7 @@ test.describe("admin", () => {
     const sam = await pageFor(browser, EMPLOYEE);
     await sam.goto("/");
     await ask(sam, "Can I bring my iguana to the office?");
-    await page.goto("/#overview");
+    await page.goto("/admin#overview");
     const gap = page.getByRole("listitem").filter({ hasText: "Can I bring my iguana to the office?" });
     await expect(gap).toBeVisible();
     await expect(page.getByRole("main")).not.toContainText("Sam");
@@ -207,7 +208,7 @@ test.describe("admin", () => {
   });
 
   test("the chart can be read with the keyboard", async ({ page }) => {
-    await page.goto("/#overview");
+    await page.goto("/admin#overview");
     await page.getByRole("group", { name: /Questions per day/ }).focus();
     await expect(page.getByRole("status").filter({ hasText: /\d+ answered, \d+ not covered/ })).toHaveCount(1);
     await page.keyboard.press("ArrowLeft");
@@ -215,7 +216,7 @@ test.describe("admin", () => {
   });
 
   test("the quality test starts empty, then shows measured results", async ({ page }) => {
-    await page.goto("/#settings");
+    await page.goto("/admin#settings");
     await page.getByText("Answer quality test").click();
     await expect(page.getByText("Not evaluated yet")).toBeVisible();
     await page.getByRole("button", { name: "Run quality test" }).click();
@@ -227,7 +228,7 @@ test.describe("admin", () => {
   test("phone: admin screens do not scroll sideways", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     for (const [view, label] of Object.entries(ADMIN_VIEWS)) {
-      await page.goto(`/#${view}`);
+      await page.goto(`/admin#${view}`);
       await expect(page.getByRole("heading", { level: 1, name: label })).toBeVisible();
       await settled(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), view).toBeLessThanOrEqual(360);
@@ -237,7 +238,7 @@ test.describe("admin", () => {
 
 test("signing out, a wrong password, signing in, and losing access", async ({ page, browser }) => {
   const ada = await pageFor(browser, ADMIN);
-  await ada.goto("/#people");
+  await ada.goto("/admin#people");
   await ada.getByRole("button", { name: "Invite people" }).click();
   await ada.getByLabel("Email addresses").fill("lee@larkfield.example");
   await ada.getByRole("button", { name: "Create link" }).click();
@@ -285,7 +286,7 @@ test("Google: strangers are refused, cancelling is explained, invited people wal
   await choose("Cancel");
   await expect(page.getByText("You closed Google’s page before finishing")).toBeVisible();
 
-  await ada.goto("/#people");
+  await ada.goto("/admin#people");
   await ada.getByRole("button", { name: "Invite people" }).click();
   await ada.getByLabel("Email addresses").fill("priya@larkfield.example");
   await ada.getByRole("button", { name: "Create link" }).click();
@@ -319,8 +320,11 @@ for (const colorScheme of ["light", "dark"] as const) {
     await check(visitor, "sign in");
 
     const page = await open(ADMIN);
-    for (const [view, label] of Object.entries({ ...EMPLOYEE_VIEWS, ...ADMIN_VIEWS })) {
-      await page.goto(`/#${view}`);
+    for (const [view, label] of [
+      ...Object.entries(EMPLOYEE_VIEWS).map(([v, l]) => [`/#${v}`, l]),
+      ...Object.entries(ADMIN_VIEWS).map(([v, l]) => [`/admin#${v}`, l]),
+    ]) {
+      await page.goto(view);
       await expect(page.getByRole("heading", { level: 1, name: label })).toBeVisible();
       await settled(page);
       await check(page, view);

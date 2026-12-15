@@ -32,7 +32,7 @@ async function check(page: Page, shot?: string) {
 setup("the assistant sets up the workspace, and an employee joins", async ({ page, browser }) => {
   setup.setTimeout(120_000);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await page.goto("/admin/signup");
   await page.getByLabel("Work email").fill("ada.osei@larkfield.example");
   await page.getByLabel("Password").fill(PASSWORD);
   await page.getByRole("button", { name: "Start setup" }).click();
@@ -74,8 +74,7 @@ setup("the assistant sets up the workspace, and an employee joins", async ({ pag
 
   // Leaving keeps everything.
   await page.getByRole("button", { name: "Finish later" }).click();
-  await expect(page.getByRole("heading", { name: /Good \w+, Ada/ })).toBeVisible();
-  await page.getByRole("button", { name: "Overview", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Overview" })).toBeVisible();
   await page.getByRole("button", { name: "Continue setup" }).click();
   await page.getByRole("button", { name: "Continue", exact: true }).click();
 
@@ -86,7 +85,7 @@ setup("the assistant sets up the workspace, and an employee joins", async ({ pag
   await check(page);
   await page.getByRole("button", { name: "I’ve copied them" }).click();
   await page.getByRole("button", { name: "Open your workspace" }).click();
-  await expect(page.getByRole("heading", { name: /Good \w+, Ada/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Overview" })).toBeVisible();
   await page.context().storageState({ path: ADMIN });
 
   // The other tests start from the sample policies alone.

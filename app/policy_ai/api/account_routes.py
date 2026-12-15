@@ -119,6 +119,27 @@ def workspace_status(app: Service):
     }
 
 
+class SignUpIn(BaseModel):
+    name: str = Field(default="", max_length=120)
+    email: str = Field(min_length=3, max_length=254)
+    password: str = Password
+
+
+@public.post("/signup", status_code=201)
+def sign_up(payload: SignUpIn, request: Request, response: Response, app: Service):
+    """Employees of a public demo make their own account. A company invites people instead."""
+    if not app.settings.guest_access:
+        raise fail(403, "invite_only", "Ask HR for an invitation to join.")
+    if app.accounts.workspace() is None:
+        raise fail(409, "not_set_up", "HR has not set up this workspace yet.")
+    address = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
+    allowed, _ = guest_starts.hit(address or "unknown")
+    if not allowed:
+        raise fail(429, "too_many_attempts", "Too many new accounts from here. Try again later.")
+    set_session(request, response, app.accounts.sign_up(payload.name, payload.email, payload.password))
+    return {"ok": True}
+
+
 @public.post("/guest")
 def start_guest(request: Request, response: Response, app: Service):
     """Let a visitor of a public demo in as a guest employee."""

@@ -20,7 +20,7 @@ export interface WorkspaceStatus {
 }
 
 export interface GoogleStart {
-  intent: "sign-in" | "setup" | "join";
+  intent: "sign-in" | "hr-sign-in" | "setup" | "join" | "signup";
   setup_code?: string;
   token?: string;
 }
@@ -293,6 +293,7 @@ export const api = {
   startGoogle: (body: GoogleStart) => post<{ url: string }>("/google/start", body),
   signOut: () => post("/sign-out"),
   guest: () => post("/guest"),
+  signUp: (body: { name: string; email: string; password: string }) => post("/signup", body),
   checkLink: (token: string) => post<{ name: string; email: string; joined: boolean }>("/links/check", { token }),
   acceptLink: (token: string, name: string, password: string) => post("/links/accept", { token, name, password }),
   me: () => get<Me>("/me"),

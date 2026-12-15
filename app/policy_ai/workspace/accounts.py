@@ -146,7 +146,9 @@ class AccountService:
             raise AccountError("sign_in_failed", "That email and password don’t match an active account.", 401)
         return user, self.start_session(user.id)
 
-    def google_sign_in(self, identity: GoogleIdentity, *, link: str | None = None, signup_domain: str = "") -> str:
+    def google_sign_in(
+        self, identity: GoogleIdentity, *, link: str | None = None, signup_domain: str = "", open_signup: bool = False
+    ) -> str:
         """Let in someone Google has identified, if this workspace knows them.
 
         The Google id decides who it is. The address is used once, to connect a known
@@ -160,7 +162,7 @@ class AccountService:
             if user is None:
                 user = db.scalar(select(User).where(User.email == identity.email))
                 if user is None:
-                    user = self._from_domain(identity, signup_domain)
+                    user = self._from_domain(identity, signup_domain, open_signup)
                     db.add(user)
                 elif user.google_sub is not None:
                     # The address now belongs to a different Google account.
@@ -184,11 +186,29 @@ class AccountService:
         return self.start_session(user.id)
 
     @staticmethod
-    def _from_domain(identity: GoogleIdentity, signup_domain: str) -> User:
-        """Google vouches for membership in ``hd``. The end of an address proves nothing."""
-        if not signup_domain or identity.hosted_domain != signup_domain:
+    def _from_domain(identity: GoogleIdentity, signup_domain: str, open_signup: bool = False) -> User:
+        """Google vouches for membership in ``hd``. The end of an address proves nothing.
+        A public demo lets anyone sign up as an employee."""
+        if not open_signup and (not signup_domain or identity.hosted_domain != signup_domain):
             raise AccountError("no_account", "That account can’t be used here.", 403)
         return User(email=identity.email, name=identity.name or name_from_email(identity.email), role="employee", active=True)
+
+    def sign_up(self, name: str, email: str, password: str) -> str:
+        """An employee account made by its owner. Only a public demo allows it."""
+        check_password(password)
+        address = clean_email(email)
+        with self.session_factory() as db:
+            if db.scalar(select(User).where(User.email == address)) is not None:
+                raise AccountError("already_joined", "That address already has an account. Sign in instead.", 409)
+            user = User(email=address, name=name.strip() or name_from_email(address), role="employee", active=True,
+                        password_hash=hash_password(password))
+            db.add(user)
+            try:
+                db.commit()
+            except IntegrityError:
+                raise AccountError("already_joined", "That address already has an account. Sign in instead.", 409) from None
+            user_id = user.id
+        return self.start_session(user_id)
 
     def start_guest(self) -> str:
         """A throwaway employee account for one visitor of a public demo."""

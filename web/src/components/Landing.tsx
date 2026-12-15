@@ -38,10 +38,10 @@ export function Landing({ status, onEnter }: { status: WorkspaceStatus; onEnter:
     </button>
   ) : (
     <a
-      href="/admin"
+      href="/admin/signup"
       className="inline-flex min-h-12 items-center gap-2 rounded-md bg-pen px-6 text-base font-semibold text-nav transition hover:brightness-95 focus-visible:outline-pen"
     >
-      Set it up as HR
+      Create an HR workspace
       <Icon name="arrow" />
     </a>
   );
@@ -59,11 +59,16 @@ export function Landing({ status, onEnter }: { status: WorkspaceStatus; onEnter:
             Policy Pulse
           </p>
           <div className="flex items-center gap-1 text-sm font-medium">
-            <a href={REPO} className="rounded-sm px-3 py-2 text-nav-muted transition hover:text-nav-ink focus-visible:outline-pen">
+            <a href={REPO} className="hidden rounded-sm px-3 py-2 text-nav-muted transition hover:text-nav-ink focus-visible:outline-pen sm:block">
               GitHub
             </a>
+            {ready ? (
+              <a href="/login" className="rounded-sm px-3 py-2 text-nav-muted transition hover:text-nav-ink focus-visible:outline-pen">
+                Employee sign in
+              </a>
+            ) : null}
             <a href="/admin" className="rounded-sm border border-nav-hover px-3 py-2 transition hover:bg-nav-hover focus-visible:outline-pen">
-              HR sign in
+              For HR
             </a>
           </div>
         </nav>
@@ -91,7 +96,13 @@ export function Landing({ status, onEnter }: { status: WorkspaceStatus; onEnter:
               </a>
             </div>
             {ready ? (
-              <p className="mt-4 text-sm text-nav-muted">No sign-up. You try it as an employee of {status.name ?? "the demo company"}.</p>
+              <p className="mt-4 text-sm text-nav-muted">
+                No sign-up needed: you try it as a guest employee of {status.name ?? "the demo company"}. Or{" "}
+                <a href="/signup" className="font-medium text-nav-ink underline underline-offset-4">
+                  create an account
+                </a>{" "}
+                to keep your questions.
+              </p>
             ) : (
               <p className="mt-4 text-sm text-nav-muted">HR adds the policies first. Then anyone can try it here, without signing up.</p>
             )}

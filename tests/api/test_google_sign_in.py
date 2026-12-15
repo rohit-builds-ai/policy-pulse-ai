@@ -112,7 +112,7 @@ def enter(client, google, claims, **body):
 @pytest.fixture
 def ada(api, google):
     client = TestClient(api)
-    assert enter(client, google, ADA, intent="setup") == "/#ask"
+    assert enter(client, google, ADA, intent="setup") == "/admin"
     return client
 
 
@@ -130,7 +130,7 @@ def test_setting_up_with_google(api, ada, google):
     me = ada.get("/api/me").json()
     assert (me["user"]["name"], me["user"]["role"], me["workspace"]["name"], me["setup"]) == ("Ada Osei", "admin", "Acme", "active")
     again = TestClient(api)
-    assert enter(again, google, person("g-eve", "eve@gmail.com"), intent="setup") == "/?google=already_set_up"
+    assert enter(again, google, person("g-eve", "eve@gmail.com"), intent="setup") == "/admin?google=already_set_up"
     assert whoami(again) is None
     assert enter(TestClient(api), google, ADA) == "/#ask"
 
@@ -241,8 +241,8 @@ def test_the_setup_code_is_checked_before_and_after(tmp_path, google):
     client.cookies.clear()
     client.cookies.set(FLOW_COOKIE, forged, path="/api/google")
     google.claims = ADA
-    assert come_back(client, query) == "/?google=wrong_setup_code"
-    assert enter(client, google, ADA, intent="setup", setup_code="open-sesame") == "/#ask"
+    assert come_back(client, query) == "/admin?google=wrong_setup_code"
+    assert enter(client, google, ADA, intent="setup", setup_code="open-sesame") == "/admin"
 
 
 def test_setup_codes_cannot_be_guessed_quickly(tmp_path):
@@ -369,3 +369,23 @@ def test_older_databases_get_the_column_and_its_unique_index(tmp_path):
     create_app(Settings(data_dir=path, qdrant_url="http://127.0.0.1:1"))
     assert any(i["name"] == "ux_users_google_sub" and i["unique"] for i in inspect(engine).get_indexes("users"))
     assert User.__table__.c.google_sub.name in {c["name"] for c in inspect(engine).get_columns("users")}
+
+
+def test_hr_sign_in_returns_to_the_hr_dashboard(api, google):
+    client = TestClient(api)
+    enter(client, google, ADA, intent="setup")
+    assert enter(TestClient(api), google, ADA, intent="hr-sign-in") == "/admin"
+    assert enter(TestClient(api), google, ADA) == "/#ask"
+
+
+def test_anyone_can_sign_up_as_an_employee_only_on_a_public_demo(tmp_path, google):
+    closed = build(tmp_path / "closed")
+    enter(TestClient(closed), google, ADA, intent="setup")
+    assert TestClient(closed).post("/api/google/start", json={"intent": "signup"}).status_code == 403
+
+    demo = build(tmp_path / "demo", guest_access=True)
+    enter(TestClient(demo), google, ADA, intent="setup")
+    newcomer = TestClient(demo)
+    assert enter(newcomer, google, person("g-eve", "eve@gmail.com", name="Eve")) == "/?google=no_account"
+    assert enter(newcomer, google, person("g-eve", "eve@gmail.com", name="Eve"), intent="signup") == "/#ask"
+    assert newcomer.get("/api/me").json()["user"]["role"] == "employee"

@@ -174,3 +174,8 @@ The fallback searches with NumPy. A plain Python loop took 1.6 s (p95) at 2,000 
 **Reason:** The hosted site is a portfolio demo. A visitor should see the product working, not a setup or sign-in form.
 **Alternative:** One shared demo login published in the README. Visitors would then see each other's questions.
 **Trade-off:** Guest accounts accumulate in the database (hidden from HR's People list), limited to 20 new guests per address per hour. A company deployment keeps it off.
+
+## ADR-032 — Separate areas for employees and HR
+**Decision:** Employees use `/` (`/login`, `/signup`) and HR uses `/admin` (`/admin/signup` creates the workspace). Each area has its own sign-in page, its own Google flow that returns there, and its own dashboard: employees see Ask, My questions and Policies; HR sees Overview, Inbox, Documents, People and Settings. An HR admin can open the employee view from the HR dashboard. Employee self sign-up exists only on a public demo (`GUEST_ACCESS`); a company invites people.
+**Reason:** One mixed navigation made HR tools and employee questions compete for the same screen, and a visitor could not tell which door was theirs.
+**Trade-off:** Two places to keep consistent. They share one component and one API, so the split is routing and copy, not duplicated logic.

@@ -22,7 +22,8 @@ FLOW_COOKIE = "pp_google"
 
 
 class StartIn(BaseModel):
-    intent: Literal["sign-in", "setup", "join"] = "sign-in"
+    # hr-sign-in lands on /admin; signup makes an employee account (public demo only).
+    intent: Literal["sign-in", "hr-sign-in", "setup", "join", "signup"] = "sign-in"
     setup_code: str = Field(default="", max_length=200)
     token: str = Field(default="", max_length=200)
 
@@ -37,6 +38,8 @@ def start(payload: StartIn, request: Request, response: Response, app: Service):
     if origin and origin.rstrip("/").lower() != app.settings.public_url.lower():
         raise fail(409, "wrong_address", f"Open {app.settings.public_url} to continue with Google.")
     secret = hint = ""
+    if payload.intent == "signup" and not app.settings.guest_access:
+        raise fail(403, "invite_only", "Ask HR for an invitation to join.")
     if payload.intent == "setup":
         check_setup_code(app, payload.setup_code)
         secret = payload.setup_code
@@ -65,6 +68,8 @@ def callback(request: Request, app: Service, state: str = "", code: str = "", er
     """Always ends in a redirect to our own address, with a fixed code if something went wrong."""
     flow = Flow.unpack(request.cookies.get(FLOW_COOKIE, ""))
     home = app.settings.public_url
+    # HR's flows return to the HR area, everyone else's to the employee area.
+    area = "/admin" if flow and flow.intent in {"setup", "hr-sign-in"} else "/"
     try:
         if not app.settings.google_enabled:
             raise GoogleError("failed", "not configured")
@@ -76,9 +81,9 @@ def callback(request: Request, app: Service, state: str = "", code: str = "", er
     except (GoogleError, AccountError) as exc:
         logger.info("google_sign_in_refused", extra={"code": exc.code, "detail": getattr(exc, "detail", "")})
         place = f"#join/{quote(flow.secret, safe='')}" if flow and flow.matches(state) and flow.intent == "join" else ""
-        response = RedirectResponse(f"{home}/?google={quote(exc.code, safe='')}{place}", status_code=303)
+        response = RedirectResponse(f"{home}{area}?google={quote(exc.code, safe='')}{place}", status_code=303)
     else:
-        response = RedirectResponse(f"{home}/#ask", status_code=303)
+        response = RedirectResponse(f"{home}{area}" if area == "/admin" else f"{home}/#ask", status_code=303)
         set_session(request, response, token)
     response.delete_cookie(FLOW_COOKIE, path="/api/google")  # one attempt, one use
     response.headers["Cache-Control"] = "no-store"
@@ -97,5 +102,8 @@ def _enter(app: App, flow: Flow, identity: GoogleIdentity) -> str:
     if app.accounts.workspace() is None:
         raise GoogleError("not_set_up")
     return app.accounts.google_sign_in(
-        identity, link=flow.secret if flow.intent == "join" else None, signup_domain=app.settings.google_signup_domain
+        identity,
+        link=flow.secret if flow.intent == "join" else None,
+        signup_domain=app.settings.google_signup_domain,
+        open_signup=flow.intent == "signup" and app.settings.guest_access,
     )

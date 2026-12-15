@@ -41,6 +41,7 @@ PUBLIC_PATHS = {
     "/api/setup",
     "/api/sign-in",
     "/api/guest",
+    "/api/signup",
     "/api/links/check",
     "/api/links/accept",
     "/api/google/start",

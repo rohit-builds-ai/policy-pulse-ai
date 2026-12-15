@@ -5,7 +5,7 @@ import { ApiError, SIGNED_OUT, api, type Me, type QueryResult } from "@/lib/api"
 import { AssistantView } from "@/components/AssistantView";
 import { CommandPalette, type Command } from "@/components/CommandPalette";
 import { DocumentsView } from "@/components/DocumentsView";
-import { BrandMark, JoinScreen, SetupScreen, SignInScreen } from "@/components/Entry";
+import { BrandMark, JoinScreen, SetupScreen, SignInScreen, SignUpScreen } from "@/components/Entry";
 import { HomeView } from "@/components/HomeView";
 import { Landing } from "@/components/Landing";
 import { InboxView } from "@/components/InboxView";
@@ -53,8 +53,9 @@ function toggleTheme() {
   }
 }
 
-/** "/" is for employees; "/admin" is where HR sets up and signs in. */
+/** "/" is for employees; "/admin" is HR's. Each has its own sign-in, sign-up and dashboard. */
 export type Area = "public" | "admin";
+export type Screen = "home" | "login" | "signup";
 
 const GUEST_DOMAIN = "@guest.invalid";
 export const isGuest = (me: Me) => me.user.email.endsWith(GUEST_DOMAIN);
@@ -70,16 +71,16 @@ async function loadSession() {
   }
 }
 
-export function PolicyPulse({ area }: { area: Area }) {
+export function PolicyPulse({ area, screen = "home" }: { area: Area; screen?: Screen }) {
   return (
     <ToastProvider>
-      <Gate area={area} />
+      <Gate area={area} screen={screen} />
     </ToastProvider>
   );
 }
 
 /** Decides between setup, an invitation, sign-in and the app. */
-function Gate({ area }: { area: Area }) {
+function Gate({ area, screen }: { area: Area; screen: Screen }) {
   const hash = useHash();
   const session = useAsync(loadSession, "session");
   const { data, reload } = session;
@@ -98,10 +99,22 @@ function Gate({ area }: { area: Area }) {
     };
   }, [signedIn, reload]);
 
+  // Signing in or up from a sign-in page leads to that area's dashboard.
   const enter = () => {
-    window.location.hash = "ask";
+    if (screen !== "home") {
+      window.location.assign(area === "admin" ? "/admin" : "/#ask");
+      return;
+    }
+    window.location.hash = area === "admin" ? "overview" : "ask";
     reload();
   };
+  const me = data?.me ?? null;
+
+  useEffect(() => {
+    // Someone already signed in has no use for a sign-in page.
+    if (me && screen !== "home" && !(area === "admin" && (isGuest(me) || me.user.role !== "admin")))
+      window.location.replace(area === "admin" ? "/admin" : "/");
+  }, [me, screen, area]);
 
   if (!data) {
     return (
@@ -114,18 +127,39 @@ function Gate({ area }: { area: Area }) {
       </main>
     );
   }
-  // A public demo opens on its landing page; "Ask a question now" makes a guest account.
-  if (area === "public" && data.status.public_demo && !data.me) return <Landing status={data.status} onEnter={enter} />;
-  if (!data.status.set_up && area === "public") return <NotReady />;
-  if (!data.status.set_up) return <SetupScreen codeRequired={data.status.setup_code_required} google={data.status.google} onDone={enter} />;
-  // HR signs in at /admin; a guest session from the public page does not count there.
-  if (area === "admin" && data.me && isGuest(data.me))
-    return <SignInScreen company={data.status.name} google={data.status.google} onDone={enter} />;
-  if (hash.startsWith("join/")) return <JoinScreen token={hash.slice(5)} company={data.status.name} google={data.status.google} onDone={enter} />;
-  if (data.me?.setup === "active") return <AssistantView me={data.me} onLeave={reload} />;
-  // Keyed by person, so nothing from one account is left on screen for the next.
-  if (data.me) return <Workspace key={data.me.user.id} me={data.me} refresh={reload} offline={session.error} />;
-  return <SignInScreen company={data.status.name} google={data.status.google} onDone={enter} />;
+  const s = data.status;
+  const google = s.google;
+
+  if (area === "admin") {
+    // HR's side: create the workspace, sign in, then the HR dashboard.
+    if (!s.set_up) return <SetupScreen codeRequired={s.setup_code_required} google={google} onDone={enter} />;
+    if (!data.me || isGuest(data.me) || data.me.user.role !== "admin") {
+      const notice =
+        data.me && !isGuest(data.me) ? (
+          <p className="rounded-md bg-warn-soft px-4 py-3 text-sm text-warn">
+            You’re signed in as an employee. Sign in with an HR account to continue.
+          </p>
+        ) : screen === "signup" ? (
+          <p className="rounded-md bg-accent-soft px-4 py-3 text-sm text-accent">
+            This workspace is already set up. HR admins join by invitation from another admin.
+          </p>
+        ) : null;
+      return <SignInScreen audience="hr" company={s.name} google={google} onDone={enter} notice={notice} />;
+    }
+    if (data.me.setup === "active") return <AssistantView me={data.me} onLeave={reload} />;
+    return <Workspace key={data.me.user.id} area="admin" me={data.me} refresh={reload} offline={session.error} />;
+  }
+
+  // The employees' side.
+  if (hash.startsWith("join/")) {
+    if (!s.set_up) return <NotReady />;
+    return <JoinScreen token={hash.slice(5)} company={s.name} google={google} onDone={enter} />;
+  }
+  if (data.me) return <Workspace key={data.me.user.id} area="public" me={data.me} refresh={reload} offline={session.error} />;
+  if (screen === "home" && s.public_demo) return <Landing status={s} onEnter={enter} />;
+  if (!s.set_up) return <NotReady />;
+  if (screen === "signup") return <SignUpScreen company={s.name} google={google} open={s.guest_access} onDone={enter} />;
+  return <SignInScreen company={s.name} google={google} onDone={enter} openSignup={s.guest_access} />;
 }
 
 function NotReady() {
@@ -141,11 +175,12 @@ function NotReady() {
   );
 }
 
-function Workspace({ me, refresh, offline }: { me: Me; refresh: () => void; offline: string | null }) {
+function Workspace({ area, me, refresh, offline }: { area: Area; me: Me; refresh: () => void; offline: string | null }) {
   const isAdmin = me.user.role === "admin";
-  const allowed = [...viewsFor(false), ...(isAdmin ? viewsFor(true) : [])];
+  // Each area is its own dashboard: HR's views at /admin, the employees' at /.
+  const allowed = viewsFor(area === "admin");
   const [name, param = ""] = useHash().split("/");
-  const view: View = allowed.find((v) => v === name) ?? "ask";
+  const view: View = allowed.find((v) => v === name) ?? allowed[0];
   const dark = useSyncExternalStore(subscribeTheme, readDark, () => false);
   // Answers already fetched on this visit, so going back to one is instant.
   const [answers, setAnswers] = useState<Record<string, QueryResult>>({});
@@ -157,7 +192,7 @@ function Workspace({ me, refresh, offline }: { me: Me; refresh: () => void; offl
     window.location.hash = to;
     setMenuOpen(false);
     window.scrollTo({ top: 0 });
-  }, []);
+  }, [setMenuOpen]);
   const remember = useCallback((a: QueryResult) => setAnswers((all) => ({ ...all, [a.query_id]: a })), []);
   const signOut = useCallback(async () => {
     await api.signOut().catch(() => {});
@@ -186,7 +221,7 @@ function Workspace({ me, refresh, offline }: { me: Me; refresh: () => void; offl
   ];
   const counts: Partial<Record<View, number>> = { questions: me.unread, inbox: me.waiting };
   const navigation = (
-    <Navigation me={me} view={view} counts={counts} isAdmin={isAdmin} onSelect={go} onSignOut={signOut} />
+    <Navigation area={area} me={me} view={view} counts={counts} isAdmin={isAdmin} onSelect={go} onSignOut={signOut} />
   );
 
   return (
@@ -257,6 +292,7 @@ function Workspace({ me, refresh, offline }: { me: Me; refresh: () => void; offl
 }
 
 function Navigation({
+  area,
   me,
   view,
   counts,
@@ -264,6 +300,7 @@ function Navigation({
   onSelect,
   onSignOut,
 }: {
+  area: Area;
   me: Me;
   view: View;
   counts: Partial<Record<View, number>>;
@@ -303,16 +340,20 @@ function Navigation({
         </p>
       </div>
       <nav aria-label="Main" className="scroll-thin min-h-0 flex-1 overflow-y-auto px-3">
-        <ul className="space-y-1">{viewsFor(false).map(item)}</ul>
+        {area === "admin" ? (
+          <p className="mb-2 px-3">
+            <span className="rounded-full bg-pen px-2.5 py-0.5 text-xs font-semibold text-nav">HR dashboard</span>
+          </p>
+        ) : null}
+        <ul className="space-y-1">{viewsFor(area === "admin").map(item)}</ul>
         {isAdmin ? (
-          <>
-            <p id="nav-admin" className="mt-6 mb-1 px-3 text-sm text-nav-muted">
-              For HR
-            </p>
-            <ul aria-labelledby="nav-admin" className="space-y-1">
-              {viewsFor(true).map(item)}
-            </ul>
-          </>
+          <a
+            href={area === "admin" ? "/" : "/admin"}
+            className="mt-6 flex min-h-11 items-center gap-3 rounded-sm border border-nav-hover px-3 text-sm font-medium text-nav-muted transition hover:bg-nav-hover hover:text-nav-ink focus-visible:outline-pen"
+          >
+            <Icon name={area === "admin" ? "ask" : "evaluation"} />
+            {area === "admin" ? "Open the employee view" : "Open the HR dashboard"}
+          </a>
         ) : null}
       </nav>
       <div className="flex shrink-0 items-center gap-3 border-t border-nav-hover p-3">

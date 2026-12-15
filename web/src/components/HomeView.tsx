@@ -171,9 +171,9 @@ function Start({ me, go }: { me: Me; go: (to: string) => void }) {
           title="No policies yet"
           action={
             admin ? (
-              <Button variant="primary" onClick={() => go("documents")}>
+              <a href="/admin#documents" className={buttonClass("primary")}>
                 Add policies
-              </Button>
+              </a>
             ) : null
           }
         >
