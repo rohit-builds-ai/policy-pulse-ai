@@ -83,6 +83,8 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = "policy-pulse-mock"
     llm_base_url: str = ""
+    # "low", "medium" or "high" for models that reason first (gpt-oss); blank = not sent.
+    llm_reasoning_effort: str = ""
     llm_timeout_s: float = 20.0
     llm_max_retries: int = 2
 

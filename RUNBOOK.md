@@ -36,6 +36,7 @@ Steps:
    - `PUBLIC_URL`: `https://policy-pulse-web.onrender.com`.
    - `API_URL`: `https://policy-pulse-api.onrender.com`.
    - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: from Google, or leave empty.
+   - `LLM_API_KEY`: a free Groq key from https://console.groq.com/keys, or leave empty. Without it, answers quote the policy.
    Render adds a suffix to a name that is taken. If either address differs once created, correct `PUBLIC_URL` on the API or `API_URL` on the web app, and deploy the web app again, since `API_URL` is read when it is built.
 4. At Google, add `https://policy-pulse-web.onrender.com/api/google/callback` to the client's redirect addresses.
 5. Find `SETUP_CODE` under the API's **Environment** in Render. Open the web app and create the workspace with it.
@@ -94,7 +95,7 @@ Without Docker: `curl http://127.0.0.1:8011/health`.
 | "Something went wrong with Google" | See `google_sign_in_refused` in the API log. Often a wrong client secret, or a server clock that is off by more than a minute. |
 | Sign-in is paused | Ten failed attempts for that email address. Wait 15 minutes, or restart the API. |
 | People are signed out at once | `COOKIE_SECURE=true` without HTTPS. |
-| "The answer service is unavailable" | The model provider failed, or `LLM_API_KEY` is missing. `LLM_PROVIDER=mock` goes back to quoted answers. |
+| Answers are quotes, not written sentences | The model failed, its free limit ran out, or `LLM_API_KEY` is missing; the app quotes the policy instead. The API log shows `llm_fallback_to_quoting`. |
 | A PDF is rejected for too little text | It is probably a scan. Run OCR on it first. |
 | Permission denied under `/data` | The volume was created by an older image that ran as root. Run `docker compose run --rm --no-deps --user root --entrypoint chown api -R policy /data`, then start again. |
 

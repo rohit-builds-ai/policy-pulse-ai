@@ -51,7 +51,7 @@ def settings(tmp_path):
         data_dir=tmp_path / "data",
         llm_provider="groq",
         llm_api_key="test-key",
-        llm_model="llama-3.3-70b-versatile",
+        llm_model="openai/gpt-oss-120b",
         llm_base_url="",  # default Groq endpoint; overridden by the mock server
         llm_timeout_s=5.0,
     )
@@ -214,3 +214,20 @@ def test_build_answer_provider_wiring(settings):
     assert build_answer_provider(demo_settings).name == "demo-extractive-v1"
     with pytest.raises(ValueError):
         build_answer_provider(Settings(demo_mode=True, data_dir=settings.data_dir, llm_provider="nope"))
+
+
+def test_reasoning_effort_is_sent_only_when_set(settings, passages):
+    llm_out = "Eligible employees receive 16 weeks of parental leave [1]."
+    with _MockGroq(llm_out) as mock:
+        provider = _provider_with(settings, mock.base_url)
+        compose_answer("How many weeks of parental leave?", passages, settings, provider)
+        assert "reasoning_effort" not in mock.received
+        settings.llm_reasoning_effort = "low"
+        compose_answer("How many weeks of parental leave?", passages, settings, provider)
+        assert mock.received["reasoning_effort"] == "low"
+        assert mock.received["model"] == "openai/gpt-oss-120b"
+
+
+def test_groq_without_a_model_uses_the_current_default(tmp_path):
+    settings = Settings(data_dir=tmp_path / "d", llm_provider="groq", llm_api_key="k")
+    assert GroqAnswerProvider(settings).model == "openai/gpt-oss-120b"

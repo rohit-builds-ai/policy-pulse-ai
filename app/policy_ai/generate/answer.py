@@ -166,17 +166,22 @@ class GroqAnswerProvider:
     returns no usable citations, we abstain.
 
     Config: LLM_PROVIDER=groq, LLM_API_KEY, LLM_MODEL (e.g.
-    llama-3.3-70b-versatile), LLM_BASE_URL (optional override), LLM_TIMEOUT_S.
+    openai/gpt-oss-120b), LLM_BASE_URL (optional override), LLM_TIMEOUT_S,
+    LLM_REASONING_EFFORT (optional, for models that reason first).
     """
 
     name = "groq"
 
     DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
+    # Groq retired llama-3.3-70b-versatile on 2026-08-16 and names this as its successor.
+    DEFAULT_MODEL = "openai/gpt-oss-120b"
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.api_key = settings.llm_api_key or ""
-        self.model = settings.llm_model or "llama-3.3-70b-versatile"
+        # "policy-pulse-mock" is the offline default, never a real model name.
+        model = settings.llm_model if settings.llm_model != "policy-pulse-mock" else ""
+        self.model = model or self.DEFAULT_MODEL
         self.base_url = (settings.llm_base_url or self.DEFAULT_BASE_URL).rstrip("/")
         self.timeout_s = float(settings.llm_timeout_s or 20.0)
 
@@ -228,6 +233,9 @@ class GroqAnswerProvider:
             "temperature": 0.0,
             "max_tokens": 700,
         }
+        if self.settings.llm_reasoning_effort:
+            # Reasoning counts against max_tokens: keep it short so the answer fits.
+            payload["reasoning_effort"] = self.settings.llm_reasoning_effort
         try:
             data = post_json(
                 f"{self.base_url}/chat/completions",

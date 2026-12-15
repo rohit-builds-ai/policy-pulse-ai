@@ -9,6 +9,7 @@ From a demo to something a company can set up and use.
 - Sign-up and sign-in with Google, off until configured.
 - Suggested questions on the Ask page are picked from the current policies, and change when they do. Questions HR writes stay.
 - Uploaded file names lose folder parts written with either slash, on every system.
+- Groq answers use `openai/gpt-oss-120b` (Groq retired Llama 3.3 70B), with `LLM_REASONING_EFFORT` to keep its thinking short.
 - When the answer model fails or its free limit runs out, the app quotes the policy instead of giving no answer.
 - Embeddings through OpenRouter (or any router that names models like `openai/text-embedding-3-small`) get the right vector size.
 - Invitations, sign-in, and employee and HR admin roles.
