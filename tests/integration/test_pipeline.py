@@ -174,3 +174,32 @@ def test_newest_upload_is_immediately_answerable(tmp_path):
     result = application.queries.ask("Can vacation days be carried forward?")
     assert result["abstained"] is False
     assert result["citations"][0]["filename"] == "handbook.txt"
+
+
+def test_a_single_handbook_is_not_limited_to_two_passages(tmp_path):
+    # Most companies upload one handbook. The per-document cap is there to make
+    # room for other documents; with none, all top_k places go to the handbook.
+    settings = Settings(
+        demo_mode=False, data_dir=tmp_path / "solo", llm_provider="mock", embedding_provider="offline",
+        chunk_size=120, chunk_overlap=50,
+    )
+    application = build_app(settings)
+    sections = [
+        f"{n}. {title}\n{body}"
+        for n, (title, body) in enumerate(
+            [
+                ("Casual leave", "Employees get 8 days of casual leave a year."),
+                ("Sick leave", "Employees get 10 days of sick leave a year."),
+                ("Earned leave", "Employees earn 15 days of earned leave a year."),
+                ("Leave approval", "Leave is approved by your manager in the HR portal."),
+            ],
+            start=1,
+        )
+    ]
+    application.ingestion.ingest("handbook.txt", ("\n\n".join(sections) + "\n").encode())
+    assert len(application.retrieval.chunks) >= 4
+    result = application.retrieval.search("How many days of leave do employees get a year?")
+    assert len({p.chunk_id for p in result.passages}) == len(result.passages)
+    assert len(result.passages) > settings.max_per_doc
+    scores = [p.score for p in result.passages]
+    assert scores == sorted(scores, reverse=True)

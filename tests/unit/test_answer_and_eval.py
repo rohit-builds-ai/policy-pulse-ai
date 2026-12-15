@@ -82,3 +82,21 @@ def test_json_logs_include_extra_fields_and_redact_secrets():
     payload = json.loads(JsonFormatter().format(record))
     assert payload["document_id"] == "d1" and payload["chunks"] == 3
     assert payload["api_key"] == "[redacted]"
+
+
+def test_quotes_do_not_stop_at_an_abbreviation():
+    from policy_ai.core.text import sentences
+    from policy_ai.generate.answer import _SENTENCE_SPLIT
+
+    text = "Brightway Retail Pvt. Ltd. gives 10 paid holidays a year. Dr. Rao signs it."
+    assert _SENTENCE_SPLIT.split(text) == ["Brightway Retail Pvt. Ltd. gives 10 paid holidays a year.", "Dr. Rao signs it."]
+    assert sentences(text) == ["Brightway Retail Pvt. Ltd. gives 10 paid holidays a year.", "Dr. Rao signs it."]
+
+
+def test_everyday_words_reach_policy_words():
+    from policy_ai.core.text import everyday_synonyms
+
+    assert "hours" in everyday_synonyms("What are the office timings?")
+    assert "floor" in everyday_synonyms("what is the company's address")
+    assert "lost" in everyday_synonyms("my laptop got stolen")
+

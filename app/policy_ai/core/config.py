@@ -90,6 +90,22 @@ class Settings(BaseSettings):
     llm_reasoning_effort: str = ""
     llm_timeout_s: float = 20.0
     llm_max_retries: int = 2
+    # Models tried in order when the one before is out of free requests or down,
+    # before falling back to quoting. Comma-separated "service:model"; a bare
+    # model uses LLM_BASE_URL and LLM_API_KEY (Groq). Services and their keys:
+    #   gemini:      GEMINI_API_KEY, or the embedding key when embeddings come from Gemini
+    #   cloudflare:  CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (Workers AI)
+    #   nvidia:      NVIDIA_API_KEY (build.nvidia.com)
+    #   openrouter:  OPENROUTER_API_KEY (models ending in :free cost nothing)
+    #   hf:          HF_ACCESS_TOKEN (paid from Hugging Face credits)
+    # A service without its key is left out.
+    llm_fallback_models: str = ""
+    gemini_api_key: str = ""
+    cloudflare_account_id: str = ""
+    cloudflare_api_token: str = ""
+    nvidia_api_key: str = ""
+    openrouter_api_key: str = ""
+    hf_access_token: str = ""
 
     embedding_provider: str = "offline"
     embedding_model: str = "offline-tfidf-v1"

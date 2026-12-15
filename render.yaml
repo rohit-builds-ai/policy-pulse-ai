@@ -13,7 +13,8 @@ services:
     region: singapore
     buildCommand: pip install -c requirements.lock .
     startCommand: uvicorn policy_ai.api.main:create_app --factory --host 0.0.0.0 --port $PORT
-    healthCheckPath: /health
+    # /health/live does not touch the database, so frequent checks never wake Neon.
+    healthCheckPath: /health/live
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.11
@@ -34,6 +35,10 @@ services:
         value: openai/gpt-oss-120b
       - key: LLM_REASONING_EFFORT
         value: low
+      # Tried in turn when Groq's main model is out of free requests (100 a day on
+      # this account). A service whose key is not set below is skipped.
+      - key: LLM_FALLBACK_MODELS
+        value: gemini:gemini-3.5-flash-lite,cloudflare:@cf/openai/gpt-oss-120b,nvidia:nvidia/nemotron-3-ultra-550b-a55b,openai/gpt-oss-20b,openrouter:google/gemma-4-31b-it:free
       - key: MAX_UPLOAD_MB
         value: "20"
       # No SETUP_CODE: on this demo the first HR person to sign up at /admin/signup owns the
@@ -48,5 +53,13 @@ services:
       - key: GOOGLE_CLIENT_SECRET
         sync: false
       - key: LLM_API_KEY # the Groq key, from console.groq.com/keys
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
         sync: false
 

@@ -39,6 +39,35 @@ def test_transient_errors_are_retried(monkeypatch):
     assert calls == [503, 429, 200]
 
 
+def _limited(monkeypatch, retry_after: str, then: int = 200):
+    calls, slept = [], []
+
+    def handler(request):
+        calls.append(1)
+        if len(calls) == 1:
+            return httpx.Response(429, headers={"retry-after": retry_after}, json={})
+        return httpx.Response(then, json={"ok": True})
+
+    real = httpx.Client
+    monkeypatch.setattr(http_module.httpx, "Client", lambda **kw: real(transport=httpx.MockTransport(handler), **kw))
+    monkeypatch.setattr(http_module.time, "sleep", slept.append)
+    return calls, slept
+
+
+def test_a_per_minute_limit_waits_as_long_as_asked(monkeypatch):
+    # Groq's free plan answers 429 with Retry-After; a sub-second retry would fail again.
+    calls, slept = _limited(monkeypatch, "4")
+    assert _post() == {"ok": True}
+    assert len(calls) == 2 and 4 <= slept[0] <= 4.5
+
+
+def test_a_long_wait_is_not_made(monkeypatch):
+    calls, slept = _limited(monkeypatch, "60", then=429)
+    with pytest.raises(httpx.HTTPStatusError):
+        _post()
+    assert all(s < 10 for s in slept)
+
+
 def test_retries_are_bounded(monkeypatch):
     calls = _transport(monkeypatch, [503])
     with pytest.raises(httpx.HTTPStatusError):
@@ -88,7 +117,7 @@ def client(tmp_path):
 def test_failed_filter_and_error_shape(client, monkeypatch):
     rejected = client.post("/api/documents", files={"file": ("s.txt", b"too short", "text/plain")}, headers=AUTH)
     assert rejected.status_code == 422
-    assert "extractable text" in rejected.json()["error"]["message"]
+    assert "characters of text were found" in rejected.json()["error"]["message"]
     _fail_indexing(monkeypatch)
     client.post("/api/documents", files={"file": ("h.txt", HANDBOOK_TEXT.encode(), "text/plain")}, headers=AUTH)
     listing = client.get("/api/documents?status=failed", headers=AUTH).json()

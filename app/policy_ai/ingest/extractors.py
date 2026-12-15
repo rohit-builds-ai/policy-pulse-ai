@@ -104,8 +104,15 @@ def _looks_like_text(data: bytes) -> bool:
             return False
 
 
+# Bullet glyphs from Word's Symbol font come out of PDFs as private-use or
+# replacement characters ("\uf0b7", "\ufffd"); people would see them in quotes.
+_BULLET = re.compile(r"(?m)^[ \t]*[\ufffd\uf0a7\uf0a8\uf0b7\uf076\uf0d8\uf0fc\u2022\u2023\u2043\u2219\u25aa\u25cf\u25e6\u00b7][ \t]*")
+_STRAY_GLYPH = re.compile(r"[\ufffd\ue000-\uf8ff]")
+
+
 def _clean(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = _STRAY_GLYPH.sub(" ", _BULLET.sub("• ", text))
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
@@ -157,7 +164,8 @@ def extract_pdf(data: bytes) -> ExtractionResult:
     if not pages:
         raise ExtractionError(
             "extraction_too_little_text",
-            "No readable text was found. This may be a scanned image-only PDF; run OCR or provide a text-based PDF.",
+            "This PDF has no text to read. It looks like a scan, a picture of the pages. "
+            "Upload the original Word file, or save it as a PDF from Word or Google Docs.",
         )
 
     # One block per line; the chunker rejoins wrapped lines. A section carries
@@ -200,11 +208,7 @@ def extract_docx(data: bytes) -> ExtractionResult:
     section: str | None = None
     for item in document.iter_inner_content():  # paragraphs and tables in reading order
         if isinstance(item, Table):
-            for row in item.rows:
-                # Merged cells repeat; keep each value once.
-                cells = list(dict.fromkeys(c for c in (_clean(cell.text) for cell in row.cells) if c))
-                if cells:
-                    blocks.append(Block(text=" | ".join(cells) + ".", section=section))
+            blocks.extend(Block(text=line, section=section) for line in _table_lines(item))
             continue
         text = _clean(item.text)
         if not text:
@@ -223,6 +227,36 @@ def extract_docx(data: bytes) -> ExtractionResult:
         stats={"paragraphs": len(document.paragraphs), "tables": len(document.tables), "method": "python-docx"},
         method="python-docx",
     )
+
+
+def _table_lines(table: Table) -> list[str]:
+    """One line per row, each value named by its column.
+
+    "Casual leave | 8 | For personal work" does not say what 8 counts; with the
+    header row it reads "Leave: Casual leave; Days a year: 8; Rules: For personal work."
+    """
+    rows: list[list[str]] = []
+    for row in table.rows:
+        cells = [_clean(cell.text).replace("\n", " ") for cell in row.cells]
+        # Merged cells repeat; keep each value once.
+        deduped = [c for i, c in enumerate(cells) if c and (i == 0 or c != cells[i - 1])]
+        if deduped:
+            rows.append(cells)
+    if not rows:
+        return []
+    header = rows[0]
+    named = len(rows) > 1 and all(header) and all(len(h) <= 40 for h in header) and len(set(header)) == len(header)
+    lines: list[str] = []
+    if not named:
+        for cells in rows:
+            values = list(dict.fromkeys(c for c in cells if c))
+            lines.append(" | ".join(values).rstrip(".") + ".")
+        return lines
+    for cells in rows[1:]:
+        pairs = [f"{h}: {c.rstrip('.')}" for h, c in zip(header, cells, strict=False) if c and c != h]
+        if pairs:
+            lines.append("; ".join(pairs) + ".")
+    return lines
 
 
 def extract_txt(data: bytes) -> ExtractionResult:
@@ -323,7 +357,8 @@ def extract(data: bytes, filename: str, settings: Settings | None = None) -> Ext
     if total_chars < settings.min_extract_chars:
         raise ExtractionError(
             "extraction_too_little_text",
-            f"Only {total_chars} characters of extractable text were found; the document may be scanned or image-based.",
+            f"Only {total_chars} characters of text were found. If this is a scan, upload the original "
+            "Word file, or save it as a PDF from Word or Google Docs.",
         )
     return result
 

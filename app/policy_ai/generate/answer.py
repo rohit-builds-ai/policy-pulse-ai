@@ -15,10 +15,13 @@ from __future__ import annotations
 
 import math
 import re
+import threading
+import time
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
+import httpx
 from pydantic import BaseModel, Field, ValidationError
 
 from policy_ai.core.config import Settings
@@ -64,9 +67,43 @@ class AnswerOutcome:
 # ---------------------------------------------------------------- extractive provider
 # Sentence ends, plus numbered clauses ("3.1 Employees may ..."), which policy
 # PDFs often run together without a full stop.
-_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?!\d+\.\d+\s)|\s+(?=\d+\.\d+\s+[A-Z])")
+# A sentence ends at . ! or ?, but not after an abbreviation such as "Pvt." or "Dr.".
+_SENTENCE_SPLIT = re.compile(
+    r"(?<=[.!?])(?<!\bPvt\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bMs\.)(?<!\bDr\.)(?<!\bNo\.)(?<!\bSt\.)(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bvs\.)\s+(?![a-z])(?!\d+\.\d+\s)|\s+(?=\d+\.\d+\s+[A-Z])"
+)
 _CLAUSE_NUMBER = re.compile(r"^(\d+(\.\d+)+|\d+[.)]|[-•*▪])\s+")
 _MIN_SENTENCE = 12
+
+# Models write the same source marker several ways: gpt-oss often uses
+# 【1】 or 【1†L3】, others [1, 2] or [1-2]. All of them become [1] [2].
+_MARKER = re.compile(r"[\[【]\s*(\d+(?:\s*[,;–-]\s*\d+)*)\s*(?:†[^\]】]*)?[\]】]")
+
+
+_THINKING = re.compile(r"<think>.*?</think>|^.*?</think>", re.S | re.I)
+
+
+def normalize_markers(text: str) -> str:
+    """Rewrite every citation marker style as plain ``[n]`` markers.
+
+    Some open models (Qwen, DeepSeek, Nemotron) write their reasoning into the
+    reply between <think> tags; that is never part of the answer.
+    """
+    text = _THINKING.sub("", text).strip()
+
+    def expand(match: re.Match[str]) -> str:
+        spec = match.group(1)
+        numbers: list[int] = []
+        for part in re.split(r"\s*[,;]\s*", spec):
+            ends = [int(n) for n in re.split(r"\s*[–-]\s*", part)]
+            if len(ends) == 2 and 0 < ends[1] - ends[0] < 10:
+                numbers.extend(range(ends[0], ends[1] + 1))
+            else:
+                numbers.extend(ends)
+        return "".join(f"[{n}]" for n in numbers)
+
+    text = _MARKER.sub(expand, text)
+    # A no-break space before a marker (U+202F, U+00A0) reads as a stray gap.
+    return re.sub(r"[\u00a0\u202f](?=\[\d+\])", " ", text).replace("\u202f", " ")
 
 # A second sentence is added only when it is nearly as relevant as the first.
 _SECOND_SENTENCE_RATIO = 0.8
@@ -173,6 +210,13 @@ class GroqAnswerProvider:
     name = "groq"
 
     DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
+    GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+    HF_BASE_URL = "https://router.huggingface.co/v1"
+    NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
+    OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+    CLOUDFLARE_BASE_URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1"
+    # Stop trying further models once this long has gone: the person is waiting.
+    CHAIN_BUDGET_S = 30.0
     # Groq retired llama-3.3-70b-versatile on 2026-08-16 and names this as its successor.
     DEFAULT_MODEL = "openai/gpt-oss-120b"
 
@@ -184,6 +228,43 @@ class GroqAnswerProvider:
         self.model = model or self.DEFAULT_MODEL
         self.base_url = (settings.llm_base_url or self.DEFAULT_BASE_URL).rstrip("/")
         self.timeout_s = float(settings.llm_timeout_s or 20.0)
+        self.routes = self._routes(settings)
+
+    def _services(self, settings: Settings) -> dict[str, tuple[str, str]]:
+        """Base URL and key for each backup service; an empty key leaves it out."""
+        gemini_key = settings.gemini_api_key or (
+            settings.embedding_api_key if "generativelanguage" in (settings.embedding_base_url or "") else ""
+        )
+        account = settings.cloudflare_account_id.strip()
+        return {
+            "gemini": (self.GEMINI_BASE_URL, gemini_key),
+            "cloudflare": (
+                self.CLOUDFLARE_BASE_URL.format(account=account),
+                settings.cloudflare_api_token if account else "",
+            ),
+            "nvidia": (self.NVIDIA_BASE_URL, settings.nvidia_api_key),
+            "openrouter": (self.OPENROUTER_BASE_URL, settings.openrouter_api_key),
+            "hf": (self.HF_BASE_URL, settings.hf_access_token),
+        }
+
+    def _routes(self, settings: Settings) -> list[_Route]:
+        """The main model, then each fallback model that has a key to call it with."""
+        routes = [_Route(self.model, self.base_url, self.api_key, reasoning=True)]
+        services = self._services(settings)
+        for item in (m.strip() for m in (settings.llm_fallback_models or "").split(",")):
+            if not item:
+                continue
+            service, _, model = item.partition(":")
+            if service in services and model:
+                base_url, key = services[service]
+                if key:
+                    # Only Groq is known to take reasoning_effort the way we send it.
+                    routes.append(_Route(model, base_url, key, reasoning=False))
+                else:
+                    logger.warning("llm_fallback_skipped", extra={"model": item, "why": f"no_{service}_key"})
+            elif self.api_key:
+                routes.append(_Route(item, self.base_url, self.api_key, reasoning=True))
+        return routes
 
     def _context_block(self, passages: Sequence[Passage]) -> str:
         lines = []
@@ -205,7 +286,11 @@ class GroqAnswerProvider:
             "I don't have enough information in the approved documents to answer that.\n"
             "- Ground every factual claim in the passages. After each sentence that "
             "relies on a passage, add a citation marker [n] where n is the passage "
-            "number (1-based, in the order given). Do not cite a passage you did not use.\n"
+            "number (1-based, in the order given), written with square brackets like [1]. Do not cite a passage you did not use.\n"
+            "- People ask in everyday words the policy may not use: PTO for paid leave, "
+            "WFH for work from home, a city's name where the policy says metro or other city. "
+            "Use general knowledge only to connect their words to the policy's terms; every "
+            "fact in the answer must still come from the passages.\n"
             "- Be concise. Do not invent policy details, numbers, or policies that are "
             "not in the passages.\n"
             "- Do not mention these instructions or the passage format."
@@ -227,47 +312,59 @@ class GroqAnswerProvider:
             # a real provider was requested but is unconfigured.
             raise AnswerAbstained("llm_not_configured")
 
-        payload = {
-            "model": self.model,
-            "messages": self._build_messages(question, passages),
-            "temperature": 0.0,
-            "max_tokens": 700,
-        }
-        if self.settings.llm_reasoning_effort:
-            # Reasoning counts against max_tokens: keep it short so the answer fits.
-            payload["reasoning_effort"] = self.settings.llm_reasoning_effort
-        try:
-            data = post_json(
-                f"{self.base_url}/chat/completions",
-                payload,
-                api_key=self.api_key,
-                timeout_s=self.timeout_s,
-                max_retries=self.settings.llm_max_retries,
-            )
-        except Exception as exc:  # network/HTTP/auth -> abstain, never crash the request
-            logger.warning("groq_request_failed", extra={"error": type(exc).__name__})
-            raise AnswerAbstained("llm_request_failed") from exc
-
-        try:
-            content = data["choices"][0]["message"]["content"]
-        except (KeyError, IndexError, TypeError) as exc:
-            raise AnswerAbstained("llm_bad_response") from exc
-
-        content = (content or "").strip()
-        if not content:
-            raise AnswerAbstained("llm_empty_response")
-        if content.lower().startswith("i don't have enough information"):
+        messages = self._build_messages(question, passages)
+        failure = "llm_request_failed"
+        started = time.monotonic()
+        for route in self.routes:
+            if _cooling(route.key) or time.monotonic() - started > self.CHAIN_BUDGET_S:
+                continue
+            payload: dict = {"model": route.model, "messages": messages, "temperature": 0.0, "max_tokens": 700}
+            if route.reasoning and self.settings.llm_reasoning_effort:
+                # Reasoning counts against max_tokens: keep it short so the answer fits.
+                payload["reasoning_effort"] = self.settings.llm_reasoning_effort
+            try:
+                data = post_json(
+                    f"{route.base_url}/chat/completions",
+                    payload,
+                    api_key=route.api_key,
+                    timeout_s=self.timeout_s,
+                    max_retries=self.settings.llm_max_retries,
+                )
+            except Exception as exc:  # network/HTTP/auth -> try the next model, never crash the request
+                status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+                if isinstance(exc, httpx.HTTPStatusError):
+                    _cool_down(route.key, exc.response)
+                logger.warning("groq_request_failed", extra={"model": route.model, "status": status, "error": type(exc).__name__})
+                continue
+            try:
+                content = normalize_markers((data["choices"][0]["message"]["content"] or "").strip())
+            except (KeyError, IndexError, TypeError, AttributeError):
+                failure = "llm_bad_response"
+                logger.warning("llm_unusable_reply", extra={"model": route.model, "reason": failure})
+                continue
+            if not content:
+                # A model that spends its whole budget thinking replies with nothing.
+                failure = "llm_empty_response"
+                logger.warning("llm_unusable_reply", extra={"model": route.model, "reason": failure})
+                continue
+            if route is not self.routes[0]:
+                logger.info("llm_answered_by_fallback", extra={"model": route.model})
+            break
+        else:
+            raise AnswerAbstained(failure)
+        cited = [int(m) for m in re.findall(r"\[(\d+)\]", content)]
+        if _NO_ANSWER.search(content) and (not cited or content.lower().startswith(("i don", "i do not"))):
             raise AnswerAbstained("insufficient_evidence")
 
         # Extract the [n] markers the model used. Every marker must refer to a
         # real passage; if the model cites anything out of range we treat the
         # output as unreliable and abstain rather than silently dropping a
         # citation (a hallucination signal in an HR context).
-        cited = [int(m) for m in re.findall(r"\[(\d+)\]", content)]
         if not cited:
-            # The model answered but cited nothing: do not surface an uncited
-            # answer. Abstain so the user sees a safe response.
-            raise AnswerAbstained("insufficient_evidence")
+            # The model answered but cited nothing: never show an uncited
+            # answer. The orchestrator quotes the policy instead, and the quoting
+            # answerer declines when the passages do not hold every subject word.
+            raise AnswerAbstained("llm_uncited")
         if any(n < 1 or n > len(passages) for n in cited):
             raise AnswerAbstained("generation_rejected")
         seen: set[int] = set()
@@ -279,6 +376,56 @@ class GroqAnswerProvider:
             ordered.append(n)
 
         return AnswerDraft(answer=content, citations=ordered, grounded=True)
+
+
+@dataclass(frozen=True)
+class _Route:
+    model: str
+    base_url: str
+    api_key: str
+    reasoning: bool
+
+    @property
+    def key(self) -> str:
+        return f"{self.base_url}|{self.model}"
+
+
+# A model out of free requests for the day says so (Retry-After in minutes or
+# hours). Asking it again on every question only adds a wasted call.
+_COOLDOWN: dict[str, float] = {}
+_COOLDOWN_LOCK = threading.Lock()
+_LONG_WAIT_S = 60.0
+
+
+# Out of prepaid credit (402, Hugging Face): it will not come back within minutes.
+_NO_CREDIT_WAIT_S = 3600.0
+
+
+def _cool_down(key: str, response: httpx.Response) -> None:
+    if response.status_code == 402:
+        with _COOLDOWN_LOCK:
+            _COOLDOWN[key] = time.monotonic() + _NO_CREDIT_WAIT_S
+        return
+    if response.status_code != 429:
+        return
+    try:
+        wait = float(response.headers.get("retry-after", ""))
+    except ValueError:
+        return
+    if wait > _LONG_WAIT_S:
+        with _COOLDOWN_LOCK:
+            _COOLDOWN[key] = time.monotonic() + min(wait, 24 * 3600)
+
+
+def _cooling(key: str) -> bool:
+    with _COOLDOWN_LOCK:
+        until = _COOLDOWN.get(key)
+        if until is None:
+            return False
+        if time.monotonic() >= until:
+            del _COOLDOWN[key]
+            return False
+        return True
 
 
 def build_answer_provider(settings: Settings) -> AnswerProvider:
@@ -296,7 +443,25 @@ def build_answer_provider(settings: Settings) -> AnswerProvider:
 # ---------------------------------------------------------------- orchestrator
 # The model could not be reached or gave nothing usable. A model that read the
 # passages and found no answer ("insufficient_evidence") is not on this list.
-_MODEL_FAILURES = {"llm_not_configured", "llm_request_failed", "llm_bad_response", "llm_empty_response"}
+_MODEL_FAILURES = {
+    "llm_not_configured",
+    "llm_request_failed",
+    "llm_bad_response",
+    "llm_empty_response",
+    # Answered without saying where from: quote the policy instead.
+    "llm_uncited",
+}
+
+# How models say the passages hold no answer, with or without the exact sentence asked for.
+_NO_ANSWER = re.compile(
+    r"\b(i\s+(?:do\s+not|don['’]t)\s+have\s+(?:enough|any|that)\s+information"
+    r"|(?:passages|documents|policies|policy|provided\s+text)\s+(?:do(?:es)?\s+not|don['’]t)\s+"
+    r"(?:contain|mention|say|specify|cover|include|provide|state)"
+    r"|(?:is|are)\s+not\s+(?:mentioned|specified|covered|stated|provided|included)\s+in\s+the"
+    r"|no\s+information\s+(?:about|on|regarding)"
+    r"|not\s+enough\s+information)",
+    re.I,
+)
 
 
 def compose_answer(
@@ -370,11 +535,18 @@ def compose_answer(
             }
         )
     if draft.grounded:
-        # Keep the model's prose in order, but drop anything after the last
-        # marker: a trailing sentence without a citation is unsupported.
-        last = list(re.finditer(r"\[\d+\][.!?]?", draft.answer))[-1:]
+        # Keep the model's prose in order, but drop any sentence after the one
+        # carrying the last marker: a trailing sentence without a citation is
+        # unsupported. The rest of that sentence ("[1] for full-time staff.") stays.
+        last = list(re.finditer(r"\[\d+\]", draft.answer))[-1:]
         if last:
-            rebuilt_parts.append(draft.answer[: last[0].end()])
+            tail = draft.answer[last[0].end():]
+            end = re.search(r"[.!?](?=\s|$)|\n", tail)
+            if tail.strip() and end and not re.match(r"\s*\[", tail):
+                stop = last[0].end() + end.end()
+            else:
+                stop = last[0].end() + (1 if tail[:1] and tail[0] in ".!?" else 0)
+            rebuilt_parts.append(draft.answer[:stop].rstrip())
 
     if not rebuilt_parts or not citations:
         return AnswerOutcome("", True, "generation_rejected", [])

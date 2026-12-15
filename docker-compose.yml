@@ -28,6 +28,13 @@ services:
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-policy-pulse-mock}
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+      LLM_FALLBACK_MODELS: ${LLM_FALLBACK_MODELS:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      HF_ACCESS_TOKEN: ${HF_ACCESS_TOKEN:-}
       # If Qdrant goes down, questions are still answered by keyword search.
       # Postgres is required.
       DATABASE_URL: postgresql+psycopg://policy:${POSTGRES_PASSWORD:-policy}@db:5432/policy_pulse

@@ -104,6 +104,12 @@ _EVERYDAY_WORDS = {
     "401k": "retirement",
     "therapy": "counselling counseling",
     "counseling": "counselling",
+    "timings": "hours",
+    "timing": "hours",
+    "address": "floor road street",
+    "stolen": "lost",
+    "settlement": "final wages gratuity",
+    "credited": "paid",
 }
 
 
@@ -136,7 +142,7 @@ def token_estimate(text: str) -> int:
 
 def sentences(text: str) -> list[str]:
     """Sentence splitting that respects common abbreviations well enough for HR prose."""
-    pieces = re.split(r'(?<=[.!?])\s+(?=[A-Z0-9“"(])', text.strip())
+    pieces = re.split(r'(?<=[.!?])(?<!\bPvt\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bMs\.)(?<!\bDr\.)(?<!\bNo\.)(?<!\bSt\.)(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bvs\.)\s+(?=[A-Z0-9“"(])', text.strip())
     return [p.strip() for p in pieces if p and p.strip()]
 
 

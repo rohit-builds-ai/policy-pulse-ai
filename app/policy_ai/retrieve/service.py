@@ -228,6 +228,21 @@ class RetrievalService:
             selected.append(passage)
             per_doc[passage.document_id] = per_doc.get(passage.document_id, 0) + 1
             context_used += len(passage.content)
+        # The cap keeps one document from crowding out the others. When no other
+        # document is in the running (a company with a single handbook), it would
+        # only starve the answer, so fill the free places in rank order.
+        if len(selected) < top_k and len(per_doc) == 1:
+            chosen = {passage.chunk_id for passage in selected}
+            for passage in passages:
+                if len(selected) >= top_k:
+                    break
+                if passage.chunk_id in chosen or passage.score < self.settings.min_rrf_score:
+                    continue
+                if context_used + len(passage.content) > self.settings.max_context_chars:
+                    continue
+                selected.append(passage)
+                context_used += len(passage.content)
+            selected.sort(key=lambda p: p.score, reverse=True)
 
         return RetrievalResult(
             passages=selected,

@@ -5,10 +5,12 @@
 From a demo to something a company can set up and use.
 
 ### Added
+- Backup answer models (`LLM_FALLBACK_MODELS`): when Groq's free daily requests run out, Gemini, Cloudflare Workers AI, NVIDIA NIM, a smaller Groq model and OpenRouter's free models are tried in turn before quoting. Each uses its own key and is skipped without one; a model out for the day is skipped until it resets.
 - A setup assistant that reads your policies, fills in the workspace, tests itself and asks only for what is missing.
 - Sign-up and sign-in with Google, off until configured.
 - Suggested questions on the Ask page are picked from the current policies, and change when they do. Questions HR writes stay.
 - Uploaded file names lose folder parts written with either slash, on every system.
+- A GitHub workflow pings the API every 10 minutes so Render's free plan does not put it to sleep. Render's health check now uses `/health/live`, which leaves the database alone.
 - Simpler HR onboarding: a three-step sign-up page, no setup code on the public demo, and HR sign-in on the landing page.
 - Separate areas: employees sign in at `/login` (or sign up at `/signup` on a public demo) and use `/`; HR signs in at `/admin` and creates a workspace at `/admin/signup`. Each has its own dashboard.
 - Public demo mode (`GUEST_ACCESS`): a landing page at `/`, where visitors start asking as a guest employee without signing in; HR uses `/admin`.
@@ -33,6 +35,16 @@ From a demo to something a company can set up and use.
 - Sample policies are optional.
 
 ### Fixed
+- Answers from gpt-oss were refused as uncited when the model wrote its source markers as 【1】 instead of [1]. Every marker style is now read the same way.
+- With one policy document uploaded, the model saw only 2 passages. Free places now go to the same document when no other document competes.
+- An answer lost the rest of its last cited sentence. Only sentences after it are dropped now.
+- A model answer with no source markers was refused; the policy is now quoted instead, and declined only when the policy does not hold the answer. More ways of saying "the policies don't cover this" are recognised.
+- Groq's "slow down" reply was retried after under a second. The app now waits as long as Groq asks, up to 10 seconds.
+- Quotes no longer stop at "Pvt.", "Dr." and similar abbreviations.
+- Bullet points in PDFs made from Word showed as "�" in quotes.
+- Word tables lost their column names ("Casual leave | 8"); each row now names its values ("Leave: Casual leave; Days a year: 8").
+- Questions in everyday words found the right policy more often: office timings, company address, stolen laptop, final settlement.
+- The message for a scanned PDF no longer mentions OCR; it says to upload the Word file or save it as a PDF again.
 - The passage splitter joined separate lines together.
 - A policy that mentioned an older one could be marked as superseded itself.
 - Question history is now also cleared on servers that never restart.

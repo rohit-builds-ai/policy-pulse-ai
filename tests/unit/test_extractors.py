@@ -138,3 +138,33 @@ def test_detects_injection_patterns():
 def test_sniff_mime_by_magic_bytes():
     assert sniff_mime(b"%PDF-1.4\n...", "x.pdf") == "application/pdf"
     assert sniff_mime(b"plain text", "x.txt") == "text/plain"
+
+
+def test_table_rows_name_each_value_by_its_column():
+    doc = DocxDocument()
+    doc.add_heading("Leave policy", level=1)
+    table = doc.add_table(rows=3, cols=3)
+    for row, values in zip(table.rows, [("Leave", "Days a year", "Rules"), ("Casual leave", "8", "For personal work."), ("Sick leave", "10", "")], strict=True):
+        for cell, value in zip(row.cells, values, strict=True):
+            cell.text = value
+    lines = [b.text for b in extract_docx(_docx_bytes(doc)).blocks]
+    assert "Leave: Casual leave; Days a year: 8; Rules: For personal work." in lines
+    assert "Leave: Sick leave; Days a year: 10." in lines
+    assert all(b.section == "Leave policy" for b in extract_docx(_docx_bytes(doc)).blocks[1:])
+
+
+def test_bullet_glyphs_from_pdfs_become_bullets():
+    from policy_ai.ingest.extractors import _clean
+
+    raw = "\ufffd Working days: Monday to Saturday.\n\uf0b7 Hours: 9:30 to 6:30.\n\u2022 Lunch: 1 hour."
+    assert _clean(raw) == "• Working days: Monday to Saturday.\n• Hours: 9:30 to 6:30.\n• Lunch: 1 hour."
+
+
+def test_a_scan_is_explained_without_jargon():
+    writer = PdfWriter()
+    writer.add_blank_page(width=612, height=792)
+    buf = io.BytesIO()
+    writer.write(buf)
+    with pytest.raises(ExtractionError) as exc:
+        extract_pdf(buf.getvalue())
+    assert "scan" in exc.value.message and "OCR" not in exc.value.message
