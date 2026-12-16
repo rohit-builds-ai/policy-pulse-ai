@@ -3,20 +3,9 @@ import { BrandMark } from "./Entry";
 import { Icon, type IconName } from "./ui";
 import type { WorkspaceStatus } from "@/lib/api";
 import { CAPTERRA, COMPARISON, FAQ, SITE, STACK } from "@/content/site";
-import Aurora from "./reactbits/Aurora";
-import Magnet from "./reactbits/Magnet";
-import ShinyText from "./reactbits/ShinyText";
-import SpotlightCard from "./reactbits/SpotlightCard";
 
 /** Stagger index for `animate-rise`. */
 const rise = (i: number) => ({ "--i": i }) as CSSProperties;
-
-/** SpotlightCard draws its own surface; point it at the theme tokens so it follows light and dark mode. */
-const CARD_THEME = {
-  "--spotlight-card-surface": "var(--color-surface)",
-  "--spotlight-card-border": "var(--color-line)",
-  "--spotlight-card-shadow": "none",
-} as CSSProperties;
 
 const PEN_BUTTON =
   "inline-flex min-h-12 items-center gap-2 rounded-md bg-pen px-6 text-base font-semibold text-nav transition hover:brightness-95 focus-visible:outline-pen";
@@ -49,16 +38,8 @@ export function Landing({ status }: { status?: WorkspaceStatus | null }) {
       <main>
         {/* ------------------------------------------------------------ hero */}
         <header className="relative isolate overflow-hidden bg-nav text-nav-ink">
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <Aurora
-              colorStops={["#2353b5", "#ffd74a", "#1f3154"]}
-              amplitude={0.9}
-              blend={0.55}
-              speed={0.5}
-              opacity={0.45}
-              mouseInteraction={false}
-            />
-          </div>
+          <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[36rem] rounded-full bg-pen/10 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-48 -left-32 -z-10 size-[28rem] rounded-full bg-accent/20 blur-3xl" />
 
           <nav aria-label="Site" className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
             <p className="flex items-center gap-3 text-lg font-semibold whitespace-nowrap">
@@ -81,9 +62,9 @@ export function Landing({ status }: { status?: WorkspaceStatus | null }) {
 
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-20 sm:px-8 lg:grid-cols-[minmax(0,11fr)_minmax(0,10fr)] lg:pt-16 lg:pb-28">
             <div className="animate-rise">
-              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-nav-hover bg-nav/60 px-3 py-1 text-sm">
+              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-nav-hover px-3 py-1 text-sm text-nav-muted">
                 <span aria-hidden className="size-2 rounded-full bg-pen" />
-                <ShinyText text="Open-source HR policy assistant" color="#b4c1d8" shineColor="#ffffff" speed={3} />
+                Open-source HR policy assistant
               </p>
               <h1 className="font-serif text-5xl leading-[1.05] font-medium text-balance sm:text-6xl">
                 HR policy answers, with <mark className="bg-pen box-decoration-clone px-1.5 text-nav">the line</mark> they came from
@@ -94,9 +75,7 @@ export function Landing({ status }: { status?: WorkspaceStatus | null }) {
                 sends it to HR.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Magnet padding={60} magnetStrength={6}>
-                  {primary("Ask the demo a question")}
-                </Magnet>
+                {primary("Ask the demo a question")}
                 <a
                   href="#how"
                   className="inline-flex min-h-12 items-center rounded-md px-5 text-base font-medium text-nav-ink transition hover:bg-nav-hover focus-visible:outline-pen"
@@ -222,10 +201,10 @@ export function Landing({ status }: { status?: WorkspaceStatus | null }) {
         </section>
 
         {/* ------------------------------------------------------------- features */}
-        <section aria-labelledby="features-title" className="border-y border-line bg-surface-2">
+        <section aria-labelledby="features-title" className="border-y border-line bg-surface">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
             <SectionTitle id="features-title" kicker="What your people get" title="Built to be checked, by anyone who reads it" />
-            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               <Feature icon="documents" title="The page and the section">
                 Each answer links to the passage it quotes. One click opens the original line, highlighted in the document.
               </Feature>
@@ -294,7 +273,8 @@ export function Landing({ status }: { status?: WorkspaceStatus | null }) {
         {/* ------------------------------------------------------------- comparison */}
         <section aria-labelledby="compare-title" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
           <SectionTitle id="compare-title" kicker="Compared" title="Policy Pulse next to the tools your team uses today" />
-          <div className="mt-10 overflow-x-auto rounded-lg border border-line bg-surface">
+          {/* Focusable so keyboard users can scroll the table on narrow screens. */}
+          <div tabIndex={0} role="region" aria-label="Comparison table" className="mt-10 overflow-x-auto rounded-lg border border-line bg-surface focus-visible:outline-accent">
             <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
               <caption className="sr-only">Policy Pulse compared with a general AI chatbot and with search in a shared drive</caption>
               <thead>
@@ -477,14 +457,14 @@ function Step({ n, icon, title, children }: { n: number; icon: IconName; title: 
 
 function Feature({ icon, title, children }: { icon: IconName; title: string; children: ReactNode }) {
   return (
-    <li className="h-full">
-      <SpotlightCard theme="light" spotlightColor="var(--color-accent)" intensity={0.12} className="h-full !rounded-lg !p-6" style={CARD_THEME}>
-        <span className="inline-flex size-10 items-center justify-center rounded-md bg-nav text-pen">
-          <Icon name={icon} />
-        </span>
-        <h3 className="mt-4 font-semibold">{title}</h3>
+    <li className="flex gap-4">
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-nav text-pen">
+        <Icon name={icon} />
+      </span>
+      <div>
+        <h3 className="font-semibold">{title}</h3>
         <p className="mt-1 text-ink-2">{children}</p>
-      </SpotlightCard>
+      </div>
     </li>
   );
 }

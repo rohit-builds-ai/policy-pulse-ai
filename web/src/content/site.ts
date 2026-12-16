@@ -80,7 +80,7 @@ export const STACK: { term: string; detail: string }[] = [
   { term: "Answers", detail: "Groq gpt-oss-120b, with Gemini, Cloudflare, NVIDIA and OpenRouter as backups, then quoting" },
   { term: "Search", detail: "BM25 keyword search fused with Gemini embeddings, vectors cached in PostgreSQL" },
   { term: "Backend", detail: "Python, FastAPI, SQLAlchemy, PostgreSQL on Neon" },
-  { term: "Frontend", detail: "Next.js, React, TypeScript, Tailwind CSS, React Bits" },
+  { term: "Frontend", detail: "Next.js, React, TypeScript, Tailwind CSS" },
   { term: "Sign-in", detail: "Google OpenID Connect with PKCE, passwords, invitation links" },
   { term: "Checks", detail: "Citation validation, prompt-injection screening, rate and size limits" },
   { term: "Quality", detail: "Python and Playwright test suites, an evaluation set, CI on every push" },
