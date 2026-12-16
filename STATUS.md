@@ -8,7 +8,7 @@ Run on Windows 11 with Python 3.11, Node 24 and Docker Desktop.
 
 | Check | Result |
 |---|---|
-| `python -m pytest tests` | 348 passed, 2 skipped without PostgreSQL (2026-12-16). Those two passed against PostgreSQL 16 before suggested questions began following the policies |
+| `python -m pytest tests` | 349 passed, 0 failed, 2 skipped without PostgreSQL (351 tests, 2026-12-17). Those two passed against PostgreSQL 16 before suggested questions began following the policies |
 | `python -m ruff check app tests scripts`, `python -m mypy app` | Clean |
 | `npm ci`, `npm run lint`, `npm run typecheck` (in `web`) | Clean |
 | `npx playwright test` with installed Chrome | 21 passed, including axe WCAG A/AA in both themes. Screenshots are captured in a separate run |

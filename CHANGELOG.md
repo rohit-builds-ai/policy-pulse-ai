@@ -7,6 +7,7 @@
 - Tried four React Bits components on the landing page, then removed them to keep the earlier look; see ADR-036.
 - Search and AI metadata from one content module: new title and description, WebSite, SoftwareApplication, SoftwareSourceCode and FAQPage structured data, and `/llms.txt`. Sign-in pages are `noindex, follow` with single titles; robots.txt blocks only `/api/`. See ADR-037.
 - New link-preview image, rendered by `web/scripts/make-og.mjs`; `scripts/make_og.py` removed.
+- Redesigned the README: a light and dark banner with the logo (rendered by `web/scripts/make-readme-art.mjs`), a 10-second animated teaser and a 52-second film in `docs/assets/`, the full evaluation tables, the free-model spot check, collapsible sections and an FAQ.
 
 ## 0.2.0 (2026-12-10)
 
