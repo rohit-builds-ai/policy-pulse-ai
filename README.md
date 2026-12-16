@@ -73,7 +73,7 @@ It is open source, runs on free plans, and works without any AI key.
 - [Configuration](#%EF%B8%8F-configuration)
 - [Limitations](#-limitations)
 - [FAQ](#-faq)
-- [Project layout and docs](#-project-layout-and-docs)
+- [Project layout and docs](#%EF%B8%8F-project-layout-and-docs)
 
 </details>
 
